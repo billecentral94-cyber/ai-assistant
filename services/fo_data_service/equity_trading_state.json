@@ -1,38 +1,56 @@
 {
   "engine_status": "ACTIVE",
   "initial_capital": 2500.0,
-  "current_capital": 2021.97,
-  "daily_pnl": 0.0,
+  "current_capital": 2029.5,
+  "daily_pnl": 7.53,
   "leverage_multiplier": 5.0,
-  "purchasing_power": 10109.85,
-  "open_positions": [
+  "purchasing_power": 10147.5,
+  "open_positions": [],
+  "closed_trades": [
     {
       "symbol": "AXISBANK",
       "direction": "SHORT",
       "entry_price": 1432.3,
-      "stop_loss": 1442.33,
-      "target": 1407.22,
-      "risk_points": 10.03,
+      "exit_price": 1431.3,
       "quantity": 3,
       "entry_time": "2026-12-08T14:25:21.729966+05:30",
-      "product": "INTRADAY",
-      "strategy": "MOMENTUM_BREAKOUT",
-      "momentum_score": 108.3
+      "exit_time": "2026-12-08T15:15:00.055988+05:30",
+      "exit_reason": "EOD_SQUARE_OFF",
+      "gross_pnl": 3.0,
+      "net_pnl": -1.49,
+      "charges": 4.49,
+      "charges_breakdown": {
+        "brokerage": 2.58,
+        "stt": 1.07,
+        "exchange_charges": 0.26,
+        "sebi_charges": 0.01,
+        "stamp_duty": 0.06,
+        "gst": 0.51,
+        "total_charges": 4.49
+      }
     },
     {
       "symbol": "RELIANCE",
       "direction": "SHORT",
       "entry_price": 1328.6,
-      "stop_loss": 1337.9,
-      "target": 1305.35,
-      "risk_points": 9.3,
+      "exit_price": 1324.2,
       "quantity": 3,
       "entry_time": "2026-12-08T14:30:04.943922+05:30",
-      "product": "INTRADAY",
-      "strategy": "MOMENTUM_BREAKOUT",
-      "momentum_score": 96.8
+      "exit_time": "2026-12-08T15:15:00.055988+05:30",
+      "exit_reason": "EOD_SQUARE_OFF",
+      "gross_pnl": 13.2,
+      "net_pnl": 9.02,
+      "charges": 4.18,
+      "charges_breakdown": {
+        "brokerage": 2.39,
+        "stt": 1.0,
+        "exchange_charges": 0.24,
+        "sebi_charges": 0.01,
+        "stamp_duty": 0.06,
+        "gst": 0.48,
+        "total_charges": 4.18
+      }
     }
   ],
-  "closed_trades": [],
-  "last_updated": "2026-12-08T15:00:10.370295+05:30"
+  "last_updated": "2026-12-08T15:15:11.550703+05:30"
 }
