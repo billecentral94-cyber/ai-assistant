@@ -32,11 +32,11 @@
   "ml_regime_status": {
     "NIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.3389,
+      "confidence": 0.3489,
       "probabilities": {
-        "p_chop": 0.3362,
-        "p_bull": 0.3248,
-        "p_bear": 0.3389
+        "p_chop": 0.3147,
+        "p_bull": 0.3489,
+        "p_bear": 0.3364
       },
       "recommendation": "CASH"
     },
@@ -51,5 +51,5 @@
       "recommendation": "CASH"
     }
   },
-  "last_updated": "2026-12-08T14:30:08.332535+05:30"
+  "last_updated": "2026-12-08T14:45:06.155158+05:30"
 }
