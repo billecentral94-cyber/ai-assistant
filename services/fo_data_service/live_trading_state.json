@@ -32,24 +32,24 @@
   "ml_regime_status": {
     "NIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.3696,
+      "confidence": 0.3389,
       "probabilities": {
-        "p_chop": 0.3696,
-        "p_bull": 0.3599,
-        "p_bear": 0.2704
+        "p_chop": 0.3362,
+        "p_bull": 0.3248,
+        "p_bear": 0.3389
       },
       "recommendation": "CASH"
     },
     "BANKNIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.4707,
+      "confidence": 0.4489,
       "probabilities": {
-        "p_chop": 0.4707,
-        "p_bull": 0.272,
-        "p_bear": 0.2573
+        "p_chop": 0.4489,
+        "p_bull": 0.2594,
+        "p_bear": 0.2917
       },
       "recommendation": "CASH"
     }
   },
-  "last_updated": "2026-12-08T14:29:58.079297+05:30"
+  "last_updated": "2026-12-08T14:30:08.332535+05:30"
 }

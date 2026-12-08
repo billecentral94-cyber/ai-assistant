@@ -18,8 +18,21 @@
       "product": "INTRADAY",
       "strategy": "MOMENTUM_BREAKOUT",
       "momentum_score": 108.3
+    },
+    {
+      "symbol": "RELIANCE",
+      "direction": "SHORT",
+      "entry_price": 1328.6,
+      "stop_loss": 1337.9,
+      "target": 1305.35,
+      "risk_points": 9.3,
+      "quantity": 3,
+      "entry_time": "2026-12-08T14:30:04.943922+05:30",
+      "product": "INTRADAY",
+      "strategy": "MOMENTUM_BREAKOUT",
+      "momentum_score": 96.8
     }
   ],
   "closed_trades": [],
-  "last_updated": "2026-12-08T14:29:58.142325+05:30"
+  "last_updated": "2026-12-08T14:30:08.404371+05:30"
 }
