@@ -722,5 +722,83 @@
       },
       "all_gates_passed": true
     }
+  },
+  {
+    "date": "2026-12-08",
+    "total_pnl": 7.53,
+    "fo_pnl": 0.0,
+    "equity_pnl": 7.53,
+    "trades_count": 2,
+    "capital": 9253.24,
+    "trades": [
+      {
+        "symbol": "AXISBANK",
+        "direction": "SHORT",
+        "entry_price": 1432.3,
+        "exit_price": 1431.3,
+        "quantity": 3,
+        "entry_time": "2026-12-08T14:25:21.729966+05:30",
+        "exit_time": "2026-12-08T15:15:00.055988+05:30",
+        "exit_reason": "EOD_SQUARE_OFF",
+        "gross_pnl": 3.0,
+        "net_pnl": -1.49,
+        "charges": 4.49,
+        "charges_breakdown": {
+          "brokerage": 2.58,
+          "stt": 1.07,
+          "exchange_charges": 0.26,
+          "sebi_charges": 0.01,
+          "stamp_duty": 0.06,
+          "gst": 0.51,
+          "total_charges": 4.49
+        }
+      },
+      {
+        "symbol": "RELIANCE",
+        "direction": "SHORT",
+        "entry_price": 1328.6,
+        "exit_price": 1324.2,
+        "quantity": 3,
+        "entry_time": "2026-12-08T14:30:04.943922+05:30",
+        "exit_time": "2026-12-08T15:15:00.055988+05:30",
+        "exit_reason": "EOD_SQUARE_OFF",
+        "gross_pnl": 13.2,
+        "net_pnl": 9.02,
+        "charges": 4.18,
+        "charges_breakdown": {
+          "brokerage": 2.39,
+          "stt": 1.0,
+          "exchange_charges": 0.24,
+          "sebi_charges": 0.01,
+          "stamp_duty": 0.06,
+          "gst": 0.48,
+          "total_charges": 4.18
+        }
+      }
+    ],
+    "gates": {
+      "total_trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "win_rate_pct": 0.0,
+      "profit_factor": 0.0,
+      "max_drawdown_pct": 0.0,
+      "gate_1_win_rate": {
+        "value": 0.0,
+        "threshold": 55.0,
+        "passed": false
+      },
+      "gate_2_profit_factor": {
+        "value": 0.0,
+        "threshold": 1.5,
+        "passed": false
+      },
+      "gate_3_max_drawdown": {
+        "value": 0.0,
+        "threshold": 4.0,
+        "passed": false
+      },
+      "all_gates_passed": false
+    }
   }
 ]
