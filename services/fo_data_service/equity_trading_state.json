@@ -2,55 +2,24 @@
   "engine_status": "ACTIVE",
   "initial_capital": 2500.0,
   "current_capital": 2021.97,
-  "daily_pnl": -56.95,
+  "daily_pnl": 0.0,
   "leverage_multiplier": 5.0,
   "purchasing_power": 10109.85,
-  "open_positions": [],
-  "closed_trades": [
+  "open_positions": [
     {
-      "symbol": "BHARTIARTL",
+      "symbol": "AXISBANK",
       "direction": "SHORT",
-      "entry_price": 2024.0,
-      "exit_price": 2036.7,
-      "quantity": 2,
-      "entry_time": "2026-12-07T13:27:03.114497+05:30",
-      "exit_time": "2026-12-07T15:15:00.030775+05:30",
-      "exit_reason": "EOD_SQUARE_OFF",
-      "gross_pnl": -25.4,
-      "net_pnl": -29.64,
-      "charges": 4.24,
-      "charges_breakdown": {
-        "brokerage": 2.44,
-        "stt": 1.01,
-        "exchange_charges": 0.24,
-        "sebi_charges": 0.01,
-        "stamp_duty": 0.06,
-        "gst": 0.48,
-        "total_charges": 4.24
-      }
-    },
-    {
-      "symbol": "M&M",
-      "direction": "SHORT",
-      "entry_price": 3340.8,
-      "exit_price": 3364.6,
-      "quantity": 1,
-      "entry_time": "2026-12-07T14:00:00.025633+05:30",
-      "exit_time": "2026-12-07T15:15:00.030775+05:30",
-      "exit_reason": "EOD_SQUARE_OFF",
-      "gross_pnl": -23.8,
-      "net_pnl": -27.31,
-      "charges": 3.51,
-      "charges_breakdown": {
-        "brokerage": 2.01,
-        "stt": 0.84,
-        "exchange_charges": 0.2,
-        "sebi_charges": 0.01,
-        "stamp_duty": 0.05,
-        "gst": 0.4,
-        "total_charges": 3.51
-      }
+      "entry_price": 1432.3,
+      "stop_loss": 1442.33,
+      "target": 1407.22,
+      "risk_points": 10.03,
+      "quantity": 3,
+      "entry_time": "2026-12-08T14:25:21.729966+05:30",
+      "product": "INTRADAY",
+      "strategy": "MOMENTUM_BREAKOUT",
+      "momentum_score": 108.3
     }
   ],
-  "last_updated": "2026-12-07T15:15:09.045970+05:30"
+  "closed_trades": [],
+  "last_updated": "2026-12-08T14:29:58.142325+05:30"
 }
