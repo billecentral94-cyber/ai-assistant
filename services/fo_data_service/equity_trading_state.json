@@ -18,8 +18,21 @@
       "product": "INTRADAY",
       "strategy": "MOMENTUM_BREAKOUT",
       "momentum_score": 106.1
+    },
+    {
+      "symbol": "TCS",
+      "direction": "BUY",
+      "entry_price": 2721.9,
+      "stop_loss": 2702.85,
+      "target": 2769.53,
+      "risk_points": 19.05,
+      "quantity": 1,
+      "entry_time": "2026-12-09T13:00:00.026816+05:30",
+      "product": "INTRADAY",
+      "strategy": "MOMENTUM_BREAKOUT",
+      "momentum_score": 119.6
     }
   ],
   "closed_trades": [],
-  "last_updated": "2026-12-09T12:49:51.268806+05:30"
+  "last_updated": "2026-12-09T13:00:04.021986+05:30"
 }
