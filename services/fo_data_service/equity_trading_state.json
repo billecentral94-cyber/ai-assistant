@@ -2,55 +2,24 @@
   "engine_status": "ACTIVE",
   "initial_capital": 2500.0,
   "current_capital": 1989.15,
-  "daily_pnl": -40.35,
+  "daily_pnl": 0.0,
   "leverage_multiplier": 5.0,
   "purchasing_power": 9945.75,
-  "open_positions": [],
-  "closed_trades": [
+  "open_positions": [
     {
       "symbol": "RELIANCE",
       "direction": "SHORT",
-      "entry_price": 1308.5,
-      "exit_price": 1315.2,
+      "entry_price": 1299.1,
+      "stop_loss": 1308.19,
+      "target": 1276.38,
+      "risk_points": 9.09,
       "quantity": 3,
-      "entry_time": "2026-12-09T12:49:04.115277+05:30",
-      "exit_time": "2026-12-09T15:15:00.211928+05:30",
-      "exit_reason": "EOD_SQUARE_OFF",
-      "gross_pnl": -20.1,
-      "net_pnl": -24.21,
-      "charges": 4.11,
-      "charges_breakdown": {
-        "brokerage": 2.36,
-        "stt": 0.98,
-        "exchange_charges": 0.23,
-        "sebi_charges": 0.01,
-        "stamp_duty": 0.06,
-        "gst": 0.47,
-        "total_charges": 4.11
-      }
-    },
-    {
-      "symbol": "TCS",
-      "direction": "BUY",
-      "entry_price": 2721.9,
-      "exit_price": 2708.6,
-      "quantity": 1,
-      "entry_time": "2026-12-09T13:00:00.026816+05:30",
-      "exit_time": "2026-12-09T15:15:00.211928+05:30",
-      "exit_reason": "EOD_SQUARE_OFF",
-      "gross_pnl": -13.3,
-      "net_pnl": -16.14,
-      "charges": 2.84,
-      "charges_breakdown": {
-        "brokerage": 1.63,
-        "stt": 0.68,
-        "exchange_charges": 0.16,
-        "sebi_charges": 0.01,
-        "stamp_duty": 0.04,
-        "gst": 0.32,
-        "total_charges": 2.84
-      }
+      "entry_time": "2026-12-10T13:15:50.591399+05:30",
+      "product": "INTRADAY",
+      "strategy": "MOMENTUM_BREAKOUT",
+      "momentum_score": 119.5
     }
   ],
-  "last_updated": "2026-12-09T15:15:04.571170+05:30"
+  "closed_trades": [],
+  "last_updated": "2026-12-10T13:16:02.448086+05:30"
 }
