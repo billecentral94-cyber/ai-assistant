@@ -10,7 +10,7 @@
       "symbol": "RELIANCE",
       "direction": "SHORT",
       "entry_price": 1299.1,
-      "stop_loss": 1308.19,
+      "stop_loss": 1294.55,
       "target": 1276.38,
       "risk_points": 9.09,
       "quantity": 3,
@@ -34,5 +34,5 @@
     }
   ],
   "closed_trades": [],
-  "last_updated": "2026-12-10T14:00:04.826270+05:30"
+  "last_updated": "2026-12-10T14:15:09.582826+05:30"
 }
