@@ -18,8 +18,21 @@
       "product": "INTRADAY",
       "strategy": "MOMENTUM_BREAKOUT",
       "momentum_score": 119.5
+    },
+    {
+      "symbol": "KOTAKBANK",
+      "direction": "SHORT",
+      "entry_price": 510.55,
+      "stop_loss": 514.12,
+      "target": 501.62,
+      "risk_points": 3.57,
+      "quantity": 8,
+      "entry_time": "2026-12-10T13:30:00.042472+05:30",
+      "product": "INTRADAY",
+      "strategy": "MOMENTUM_BREAKOUT",
+      "momentum_score": 110.2
     }
   ],
   "closed_trades": [],
-  "last_updated": "2026-12-10T13:16:02.448086+05:30"
+  "last_updated": "2026-12-10T13:30:04.752912+05:30"
 }
