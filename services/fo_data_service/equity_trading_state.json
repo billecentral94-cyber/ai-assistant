@@ -1,38 +1,56 @@
 {
   "engine_status": "ACTIVE",
   "initial_capital": 2500.0,
-  "current_capital": 1989.15,
-  "daily_pnl": 0.0,
+  "current_capital": 1984.72,
+  "daily_pnl": -4.43,
   "leverage_multiplier": 5.0,
-  "purchasing_power": 9945.75,
-  "open_positions": [
+  "purchasing_power": 9923.6,
+  "open_positions": [],
+  "closed_trades": [
     {
       "symbol": "ITC",
       "direction": "SHORT",
       "entry_price": 299.75,
-      "stop_loss": 301.85,
-      "target": 294.5,
-      "risk_points": 2.1,
+      "exit_price": 299.95,
       "quantity": 14,
       "entry_time": "2026-12-14T13:00:13.978048+05:30",
-      "product": "INTRADAY",
-      "strategy": "MOMENTUM_BREAKOUT",
-      "momentum_score": 117.3
+      "exit_time": "2026-12-14T15:15:00.017386+05:30",
+      "exit_reason": "EOD_SQUARE_OFF",
+      "gross_pnl": -2.8,
+      "net_pnl": -7.19,
+      "charges": 4.39,
+      "charges_breakdown": {
+        "brokerage": 2.52,
+        "stt": 1.05,
+        "exchange_charges": 0.25,
+        "sebi_charges": 0.01,
+        "stamp_duty": 0.06,
+        "gst": 0.5,
+        "total_charges": 4.39
+      }
     },
     {
       "symbol": "TCS",
       "direction": "SHORT",
       "entry_price": 2613.7,
-      "stop_loss": 2632.0,
-      "target": 2567.95,
-      "risk_points": 18.3,
+      "exit_price": 2608.2,
       "quantity": 1,
       "entry_time": "2026-12-14T13:15:00.026530+05:30",
-      "product": "INTRADAY",
-      "strategy": "MOMENTUM_BREAKOUT",
-      "momentum_score": 104.5
+      "exit_time": "2026-12-14T15:15:00.017386+05:30",
+      "exit_reason": "EOD_SQUARE_OFF",
+      "gross_pnl": 5.5,
+      "net_pnl": 2.76,
+      "charges": 2.74,
+      "charges_breakdown": {
+        "brokerage": 1.57,
+        "stt": 0.65,
+        "exchange_charges": 0.16,
+        "sebi_charges": 0.01,
+        "stamp_duty": 0.04,
+        "gst": 0.31,
+        "total_charges": 2.74
+      }
     }
   ],
-  "closed_trades": [],
-  "last_updated": "2026-12-14T15:00:02.838875+05:30"
+  "last_updated": "2026-12-14T15:15:10.302802+05:30"
 }
