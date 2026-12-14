@@ -251,25 +251,25 @@
   },
   "ml_regime_status": {
     "NIFTY": {
-      "regime": "CHOP",
-      "confidence": 0.6148,
+      "regime": "UNCERTAIN",
+      "confidence": 0.3993,
       "probabilities": {
-        "p_chop": 0.6148,
-        "p_bull": 0.2142,
-        "p_bear": 0.1711
+        "p_chop": 0.3993,
+        "p_bull": 0.3454,
+        "p_bear": 0.2553
       },
       "recommendation": "CASH"
     },
     "BANKNIFTY": {
       "regime": "CHOP",
-      "confidence": 0.504,
+      "confidence": 0.5082,
       "probabilities": {
-        "p_chop": 0.504,
-        "p_bull": 0.2373,
-        "p_bear": 0.2586
+        "p_chop": 0.5082,
+        "p_bull": 0.2375,
+        "p_bear": 0.2543
       },
       "recommendation": "CASH"
     }
   },
-  "last_updated": "2026-12-14T14:30:03.513419+05:30"
+  "last_updated": "2026-12-14T14:45:03.443725+05:30"
 }
