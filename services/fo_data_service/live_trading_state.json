@@ -1,8 +1,8 @@
 {
   "engine_status": "ACTIVE",
   "initial_capital": 5000.0,
-  "current_capital": 6274.86,
-  "daily_pnl": 0.0,
+  "current_capital": 6506.03,
+  "daily_pnl": 231.17,
   "open_positions": [
     {
       "symbol": "BANKNIFTY",
@@ -47,53 +47,6 @@
             "fill_price": 706.2,
             "bid": 706.2,
             "ask": 708.45
-          }
-        ]
-      }
-    },
-    {
-      "symbol": "NIFTY",
-      "direction": "BEARISH",
-      "product": "F&O OPTIONS SPREAD",
-      "strategy_name": "Bear Put Spread",
-      "strategy_type": "Debit Spread",
-      "entry_price": 25845.05,
-      "stop_loss": 25900.0,
-      "initial_stop_loss": 25900.0,
-      "target_1": 25700.0,
-      "lots": 1,
-      "lotsize": 65,
-      "quantity": 65,
-      "entry_time": "2026-12-14T13:30:00.020787+05:30",
-      "entry_premium_info": {
-        "buy_premium": 91.75,
-        "sell_premium": 50.8,
-        "net_debit": 40.95,
-        "lotsize": 65,
-        "leg_details": [
-          {
-            "strike": 25850.0,
-            "option_type": "PE",
-            "action": "BUY",
-            "token": "52813",
-            "symbol": "NIFTY15DEC2625850PE",
-            "expiry": "2026-12-15",
-            "ltp": 91.6,
-            "fill_price": 91.75,
-            "bid": 91.6,
-            "ask": 91.75
-          },
-          {
-            "strike": 25750.0,
-            "option_type": "PE",
-            "action": "SELL",
-            "token": "52801",
-            "symbol": "NIFTY15DEC2625750PE",
-            "expiry": "2026-12-15",
-            "ltp": 49.85,
-            "fill_price": 50.8,
-            "bid": 50.8,
-            "ask": 50.95
           }
         ]
       }
@@ -144,54 +97,179 @@
           }
         ]
       }
+    },
+    {
+      "symbol": "BANKNIFTY",
+      "direction": "BEARISH",
+      "product": "F&O OPTIONS SPREAD",
+      "strategy_name": "Bear Put Spread",
+      "strategy_type": "Debit Spread",
+      "entry_price": 64079.95,
+      "stop_loss": 64279.95,
+      "initial_stop_loss": 64279.95,
+      "target_1": 63500.0,
+      "lots": 1,
+      "lotsize": 30,
+      "quantity": 30,
+      "entry_time": "2026-12-14T14:15:00.023579+05:30",
+      "entry_premium_info": {
+        "buy_premium": 798.15,
+        "sell_premium": 709.75,
+        "net_debit": 88.4,
+        "lotsize": 30,
+        "leg_details": [
+          {
+            "strike": 64100.0,
+            "option_type": "PE",
+            "action": "BUY",
+            "token": "59961",
+            "symbol": "BANKNIFTY29DEC2664100PE",
+            "expiry": "2026-12-29",
+            "ltp": 794.95,
+            "fill_price": 798.15,
+            "bid": 795.5,
+            "ask": 798.15
+          },
+          {
+            "strike": 63900.0,
+            "option_type": "PE",
+            "action": "SELL",
+            "token": "59954",
+            "symbol": "BANKNIFTY29DEC2663900PE",
+            "expiry": "2026-12-29",
+            "ltp": 709.9,
+            "fill_price": 709.75,
+            "bid": 709.75,
+            "ask": 712.45
+          }
+        ]
+      }
     }
   ],
-  "closed_trades": [],
+  "closed_trades": [
+    {
+      "symbol": "NIFTY",
+      "direction": "BEARISH",
+      "underlying_entry_spot": 25845.05,
+      "underlying_exit_spot": 25700.0,
+      "lots": 1,
+      "lotsize": 65,
+      "quantity": 65,
+      "entry_time": "2026-12-14T13:30:00.020787+05:30",
+      "exit_time": "2026-12-14T14:15:00.023579+05:30",
+      "exit_reason": "TARGET_1",
+      "gross_pnl": 344.5,
+      "charges": 113.33,
+      "charges_breakdown": {
+        "brokerage": 80.0,
+        "stt": 10.26,
+        "exchange_charges": 7.07,
+        "sebi_charges": 0.02,
+        "stamp_duty": 0.3,
+        "gst": 15.68,
+        "total_charges": 113.33
+      },
+      "net_pnl": 231.17,
+      "strategy": "Bear Put Spread",
+      "entry_legs": [
+        {
+          "strike": 25850.0,
+          "option_type": "PE",
+          "action": "BUY",
+          "token": "52813",
+          "symbol": "NIFTY15DEC2625850PE",
+          "expiry": "2026-12-15",
+          "ltp": 91.6,
+          "fill_price": 91.75,
+          "bid": 91.6,
+          "ask": 91.75
+        },
+        {
+          "strike": 25750.0,
+          "option_type": "PE",
+          "action": "SELL",
+          "token": "52801",
+          "symbol": "NIFTY15DEC2625750PE",
+          "expiry": "2026-12-15",
+          "ltp": 49.85,
+          "fill_price": 50.8,
+          "bid": 50.8,
+          "ask": 50.95
+        }
+      ],
+      "exit_legs": [
+        {
+          "strike": 25850.0,
+          "option_type": "PE",
+          "action": "BUY",
+          "token": "52813",
+          "symbol": "NIFTY15DEC2625850PE",
+          "expiry": "2026-12-15",
+          "ltp": 107.1,
+          "fill_price": 107.1,
+          "bid": 107.1,
+          "ask": 107.35
+        },
+        {
+          "strike": 25750.0,
+          "option_type": "PE",
+          "action": "SELL",
+          "token": "52801",
+          "symbol": "NIFTY15DEC2625750PE",
+          "expiry": "2026-12-15",
+          "ltp": 60.85,
+          "fill_price": 60.85,
+          "bid": 60.65,
+          "ask": 60.85
+        }
+      ]
+    }
+  ],
   "readiness_gates": {
-    "total_trades": 0,
-    "wins": 0,
+    "total_trades": 1,
+    "wins": 1,
     "losses": 0,
-    "win_rate_pct": 0.0,
-    "profit_factor": 0.0,
+    "win_rate_pct": 100.0,
+    "profit_factor": 999.0,
     "max_drawdown_pct": 0.0,
     "gate_1_win_rate": {
-      "value": 0.0,
+      "value": 100.0,
       "threshold": 55.0,
-      "passed": false
+      "passed": true
     },
     "gate_2_profit_factor": {
-      "value": 0.0,
+      "value": 999.0,
       "threshold": 1.5,
-      "passed": false
+      "passed": true
     },
     "gate_3_max_drawdown": {
       "value": 0.0,
       "threshold": 4.0,
-      "passed": false
+      "passed": true
     },
-    "all_gates_passed": false
+    "all_gates_passed": true
   },
   "ml_regime_status": {
     "NIFTY": {
-      "regime": "CHOP",
-      "confidence": 0.5216,
+      "regime": "BULLISH_EXPANSION",
+      "confidence": 1.0,
       "probabilities": {
-        "p_chop": 0.5216,
-        "p_bull": 0.2568,
-        "p_bear": 0.2216
+        "p_chop": 0.0,
+        "p_bull": 1.0,
+        "p_bear": 0.0
       },
-      "recommendation": "CASH"
+      "recommendation": "BULL_CALL_SPREAD"
     },
     "BANKNIFTY": {
-      "regime": "UNCERTAIN",
-      "confidence": 0.4756,
+      "regime": "CHOP",
+      "confidence": 0.5082,
       "probabilities": {
-        "p_chop": 0.4756,
-        "p_bull": 0.2532,
-        "p_bear": 0.2712
+        "p_chop": 0.5082,
+        "p_bull": 0.2375,
+        "p_bear": 0.2543
       },
       "recommendation": "CASH"
     }
   },
-  "last_updated": "2026-12-14T14:00:04.146223+05:30"
+  "last_updated": "2026-12-14T14:15:18.931813+05:30"
 }
