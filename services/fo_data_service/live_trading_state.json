@@ -97,6 +97,53 @@
           }
         ]
       }
+    },
+    {
+      "symbol": "NIFTY",
+      "direction": "BEARISH",
+      "product": "F&O OPTIONS SPREAD",
+      "strategy_name": "Bear Put Spread",
+      "strategy_type": "Debit Spread",
+      "entry_price": 25665.35,
+      "stop_loss": 25740.35,
+      "initial_stop_loss": 25740.35,
+      "target_1": 25600.0,
+      "lots": 1,
+      "lotsize": 65,
+      "quantity": 65,
+      "entry_time": "2026-12-16T14:15:00.047319+05:30",
+      "entry_premium_info": {
+        "buy_premium": 156.8,
+        "sell_premium": 114.45,
+        "net_debit": 42.35,
+        "lotsize": 65,
+        "leg_details": [
+          {
+            "strike": 25650.0,
+            "option_type": "PE",
+            "action": "BUY",
+            "token": "58630",
+            "symbol": "NIFTY22DEC2625650PE",
+            "expiry": "2026-12-22",
+            "ltp": 156.8,
+            "fill_price": 156.8,
+            "bid": 156.45,
+            "ask": 156.8
+          },
+          {
+            "strike": 25550.0,
+            "option_type": "PE",
+            "action": "SELL",
+            "token": "58601",
+            "symbol": "NIFTY22DEC2625550PE",
+            "expiry": "2026-12-22",
+            "ltp": 114.35,
+            "fill_price": 114.45,
+            "bid": 114.45,
+            "ask": 114.65
+          }
+        ]
+      }
     }
   ],
   "closed_trades": [],
@@ -127,24 +174,24 @@
   "ml_regime_status": {
     "NIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.4678,
+      "confidence": 0.4794,
       "probabilities": {
-        "p_chop": 0.4678,
-        "p_bull": 0.3034,
-        "p_bear": 0.2289
+        "p_chop": 0.4794,
+        "p_bull": 0.3096,
+        "p_bear": 0.211
       },
       "recommendation": "CASH"
     },
     "BANKNIFTY": {
-      "regime": "UNCERTAIN",
-      "confidence": 0.4168,
+      "regime": "CHOP",
+      "confidence": 0.5082,
       "probabilities": {
-        "p_chop": 0.4168,
-        "p_bull": 0.2708,
-        "p_bear": 0.3124
+        "p_chop": 0.5082,
+        "p_bull": 0.2375,
+        "p_bear": 0.2543
       },
       "recommendation": "CASH"
     }
   },
-  "last_updated": "2026-12-16T14:00:04.243390+05:30"
+  "last_updated": "2026-12-16T14:15:03.706416+05:30"
 }
