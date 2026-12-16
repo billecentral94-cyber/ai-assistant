@@ -1,38 +1,56 @@
 {
   "engine_status": "ACTIVE",
   "initial_capital": 2500.0,
-  "current_capital": 1984.72,
-  "daily_pnl": 0.0,
+  "current_capital": 2004.97,
+  "daily_pnl": 20.25,
   "leverage_multiplier": 5.0,
-  "purchasing_power": 9923.6,
-  "open_positions": [
+  "purchasing_power": 10024.85,
+  "open_positions": [],
+  "closed_trades": [
     {
       "symbol": "INFY",
       "direction": "SHORT",
       "entry_price": 1129.7,
-      "stop_loss": 1137.61,
-      "target": 1109.92,
-      "risk_points": 7.91,
+      "exit_price": 1123.2,
       "quantity": 3,
       "entry_time": "2026-12-16T09:50:51.031279+05:30",
-      "product": "INTRADAY",
-      "strategy": "MOMENTUM_BREAKOUT",
-      "momentum_score": 126.0
+      "exit_time": "2026-12-16T15:15:00.025019+05:30",
+      "exit_reason": "EOD_SQUARE_OFF",
+      "gross_pnl": 19.5,
+      "net_pnl": 15.96,
+      "charges": 3.54,
+      "charges_breakdown": {
+        "brokerage": 2.03,
+        "stt": 0.85,
+        "exchange_charges": 0.2,
+        "sebi_charges": 0.01,
+        "stamp_duty": 0.05,
+        "gst": 0.4,
+        "total_charges": 3.54
+      }
     },
     {
       "symbol": "SBIN",
       "direction": "SHORT",
       "entry_price": 1079.2,
-      "stop_loss": 1086.76,
-      "target": 1060.3,
-      "risk_points": 7.56,
+      "exit_price": 1077.0,
       "quantity": 4,
       "entry_time": "2026-12-16T13:32:36.036744+05:30",
-      "product": "INTRADAY",
-      "strategy": "MOMENTUM_BREAKOUT",
-      "momentum_score": 127.7
+      "exit_time": "2026-12-16T15:15:00.025019+05:30",
+      "exit_reason": "EOD_SQUARE_OFF",
+      "gross_pnl": 8.8,
+      "net_pnl": 4.29,
+      "charges": 4.51,
+      "charges_breakdown": {
+        "brokerage": 2.59,
+        "stt": 1.08,
+        "exchange_charges": 0.26,
+        "sebi_charges": 0.01,
+        "stamp_duty": 0.06,
+        "gst": 0.51,
+        "total_charges": 4.51
+      }
     }
   ],
-  "closed_trades": [],
-  "last_updated": "2026-12-16T15:00:07.533333+05:30"
+  "last_updated": "2026-12-16T15:15:03.611838+05:30"
 }
