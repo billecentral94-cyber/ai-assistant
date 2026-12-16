@@ -18,8 +18,21 @@
       "product": "INTRADAY",
       "strategy": "MOMENTUM_BREAKOUT",
       "momentum_score": 126.0
+    },
+    {
+      "symbol": "SBIN",
+      "direction": "SHORT",
+      "entry_price": 1079.2,
+      "stop_loss": 1086.76,
+      "target": 1060.3,
+      "risk_points": 7.56,
+      "quantity": 4,
+      "entry_time": "2026-12-16T13:32:36.036744+05:30",
+      "product": "INTRADAY",
+      "strategy": "MOMENTUM_BREAKOUT",
+      "momentum_score": 127.7
     }
   ],
   "closed_trades": [],
-  "last_updated": "2026-12-16T09:51:06.766884+05:30"
+  "last_updated": "2026-12-16T13:32:53.168239+05:30"
 }

@@ -3,7 +3,55 @@
   "initial_capital": 5000.0,
   "current_capital": 5301.2,
   "daily_pnl": 0.0,
-  "open_positions": [],
+  "open_positions": [
+    {
+      "symbol": "BANKNIFTY",
+      "direction": "BEARISH",
+      "product": "F&O OPTIONS SPREAD",
+      "strategy_name": "Bear Put Spread",
+      "strategy_type": "Debit Spread",
+      "entry_price": 63264.65,
+      "stop_loss": 63464.65,
+      "initial_stop_loss": 63464.65,
+      "target_1": 63000.0,
+      "lots": 1,
+      "lotsize": 30,
+      "quantity": 30,
+      "entry_time": "2026-12-16T13:32:36.036744+05:30",
+      "entry_premium_info": {
+        "buy_premium": 718.9,
+        "sell_premium": 630.3,
+        "net_debit": 88.6,
+        "lotsize": 30,
+        "leg_details": [
+          {
+            "strike": 63300.0,
+            "option_type": "PE",
+            "action": "BUY",
+            "token": "59942",
+            "symbol": "BANKNIFTY29DEC2663300PE",
+            "expiry": "2026-12-29",
+            "ltp": 718.6,
+            "fill_price": 718.9,
+            "bid": 717.05,
+            "ask": 718.9
+          },
+          {
+            "strike": 63100.0,
+            "option_type": "PE",
+            "action": "SELL",
+            "token": "59938",
+            "symbol": "BANKNIFTY29DEC2663100PE",
+            "expiry": "2026-12-29",
+            "ltp": 634.75,
+            "fill_price": 630.3,
+            "bid": 630.3,
+            "ask": 634.1
+          }
+        ]
+      }
+    }
+  ],
   "closed_trades": [],
   "readiness_gates": {
     "total_trades": 0,
@@ -32,24 +80,24 @@
   "ml_regime_status": {
     "NIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.3855,
+      "confidence": 0.4538,
       "probabilities": {
-        "p_chop": 0.3855,
-        "p_bull": 0.3378,
-        "p_bear": 0.2767
+        "p_chop": 0.4538,
+        "p_bull": 0.3302,
+        "p_bear": 0.2161
       },
       "recommendation": "CASH"
     },
     "BANKNIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.3881,
+      "confidence": 0.4307,
       "probabilities": {
-        "p_chop": 0.3654,
-        "p_bull": 0.3881,
-        "p_bear": 0.2465
+        "p_chop": 0.4307,
+        "p_bull": 0.2716,
+        "p_bear": 0.2977
       },
       "recommendation": "CASH"
     }
   },
-  "last_updated": "2026-12-16T09:51:06.720951+05:30"
+  "last_updated": "2026-12-16T13:32:52.378186+05:30"
 }
