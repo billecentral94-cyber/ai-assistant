@@ -18,8 +18,21 @@
       "product": "INTRADAY",
       "strategy": "MOMENTUM_BREAKOUT",
       "momentum_score": 96.0
+    },
+    {
+      "symbol": "COALINDIA",
+      "direction": "BUY",
+      "entry_price": 389.75,
+      "stop_loss": 387.02,
+      "target": 396.57,
+      "risk_points": 2.73,
+      "quantity": 11,
+      "entry_time": "2026-12-18T14:30:01.336020+05:30",
+      "product": "INTRADAY",
+      "strategy": "MOMENTUM_BREAKOUT",
+      "momentum_score": 99.6
     }
   ],
   "closed_trades": [],
-  "last_updated": "2026-12-18T14:15:02.703672+05:30"
+  "last_updated": "2026-12-18T14:30:05.780087+05:30"
 }

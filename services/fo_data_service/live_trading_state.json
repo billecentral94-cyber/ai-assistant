@@ -50,6 +50,100 @@
           }
         ]
       }
+    },
+    {
+      "symbol": "NIFTY",
+      "direction": "BULLISH",
+      "product": "F&O OPTIONS SPREAD",
+      "strategy_name": "Bull Call Spread",
+      "strategy_type": "Debit Spread",
+      "entry_price": 25779.95,
+      "stop_loss": 25704.95,
+      "initial_stop_loss": 25704.95,
+      "target_1": 25900.0,
+      "lots": 1,
+      "lotsize": 65,
+      "quantity": 65,
+      "entry_time": "2026-12-18T14:30:01.336020+05:30",
+      "entry_premium_info": {
+        "buy_premium": 117.9,
+        "sell_premium": 73.05,
+        "net_debit": 44.85,
+        "lotsize": 65,
+        "leg_details": [
+          {
+            "strike": 25800.0,
+            "option_type": "CE",
+            "action": "BUY",
+            "token": "58678",
+            "symbol": "NIFTY22DEC2625800CE",
+            "expiry": "2026-12-22",
+            "ltp": 117.95,
+            "fill_price": 117.9,
+            "bid": 117.6,
+            "ask": 117.9
+          },
+          {
+            "strike": 25900.0,
+            "option_type": "CE",
+            "action": "SELL",
+            "token": "58726",
+            "symbol": "NIFTY22DEC2625900CE",
+            "expiry": "2026-12-22",
+            "ltp": 73.15,
+            "fill_price": 73.05,
+            "bid": 73.05,
+            "ask": 73.15
+          }
+        ]
+      }
+    },
+    {
+      "symbol": "BANKNIFTY",
+      "direction": "BULLISH",
+      "product": "F&O OPTIONS SPREAD",
+      "strategy_name": "Bull Call Spread",
+      "strategy_type": "Debit Spread",
+      "entry_price": 63948.15,
+      "stop_loss": 63800.0,
+      "initial_stop_loss": 63800.0,
+      "target_1": 64300.0,
+      "lots": 1,
+      "lotsize": 30,
+      "quantity": 30,
+      "entry_time": "2026-12-18T14:30:01.336020+05:30",
+      "entry_premium_info": {
+        "buy_premium": 749.2,
+        "sell_premium": 642.15,
+        "net_debit": 107.05,
+        "lotsize": 30,
+        "leg_details": [
+          {
+            "strike": 63900.0,
+            "option_type": "CE",
+            "action": "BUY",
+            "token": "59953",
+            "symbol": "BANKNIFTY29DEC2663900CE",
+            "expiry": "2026-12-29",
+            "ltp": 750.15,
+            "fill_price": 749.2,
+            "bid": 747.15,
+            "ask": 749.2
+          },
+          {
+            "strike": 64100.0,
+            "option_type": "CE",
+            "action": "SELL",
+            "token": "59957",
+            "symbol": "BANKNIFTY29DEC2664100CE",
+            "expiry": "2026-12-29",
+            "ltp": 643.25,
+            "fill_price": 642.15,
+            "bid": 642.15,
+            "ask": 643.0
+          }
+        ]
+      }
     }
   ],
   "closed_trades": [],
@@ -80,11 +174,11 @@
   "ml_regime_status": {
     "NIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.4235,
+      "confidence": 0.4374,
       "probabilities": {
-        "p_chop": 0.1862,
-        "p_bull": 0.3902,
-        "p_bear": 0.4235
+        "p_chop": 0.4374,
+        "p_bull": 0.39,
+        "p_bear": 0.1726
       },
       "recommendation": "CASH"
     },
@@ -99,5 +193,5 @@
       "recommendation": "CASH"
     }
   },
-  "last_updated": "2026-12-18T14:15:02.630672+05:30"
+  "last_updated": "2026-12-18T14:30:05.055125+05:30"
 }
