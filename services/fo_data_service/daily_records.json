@@ -800,5 +800,284 @@
       },
       "all_gates_passed": false
     }
+  },
+  {
+    "date": "2026-12-18",
+    "total_pnl": 826.86,
+    "fo_pnl": 822.93,
+    "equity_pnl": 3.93,
+    "trades_count": 5,
+    "capital": 7281.49,
+    "trades": [
+      {
+        "symbol": "NIFTY",
+        "direction": "BULLISH",
+        "underlying_entry_spot": 25767.1,
+        "underlying_exit_spot": 25798.0,
+        "lots": 1,
+        "lotsize": 65,
+        "quantity": 65,
+        "entry_time": "2026-12-18T14:10:49.841472+05:30",
+        "exit_time": "2026-12-18T15:15:00.009083+05:30",
+        "exit_reason": "EOD_SQUARE_OFF",
+        "gross_pnl": 396.5,
+        "charges": 123.57,
+        "charges_breakdown": {
+          "brokerage": 80.0,
+          "stt": 15.79,
+          "exchange_charges": 10.92,
+          "sebi_charges": 0.03,
+          "stamp_duty": 0.46,
+          "gst": 16.37,
+          "total_charges": 123.57
+        },
+        "net_pnl": 272.93,
+        "strategy": "Bull Call Spread",
+        "entry_legs": [
+          {
+            "strike": 25750.0,
+            "option_type": "CE",
+            "action": "BUY",
+            "token": "58666",
+            "symbol": "NIFTY22DEC2625750CE",
+            "expiry": "2026-12-22",
+            "ltp": 134.05,
+            "fill_price": 134.15,
+            "bid": 133.95,
+            "ask": 134.15
+          },
+          {
+            "strike": 25850.0,
+            "option_type": "CE",
+            "action": "SELL",
+            "token": "58704",
+            "symbol": "NIFTY22DEC2625850CE",
+            "expiry": "2026-12-22",
+            "ltp": 86.2,
+            "fill_price": 86.15,
+            "bid": 86.15,
+            "ask": 86.35
+          }
+        ],
+        "exit_legs": [
+          {
+            "strike": 25750.0,
+            "option_type": "CE",
+            "action": "BUY",
+            "token": "58666",
+            "symbol": "NIFTY22DEC2625750CE",
+            "expiry": "2026-12-22",
+            "ltp": 156.7,
+            "fill_price": 156.75,
+            "bid": 156.75,
+            "ask": 157.1
+          },
+          {
+            "strike": 25850.0,
+            "option_type": "CE",
+            "action": "SELL",
+            "token": "58704",
+            "symbol": "NIFTY22DEC2625850CE",
+            "expiry": "2026-12-22",
+            "ltp": 102.65,
+            "fill_price": 102.65,
+            "bid": 102.35,
+            "ask": 102.65
+          }
+        ]
+      },
+      {
+        "symbol": "NIFTY",
+        "direction": "BULLISH",
+        "underlying_entry_spot": 25779.95,
+        "underlying_exit_spot": 25798.0,
+        "lots": 1,
+        "lotsize": 65,
+        "quantity": 65,
+        "entry_time": "2026-12-18T14:30:01.336020+05:30",
+        "exit_time": "2026-12-18T15:15:00.009083+05:30",
+        "exit_reason": "EOD_SQUARE_OFF",
+        "gross_pnl": 159.25,
+        "charges": 118.58,
+        "charges_breakdown": {
+          "brokerage": 80.0,
+          "stt": 13.04,
+          "exchange_charges": 9.08,
+          "sebi_charges": 0.03,
+          "stamp_duty": 0.39,
+          "gst": 16.04,
+          "total_charges": 118.58
+        },
+        "net_pnl": 40.67,
+        "strategy": "Bull Call Spread",
+        "entry_legs": [
+          {
+            "strike": 25800.0,
+            "option_type": "CE",
+            "action": "BUY",
+            "token": "58678",
+            "symbol": "NIFTY22DEC2625800CE",
+            "expiry": "2026-12-22",
+            "ltp": 117.95,
+            "fill_price": 117.9,
+            "bid": 117.6,
+            "ask": 117.9
+          },
+          {
+            "strike": 25900.0,
+            "option_type": "CE",
+            "action": "SELL",
+            "token": "58726",
+            "symbol": "NIFTY22DEC2625900CE",
+            "expiry": "2026-12-22",
+            "ltp": 73.15,
+            "fill_price": 73.05,
+            "bid": 73.05,
+            "ask": 73.15
+          }
+        ],
+        "exit_legs": [
+          {
+            "strike": 25800.0,
+            "option_type": "CE",
+            "action": "BUY",
+            "token": "58678",
+            "symbol": "NIFTY22DEC2625800CE",
+            "expiry": "2026-12-22",
+            "ltp": 128.0,
+            "fill_price": 127.6,
+            "bid": 127.6,
+            "ask": 127.85
+          },
+          {
+            "strike": 25900.0,
+            "option_type": "CE",
+            "action": "SELL",
+            "token": "58726",
+            "symbol": "NIFTY22DEC2625900CE",
+            "expiry": "2026-12-22",
+            "ltp": 80.2,
+            "fill_price": 80.3,
+            "bid": 80.15,
+            "ask": 80.3
+          }
+        ]
+      },
+      {
+        "symbol": "BANKNIFTY",
+        "direction": "BULLISH",
+        "underlying_entry_spot": 63948.15,
+        "underlying_exit_spot": 63984.9,
+        "lots": 1,
+        "lotsize": 30,
+        "quantity": 30,
+        "entry_time": "2026-12-18T14:30:01.336020+05:30",
+        "exit_time": "2026-12-18T15:15:00.009083+05:30",
+        "exit_reason": "EOD_SQUARE_OFF",
+        "gross_pnl": 551.25,
+        "charges": 41.92,
+        "charges_breakdown": {
+          "brokerage": 40.0,
+          "total_charges": 41.92
+        },
+        "net_pnl": 509.33,
+        "strategy": "Bull Call Spread",
+        "entry_legs": [
+          {
+            "strike": 63900.0,
+            "option_type": "CE",
+            "action": "BUY",
+            "token": "59953",
+            "symbol": "BANKNIFTY29DEC2663900CE",
+            "expiry": "2026-12-29",
+            "ltp": 750.15,
+            "fill_price": 749.2,
+            "bid": 747.15,
+            "ask": 749.2
+          },
+          {
+            "strike": 64100.0,
+            "option_type": "CE",
+            "action": "SELL",
+            "token": "59957",
+            "symbol": "BANKNIFTY29DEC2664100CE",
+            "expiry": "2026-12-29",
+            "ltp": 643.25,
+            "fill_price": 642.15,
+            "bid": 642.15,
+            "ask": 643.0
+          }
+        ],
+        "exit_legs": []
+      },
+      {
+        "symbol": "HDFCBANK",
+        "direction": "BUY",
+        "entry_price": 881.15,
+        "exit_price": 882.1,
+        "quantity": 5,
+        "entry_time": "2026-12-18T14:10:49.841472+05:30",
+        "exit_time": "2026-12-18T15:15:00.009083+05:30",
+        "exit_reason": "EOD_SQUARE_OFF",
+        "gross_pnl": 4.75,
+        "net_pnl": 0.15,
+        "charges": 4.6,
+        "charges_breakdown": {
+          "brokerage": 2.64,
+          "stt": 1.1,
+          "exchange_charges": 0.26,
+          "sebi_charges": 0.01,
+          "stamp_duty": 0.07,
+          "gst": 0.52,
+          "total_charges": 4.6
+        }
+      },
+      {
+        "symbol": "COALINDIA",
+        "direction": "BUY",
+        "entry_price": 389.75,
+        "exit_price": 390.5,
+        "quantity": 11,
+        "entry_time": "2026-12-18T14:30:01.336020+05:30",
+        "exit_time": "2026-12-18T15:15:00.009083+05:30",
+        "exit_reason": "EOD_SQUARE_OFF",
+        "gross_pnl": 8.25,
+        "net_pnl": 3.78,
+        "charges": 4.47,
+        "charges_breakdown": {
+          "brokerage": 2.57,
+          "stt": 1.07,
+          "exchange_charges": 0.25,
+          "sebi_charges": 0.01,
+          "stamp_duty": 0.06,
+          "gst": 0.51,
+          "total_charges": 4.47
+        }
+      }
+    ],
+    "gates": {
+      "total_trades": 3,
+      "wins": 3,
+      "losses": 0,
+      "win_rate_pct": 100.0,
+      "profit_factor": 999.0,
+      "max_drawdown_pct": 0.0,
+      "gate_1_win_rate": {
+        "value": 100.0,
+        "threshold": 55.0,
+        "passed": true
+      },
+      "gate_2_profit_factor": {
+        "value": 999.0,
+        "threshold": 1.5,
+        "passed": true
+      },
+      "gate_3_max_drawdown": {
+        "value": 0.0,
+        "threshold": 4.0,
+        "passed": true
+      },
+      "all_gates_passed": true
+    }
   }
 ]
