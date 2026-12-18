@@ -80,24 +80,24 @@
   "ml_regime_status": {
     "NIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.4285,
+      "confidence": 0.4235,
       "probabilities": {
-        "p_chop": 0.2064,
-        "p_bull": 0.4285,
-        "p_bear": 0.365
+        "p_chop": 0.1862,
+        "p_bull": 0.3902,
+        "p_bear": 0.4235
       },
       "recommendation": "CASH"
     },
     "BANKNIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.4775,
+      "confidence": 0.4929,
       "probabilities": {
-        "p_chop": 0.4775,
-        "p_bull": 0.2779,
-        "p_bear": 0.2446
+        "p_chop": 0.4929,
+        "p_bull": 0.2517,
+        "p_bear": 0.2553
       },
       "recommendation": "CASH"
     }
   },
-  "last_updated": "2026-12-18T14:11:09.518236+05:30"
+  "last_updated": "2026-12-18T14:15:02.630672+05:30"
 }
