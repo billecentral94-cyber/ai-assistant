@@ -169,3 +169,79 @@ class TestPaperTradingAuditGate:
             "total_pnl": 5800.0,
             "capital": 505800.0
         }) is True
+
+    def test_opened_position_includes_strategy_name(self, setup_paper_trader):
+        trader = setup_paper_trader
+        t1 = datetime(2026, 12, 7, 13, 27, tzinfo=IST)
+        signal = Signal(
+            symbol="BANKNIFTY",
+            direction="BULLISH",
+            confluence_score=4,
+            confluences_triggered=["Long Buildup"],
+            entry_price=63861.95,
+            stop_loss=63661.95,
+            target_1=64000.0,
+            target_2=64200.0,
+            risk_reward_ratio=1.5,
+            recommended_strategy={"strategy_name": "Bull Call Spread", "strategy_type": "Debit Spread"},
+            position_size={"lots": 1, "quantity": 30, "risk_pct": 1.0},
+            is_actionable=True,
+            timestamp=t1
+        )
+        res = trader.process_cycle(underlying="BANKNIFTY", current_spot=63861.95, signal=signal, timestamp=t1)
+        pos = res["events"][0]["position"]
+        assert pos["strategy_name"] == "Bull Call Spread"
+        assert pos["product"] == "F&O OPTIONS SPREAD"
+
+    def test_hard_rupee_stop_loss_bearish_debit_spread_directionality(self, setup_paper_trader):
+        trader = setup_paper_trader
+        trader.angel_session = object()  # Enable MTM branch
+        t1 = datetime(2026, 11, 23, 10, 0, tzinfo=IST)
+        trader.open_positions.append({
+            "symbol": "NIFTY",
+            "direction": "BEARISH",
+            "strategy_name": "Bear Put Spread",
+            "entry_price": 25500.0,
+            "initial_stop_loss": 25600.0,
+            "stop_loss": 25600.0,
+            "target_1": 25300.0,
+            "lots": 1,
+            "lotsize": 65,
+            "quantity": 65,
+            "entry_time": t1.isoformat(),
+            "entry_premium_info": {
+                "net_debit": 80.0,
+                "lotsize": 65,
+                "leg_details": [
+                    {"strike": 25500.0, "option_type": "PE", "action": "BUY", "fill_price": 200.0},
+                    {"strike": 25300.0, "option_type": "PE", "action": "SELL", "fill_price": 120.0},
+                ],
+            },
+        })
+
+        # Case 1: Bear Put spread widens in our favor (curr_debit=110 > entry_debit=80 -> +1950 profit!)
+        # Must NOT trigger HARD_RUPEE_STOP_LOSS
+        trader._get_spread_premium = lambda legs, sym, is_closing=True: {
+            "net_debit": 110.0,
+            "leg_details": [
+                {"strike": 25500.0, "option_type": "PE", "action": "BUY", "fill_price": 250.0},
+                {"strike": 25300.0, "option_type": "PE", "action": "SELL", "fill_price": 140.0},
+            ],
+        }
+        res_profit = trader.process_cycle(underlying="NIFTY", current_spot=25420.0, signal=None, timestamp=t1)
+        assert res_profit["open_positions"] == 1
+        assert len(res_profit["events"]) == 0
+
+        # Case 2: Bear Put spread narrows against us (curr_debit=60 < entry_debit=80 -> -1300 loss > 750!)
+        # MUST trigger HARD_RUPEE_STOP_LOSS
+        trader._get_spread_premium = lambda legs, sym, is_closing=True: {
+            "net_debit": 60.0,
+            "leg_details": [
+                {"strike": 25500.0, "option_type": "PE", "action": "BUY", "fill_price": 150.0},
+                {"strike": 25300.0, "option_type": "PE", "action": "SELL", "fill_price": 90.0},
+            ],
+        }
+        res_loss = trader.process_cycle(underlying="NIFTY", current_spot=25520.0, signal=None, timestamp=t1)
+        assert res_loss["open_positions"] == 0
+        assert res_loss["events"][0]["trade"]["exit_reason"] == "HARD_RUPEE_STOP_LOSS"
+        assert res_loss["events"][0]["trade"]["net_pnl"] < 0

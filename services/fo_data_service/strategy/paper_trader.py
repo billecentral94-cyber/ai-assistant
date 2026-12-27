@@ -51,6 +51,7 @@ class PaperTrader:
         self.closed_trades: List[Dict[str, Any]] = []
         self.daily_pnl = 0.0
         self.last_stop_times: Dict[str, datetime] = {}
+        self.last_state_date: Optional[str] = None
 
         # Cache: maps "SYMBOL_STRIKE_TYPE" -> contract info dict
         self._token_cache: Dict[str, Dict[str, Any]] = {}
@@ -292,27 +293,52 @@ class PaperTrader:
             exit_reason = ""
             exit_price = current_spot
 
-            if is_eod:
-                should_close = True
-                exit_reason = "EOD_SQUARE_OFF"
-            elif direction == "BULLISH":
-                if current_spot <= sl:
+            # Hard Rupee Stop Loss Check (Live intraday drawdown guard)
+            hard_sl_rupees = float(adaptive_cfg.get("hard_rupee_stop_loss", 750.0))
+            current_unrealized_loss = 0.0
+            if entry_premium and self.angel_session:
+                legs = entry_premium.get("leg_details", [])
+                curr_spread = self._get_spread_premium(
+                    [{"strike": l["strike"], "option_type": l["option_type"], "action": l["action"]} for l in legs],
+                    underlying,
+                    is_closing=True
+                )
+                if curr_spread:
+                    # Unrealized gross PnL for any spread (debit or credit, bullish or bearish) is
+                    # (curr_debit - entry_debit) * qty because _get_spread_premium defines
+                    # net_debit = buy_legs - sell_legs at entry and exit/MTM fill prices.
+                    entry_debit = entry_premium.get("net_debit", 0.0)
+                    curr_debit = curr_spread.get("net_debit", 0.0)
+                    est_gross_loss = (entry_debit - curr_debit) * qty
+                    if est_gross_loss > hard_sl_rupees:
+                        should_close = True
+                        exit_reason = "HARD_RUPEE_STOP_LOSS"
+                        logger.warning(
+                            f"[{underlying}] Hard Rupee Stop Loss triggered: Est. loss Rs {est_gross_loss:.2f} > limit Rs {hard_sl_rupees:.2f}"
+                        )
+
+            if not should_close:
+                if is_eod:
                     should_close = True
-                    exit_reason = "STOP_LOSS"
-                    exit_price = sl
-                elif current_spot >= tp:
-                    should_close = True
-                    exit_reason = "TARGET_1"
-                    exit_price = tp
-            elif direction == "BEARISH":
-                if current_spot >= sl:
-                    should_close = True
-                    exit_reason = "STOP_LOSS"
-                    exit_price = sl
-                elif current_spot <= tp:
-                    should_close = True
-                    exit_reason = "TARGET_1"
-                    exit_price = tp
+                    exit_reason = "EOD_SQUARE_OFF"
+                elif direction == "BULLISH":
+                    if current_spot <= sl:
+                        should_close = True
+                        exit_reason = "STOP_LOSS"
+                        exit_price = sl
+                    elif current_spot >= tp:
+                        should_close = True
+                        exit_reason = "TARGET_1"
+                        exit_price = tp
+                elif direction == "BEARISH":
+                    if current_spot >= sl:
+                        should_close = True
+                        exit_reason = "STOP_LOSS"
+                        exit_price = sl
+                    elif current_spot <= tp:
+                        should_close = True
+                        exit_reason = "TARGET_1"
+                        exit_price = tp
 
             if should_close:
                 # --- 100% REAL MARKET EXECUTION & STATUTORY CHARGES ---
@@ -383,10 +409,13 @@ class PaperTrader:
                 legs = (entry_premium or {}).get("leg_details", [])
                 if len(legs) >= 2:
                     strike_width = abs(legs[0].get("strike", 0) - legs[1].get("strike", 0))
-                    if strike_width > 0:
-                        max_possible_profit = strike_width * qty
-                        if gross_pnl > max_possible_profit:
-                            gross_pnl = max_possible_profit
+                else:
+                    # Default step width: 100 for Bank Nifty, 50 for Nifty, spread width = 2 steps
+                    strike_width = 200.0 if underlying.upper() == "BANKNIFTY" else 100.0
+
+                max_possible_profit = strike_width * qty
+                if gross_pnl > max_possible_profit:
+                    gross_pnl = max_possible_profit
                 gross_pnl = round(gross_pnl, 2)
 
                 net_pnl = round(gross_pnl - costs, 2)
@@ -394,7 +423,7 @@ class PaperTrader:
                 self.current_capital += net_pnl
                 self.daily_pnl += net_pnl
 
-                if exit_reason == "STOP_LOSS":
+                if exit_reason in ("STOP_LOSS", "HARD_RUPEE_STOP_LOSS"):
                     self.last_stop_times[underlying] = now
 
                 closed_trade = {
@@ -412,12 +441,14 @@ class PaperTrader:
                     "charges": costs,
                     "charges_breakdown": charges_breakdown,
                     "net_pnl": net_pnl,
-                    "strategy": pos["strategy_name"],
+                    "strategy": pos.get("strategy_name") or pos.get("strategy", "Defined Spread"),
                     "entry_legs": (entry_premium or {}).get("leg_details", []),
                     "exit_legs": (exit_premium or {}).get("leg_details", [])
                 }
                 self.closed_trades.append(closed_trade)
                 events.append({"event": "POSITION_CLOSED", "trade": closed_trade})
+            else:
+                active_positions.append(pos)
 
         self.open_positions = active_positions
 
@@ -454,6 +485,14 @@ class PaperTrader:
                 strategy_legs = signal.recommended_strategy.get("legs", [])
                 if strategy_legs and self.angel_session:
                     entry_premium_info = self._get_spread_premium(strategy_legs, underlying, is_closing=False)
+
+                # In live mode with active session, require live quotes. In offline unit test mode (angel_session is None), allow mock simulation.
+                if self.angel_session is not None and not entry_premium_info:
+                    logger.warning(
+                        f"[{underlying}] ENTRY REJECTED: Could not fetch verified live option quotes from Angel One. "
+                        f"Skipping unpriced phantom position."
+                    )
+                else:
                     if entry_premium_info:
                         logger.info(
                             f"[{underlying}] Live entry fills: "
@@ -462,25 +501,27 @@ class PaperTrader:
                             f"Net Debit={entry_premium_info['net_debit']} | "
                             f"Lot Size={entry_premium_info['lotsize']}"
                         )
-                    else:
-                        logger.info(f"[{underlying}] Could not fetch live quotes; will use theoretical P&L proxy.")
 
-                pos_lotsize = (entry_premium_info.get("lotsize") if entry_premium_info else None) or (30 if underlying.upper() == "BANKNIFTY" else 65)
-                new_pos = {
-                    "symbol": underlying,
-                    "direction": signal.direction,
-                    "entry_price": signal.entry_price,
-                    "stop_loss": signal.stop_loss,
-                    "initial_stop_loss": signal.stop_loss,
-                    "target_1": signal.target_1,
-                    "lots": signal.position_size["lots"],
-                    "lotsize": pos_lotsize,
-                    "quantity": signal.position_size["lots"] * pos_lotsize,
-                    "entry_time": now.isoformat(),
-                    "entry_premium_info": entry_premium_info
-                }
-                self.open_positions.append(new_pos)
-                events.append({"event": "POSITION_OPENED", "position": new_pos})
+                    pos_lotsize = (entry_premium_info.get("lotsize") if entry_premium_info else None) or (30 if underlying.upper() == "BANKNIFTY" else 65)
+                    strategy_info = signal.recommended_strategy or {}
+                    new_pos = {
+                        "symbol": underlying,
+                        "direction": signal.direction,
+                        "product": "F&O OPTIONS SPREAD",
+                        "strategy_name": strategy_info.get("strategy_name", "Defined Spread"),
+                        "strategy_type": strategy_info.get("strategy_type", "Spread"),
+                        "entry_price": signal.entry_price,
+                        "stop_loss": signal.stop_loss,
+                        "initial_stop_loss": signal.stop_loss,
+                        "target_1": signal.target_1,
+                        "lots": signal.position_size["lots"],
+                        "lotsize": pos_lotsize,
+                        "quantity": signal.position_size["lots"] * pos_lotsize,
+                        "entry_time": now.isoformat(),
+                        "entry_premium_info": entry_premium_info
+                    }
+                    self.open_positions.append(new_pos)
+                    events.append({"event": "POSITION_OPENED", "position": new_pos})
 
         return {
             "timestamp": now.isoformat(),
@@ -495,8 +536,8 @@ class PaperTrader:
 
     STATE_FILE = Path(__file__).resolve().parent.parent / "live_trading_state.json"
 
-    def save_state(self) -> None:
-        """Persist current trading state to JSON for API consumption."""
+    def save_state(self, latest_ml_regimes: Optional[Dict[str, Any]] = None) -> None:
+        """Persist current trading state to JSON for API consumption and dashboard."""
         state = {
             "engine_status": "ACTIVE",
             "initial_capital": self.initial_capital,
@@ -505,6 +546,7 @@ class PaperTrader:
             "open_positions": self.open_positions,
             "closed_trades": self.closed_trades,
             "readiness_gates": self.get_readiness_metrics(),
+            "ml_regime_status": latest_ml_regimes or {},
             "last_updated": datetime.now(IST).isoformat()
         }
         try:
@@ -521,6 +563,8 @@ class PaperTrader:
                 self.daily_pnl = state.get("daily_pnl", 0.0)
                 self.open_positions = state.get("open_positions", [])
                 self.closed_trades = state.get("closed_trades", [])
+                last_updated = state.get("last_updated")
+                self.last_state_date = str(last_updated)[:10] if last_updated else None
                 logger.info(f"Loaded persisted state from {self.STATE_FILE.name}")
                 return True
             except Exception as e:

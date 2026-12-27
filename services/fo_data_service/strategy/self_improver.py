@@ -39,7 +39,8 @@ DEFAULT_ADAPTIVE_CONFIG: Dict[str, Any] = {
     "trailing_stop_enabled": True,
     "trail_trigger_ratio": 1.2,
     "trail_lock_ratio": 0.5,
-    "max_daily_fo_trades": 6,
+    "max_daily_fo_trades": 3,
+    "hard_rupee_stop_loss": 750.0,
     "reasons_applied": []
 }
 
@@ -160,12 +161,13 @@ class SelfImprover:
 
         # Fix 3: Rapid re-entries detected
         if len(rapid_reentries) >= 1:
+            capped_trades = min(int(new_config.get("max_daily_fo_trades", 4)), 4)
             reasons.append(
                 f"Detected {len(rapid_reentries)} rapid-fire re-entry churn(s) (<2 mins apart). "
-                f"Set post-loss cooldown to 20 minutes and capped max daily F&O trades to 6."
+                f"Set post-loss cooldown to 20 minutes and capped max daily F&O trades to {capped_trades}."
             )
             new_config["cooldown_minutes_after_stop"] = 20
-            new_config["max_daily_fo_trades"] = 6
+            new_config["max_daily_fo_trades"] = capped_trades
 
         # Fix 4: Directional Asymmetry (e.g. Bearish 100% win, Bullish 0% win)
         if len(bearish_trades) >= 3 and len(bullish_trades) >= 3:

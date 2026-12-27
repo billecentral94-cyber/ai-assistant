@@ -1,0 +1,23 @@
+[Unit]
+Description=Artha AI Copilot - Autonomous F&O Data & Paper Trading Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/artha-ai-copilot/services/fo_data_service
+Environment=PYTHONUNBUFFERED=1
+Environment=TZ=Asia/Kolkata
+ExecStart=/home/ubuntu/artha-ai-copilot/services/fo_data_service/.venv/bin/python main.py auto-trade
+Restart=always
+RestartSec=15
+MemoryHigh=1200M
+MemoryMax=1600M
+
+# Clean journald logging (view with: sudo journalctl -u artha-fo-bot -f)
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

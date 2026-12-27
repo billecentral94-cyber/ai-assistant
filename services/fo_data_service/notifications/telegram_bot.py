@@ -213,6 +213,18 @@ class TelegramNotifier:
             self.ntfy.send_trade_closed(trade)
         return self.send_message(msg)
 
+    def send_signal_alert(self, signal: Any) -> bool:
+        """Alias for sending signal notifications."""
+        return self.send_message(f"SIGNAL: {getattr(signal, 'symbol', '')} {getattr(signal, 'direction', '')}")
+
+    def send_trade_closed_alert(self, trade: Dict[str, Any]) -> bool:
+        """Alias for send_trade_closed."""
+        return self.send_trade_closed(trade)
+
+    def send_risk_alert(self, alert_type: str, message: str) -> bool:
+        """Dispatches risk engine alert."""
+        return self.send_message(f"RISK ALERT [{alert_type}]: {message}")
+
     def send_error_alert(self, context: str, error_msg: str) -> bool:
         """Dispatches immediate notification if any error occurs."""
         now_str = time.strftime("%H:%M:%S IST")

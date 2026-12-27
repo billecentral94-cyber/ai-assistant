@@ -17,13 +17,14 @@ import pytz
 
 from config.settings import settings
 from db.connection import init_db, get_engine
-from orchestrator.scheduler import is_market_open, get_next_run_time, IST, MarketScheduler
+from orchestrator.scheduler import is_market_open, is_trading_day, get_next_run_time, IST, MarketScheduler
 from orchestrator.runner import FetchOrchestrator
 from audit.reporter import DailyAuditReporter
 from strategy.signal_generator import SignalGenerator
 from strategy.paper_trader import PaperTrader
 from strategy.equity_intraday_trader import EquityIntradayTrader, EQUITY_UNIVERSE
 from strategy.self_improver import SelfImprover
+from ml.model_trainer import train_all_models
 from notifications.telegram_bot import TelegramNotifier, archive_daily_record
 
 logging.basicConfig(
@@ -206,7 +207,10 @@ def _run_trade_cycle(orchestrator, analytics_engine, signal_gen, paper_trader, u
             analytics["spot_price"] = spot
 
         if spot <= 0:
-            logger.warning(f"[{underlying}] No spot price available. Skipping signal generation.")
+            logger.warning(f"[{underlying}] No spot price available for signal generation.")
+            # Still process existing positions for EOD square-off if open
+            if paper_trader.open_positions:
+                paper_trader.process_cycle(underlying=underlying, current_spot=0.0, signal=None, timestamp=now_ist)
             return
 
         # 2b. Get market context for chop filter + VWAP gate
@@ -233,10 +237,15 @@ def _run_trade_cycle(orchestrator, analytics_engine, signal_gen, paper_trader, u
             market_context=market_ctx
         )
 
+        gate_tags = [
+            c for c in (signal.confluences_triggered or [])
+            if any(tag in c for tag in ("[ML VETO]", "[ML CONFIRM]", "[ML ADVISORY]", "[CHOP FILTER]", "[VWAP GATE]"))
+        ]
+        gate_suffix = f" | Gates: {' ; '.join(gate_tags)}" if gate_tags else ""
         logger.info(
             f"[{underlying}] Signal: {signal.direction} | "
             f"Confluence: {signal.confluence_score}/5 | "
-            f"Actionable: {signal.is_actionable}"
+            f"Actionable: {signal.is_actionable}{gate_suffix}"
         )
 
         # 4. Feed into paper trader (auto entry, SL/target check, EOD square-off)
@@ -251,17 +260,19 @@ def _run_trade_cycle(orchestrator, analytics_engine, signal_gen, paper_trader, u
         for event in result.get("events", []):
             if event["event"] == "POSITION_OPENED":
                 pos = event["position"]
+                strat_name = pos.get("strategy_name") or pos.get("strategy", "Defined Spread")
                 logger.info(
                     f"[TRADE] OPENED {pos['direction']} {pos['symbol']} @ {pos['entry_price']} | "
                     f"SL: {pos['stop_loss']} | Target: {pos['target_1']} | "
-                    f"Strategy: {pos['strategy_name']}"
+                    f"Strategy: {strat_name}"
                 )
             elif event["event"] == "POSITION_CLOSED":
                 trade = event["trade"]
-                pnl_sign = "+" if trade["net_pnl"] >= 0 else ""
+                pnl_sign = "+" if trade.get("net_pnl", 0) >= 0 else ""
+                exit_px = trade.get("exit_price") or trade.get("underlying_exit_spot", 0.0)
                 logger.info(
-                    f"[TRADE] CLOSED {trade['direction']} {trade['symbol']} @ {trade['exit_price']} | "
-                    f"Reason: {trade['exit_reason']} | PnL: {pnl_sign}{trade['net_pnl']}"
+                    f"[TRADE] CLOSED {trade.get('direction')} {trade.get('symbol')} @ {exit_px} | "
+                    f"Reason: {trade.get('exit_reason')} | PnL: {pnl_sign}{trade.get('net_pnl')}"
                 )
 
         return signal
@@ -410,7 +421,8 @@ def cmd_auto_trade(args):
 
     underlyings = settings.UNDERLYINGS
     eod_audit_done_today = False
-    last_audit_date = None
+    today_str = str(datetime.now(IST).date())
+    last_audit_date = datetime.now(IST).date() if getattr(paper_trader, "last_state_date", None) == today_str else None
 
     # ── Simulate Mode: run one cycle immediately then exit ──
     if getattr(args, 'simulate_cycle', False):
@@ -463,6 +475,7 @@ def cmd_auto_trade(args):
             last_signal_dir = "NEUTRAL"
             nifty_sig_text = "NEUTRAL"
             banknifty_sig_text = "NEUTRAL"
+            ml_regimes_summary = {}
             for sym in underlyings:
                 try:
                     sig = _run_trade_cycle(orchestrator, analytics_engine, signal_gen, paper_trader, sym, now_ist)
@@ -475,7 +488,26 @@ def cmd_auto_trade(args):
                     logger.error(f"F&O cycle error for {sym}: {fo_err}")
                     telegram.send_error_alert(f"F&O Engine ({sym})", str(fo_err))
 
-            paper_trader.save_state()
+            # Capture current ML regime status for dashboard telemetry
+            if hasattr(signal_gen, "ml_engine"):
+                for sym in underlyings:
+                    if signal_gen.ml_engine.is_ready(sym):
+                        analytics_pack = analytics_engine.get_latest_analytics(sym)
+                        ctx = analytics_engine.get_market_context(sym)
+                        ml_res = signal_gen.ml_engine.predict_regime(
+                            underlying=sym,
+                            captured_at=now_ist,
+                            analytics_dict=analytics_pack,
+                            market_context=ctx
+                        )
+                        ml_regimes_summary[sym] = {
+                            "regime": ml_res.get("regime"),
+                            "confidence": ml_res.get("confidence"),
+                            "probabilities": ml_res.get("probabilities"),
+                            "recommendation": ml_res.get("recommendation")
+                        }
+
+            paper_trader.save_state(latest_ml_regimes=ml_regimes_summary)
 
             # Dispatch F&O order execution & closure alerts
             if len(paper_trader.open_positions) > prev_fo_open:
@@ -566,6 +598,15 @@ def cmd_auto_trade(args):
             except Exception as imp_err:
                 logger.error(f"Self-improvement engine error: {imp_err}")
 
+            # ── Incremental ML Regime Model Retraining ──
+            try:
+                retrain_results = train_all_models()
+                if hasattr(signal_gen, "ml_engine") and retrain_results:
+                    signal_gen.ml_engine._load_models()
+                    logger.info("Reloaded updated ML regime models into live signal generator.")
+            except Exception as ml_err:
+                logger.error(f"EOD ML retraining error: {ml_err}")
+
             # Also run the data gap audit
             try:
                 reporter = DailyAuditReporter()
@@ -576,19 +617,21 @@ def cmd_auto_trade(args):
 
             paper_trader.save_state()
             eod_audit_done_today = True
-            logger.info("EOD reconciliation complete. Exiting autonomous engine for the day.")
-            break
+            logger.info("EOD reconciliation complete for today. Entering standby until next session.")
 
         else:
             logger.info(f"Market CLOSED ({reason}). Standing by...")
-            if reason in ("post_market", "weekend", "trading_holiday"):
-                logger.info(f"Market closed ({reason}). Daily session finished.")
-                break
 
-        # Sleep until next 15-minute scheduled bar
-        next_run = get_next_run_time(now_ist, interval_minutes=settings.INTERVAL_MINUTES)
-        sleep_seconds = max((next_run - datetime.now(IST)).total_seconds(), 5.0)
-        logger.info(f"Next cycle at {next_run.strftime('%H:%M:%S IST')} (sleeping {sleep_seconds:.0f}s via Hardware Wake Timer)")
+        # Sleep until next 15-minute scheduled bar (or 15:35 IST EOD reconciliation on trading days)
+        curr_ist = datetime.now(IST)
+        if is_trading_day(curr_ist.date()) and not eod_audit_done_today and curr_ist.strftime("%H:%M") >= "15:30" and curr_ist.strftime("%H:%M") < "15:35":
+            next_run = curr_ist.replace(hour=15, minute=35, second=5, microsecond=0)
+            sleep_seconds = max((next_run - curr_ist).total_seconds(), 5.0)
+            logger.info(f"Market closed for trading; waiting for EOD reconciliation & ML retraining at {next_run.strftime('%H:%M:%S IST')} ({sleep_seconds:.0f}s)")
+        else:
+            next_run = get_next_run_time(now_ist, interval_minutes=settings.INTERVAL_MINUTES)
+            sleep_seconds = max((next_run - curr_ist).total_seconds(), 5.0)
+            logger.info(f"Next cycle at {next_run.strftime('%H:%M:%S IST')} (sleeping {sleep_seconds:.0f}s via Hardware Wake Timer)")
         _hardware_wake_sleep(sleep_seconds)
 
 

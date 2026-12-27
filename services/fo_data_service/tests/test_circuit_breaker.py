@@ -113,10 +113,10 @@ class TestFallbackEngagementAuditGate:
         captured_time = datetime.now(IST)
         fallback_rows = make_mock_opt_rows(underlying="NIFTY", count=10, source="angelone", timestamp=captured_time)
 
-        # Mock primary (nsepython) raising Exception, and fallback (Angel One) returning valid rows
-        with patch.object(orchestrator.nse_opt_primary, "fetch", side_effect=RuntimeError("NSE 403 Forbidden")):
-            with patch.object(orchestrator.angel_opt_fallback, "fetch", return_value=fallback_rows):
-                with patch.object(orchestrator.nse_opt_primary, "fetch_spot_price", return_value=24200.0):
+        # Mock primary (Angel One) raising Exception, and fallback (NSE) returning valid rows
+        with patch.object(orchestrator.angel_opt_primary, "fetch", side_effect=RuntimeError("Angel API Error")):
+            with patch.object(orchestrator.nse_opt_fallback, "fetch", return_value=fallback_rows):
+                with patch.object(orchestrator.angel_opt_primary, "fetch_spot_price", return_value=24200.0):
                     res = orchestrator.fetch_and_store_option_chain("NIFTY", captured_at=captured_time)
 
         # Verify fallback engaged and succeeded

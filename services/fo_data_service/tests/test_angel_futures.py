@@ -108,17 +108,19 @@ class TestAngelFuturesResolution:
         fetcher = AngelFuturesFetcher()
         fetcher._scrip_master = SAMPLE_SCRIP_MASTER
 
-        nifty_tokens = fetcher.get_active_futures_tokens("NIFTY", max_contracts=2)
-        assert len(nifty_tokens) == 2
-        assert nifty_tokens[0]["token"] == "49215"
-        assert nifty_tokens[0]["symbol"] == "NIFTY24SEP26FUT"
-        assert nifty_tokens[0]["expiry_date"] == "2026-09-24"
-        assert nifty_tokens[1]["expiry_date"] == "2026-10-29"
+        with patch("fetchers.angel_futures.datetime") as mock_dt:
+            mock_dt.now.return_value = datetime(2026, 9, 1, 10, 0, tzinfo=IST)
+            nifty_tokens = fetcher.get_active_futures_tokens("NIFTY", max_contracts=2)
+            assert len(nifty_tokens) == 2
+            assert nifty_tokens[0]["token"] == "49215"
+            assert nifty_tokens[0]["symbol"] == "NIFTY24SEP26FUT"
+            assert nifty_tokens[0]["expiry_date"] == "2026-09-24"
+            assert nifty_tokens[1]["expiry_date"] == "2026-10-29"
 
-        bn_tokens = fetcher.get_active_futures_tokens("BANKNIFTY", max_contracts=2)
-        assert len(bn_tokens) == 2
-        assert bn_tokens[0]["token"] == "51210"
-        assert bn_tokens[0]["symbol"] == "BANKNIFTY24SEP26FUT"
+            bn_tokens = fetcher.get_active_futures_tokens("BANKNIFTY", max_contracts=2)
+            assert len(bn_tokens) == 2
+            assert bn_tokens[0]["token"] == "51210"
+            assert bn_tokens[0]["symbol"] == "BANKNIFTY24SEP26FUT"
 
 
 class TestAngelQuoteParsingAndSanity:

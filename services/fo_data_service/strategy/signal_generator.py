@@ -11,6 +11,7 @@ from dataclasses import dataclass, field
 from .trade_recommender import recommend_hedged_strategy
 from .risk_manager import RiskManager
 from .self_improver import load_adaptive_config
+from ml.inference_engine import MLInferenceEngine
 
 
 @dataclass
@@ -34,11 +35,13 @@ class Signal:
 
 class SignalGenerator:
     """
-    Generates rule-based signals requiring >= 3 independent confirmations.
+    Generates rule-based signals requiring >= 3 independent confirmations,
+    cross-validated with real-time ML probabilistic regime classification.
     """
 
     def __init__(self, risk_manager: Optional[RiskManager] = None):
         self.risk_manager = risk_manager or RiskManager()
+        self.ml_engine = MLInferenceEngine()
 
     def generate_signal(
         self,
@@ -179,6 +182,56 @@ class SignalGenerator:
                 confluences.append(
                     "[VWAP GATE] Spot ABOVE session midpoint -- Bearish trade blocked"
                 )
+
+        # 3d. AI/ML REGIME GATE: Cross-validate with probabilistic regime classifier (if market_context provided)
+        ml_prediction = None
+        if market_context is not None and self.ml_engine.is_ready(underlying):
+            analytics_pack = {
+                "spot_price": spot_price,
+                "pcr_data": pcr_data,
+                "iv_data": iv_data,
+                "max_pain_data": max_pain_data,
+                "buildup_data": buildup_data,
+                "oi_walls": oi_walls
+            }
+            ml_prediction = self.ml_engine.predict_regime(
+                underlying=underlying,
+                captured_at=now,
+                analytics_dict=analytics_pack,
+                market_context=ctx
+            )
+            regime = ml_prediction.get("regime")
+            probs = ml_prediction.get("probabilities", {})
+            p_chop = probs.get("p_chop", 0.0)
+            quality_passed = bool(ml_prediction.get("quality_passed", True))
+
+            if is_actionable and not quality_passed:
+                # Model has not yet cleared out-of-sample CV quality floor: log advisory without blocking
+                confluences.append(
+                    f"[ML ADVISORY] Regime={regime} (P_chop={p_chop*100:.1f}%, P_bull={probs.get('p_bull', 0)*100:.1f}%, P_bear={probs.get('p_bear', 0)*100:.1f}%)"
+                )
+            # Rule 1: High Chop Probability overrides directional signals
+            elif is_actionable and p_chop >= 0.55:
+                is_actionable = False
+                confluences.append(
+                    f"[ML VETO] High Chop Probability (P_chop={p_chop*100:.1f}%) -- Directional trade suppressed"
+                )
+            # Rule 2: Directional trade requires ML alignment or non-contradiction
+            elif is_actionable:
+                if direction == "BULLISH" and regime == "BEARISH_EXPANSION":
+                    is_actionable = False
+                    confluences.append(
+                        f"[ML VETO] Directional Conflict: Signal BULLISH vs ML BEARISH (Conf={ml_prediction['confidence']*100:.1f}%)"
+                    )
+                elif direction == "BEARISH" and regime == "BULLISH_EXPANSION":
+                    is_actionable = False
+                    confluences.append(
+                        f"[ML VETO] Directional Conflict: Signal BEARISH vs ML BULLISH (Conf={ml_prediction['confidence']*100:.1f}%)"
+                    )
+                else:
+                    confluences.append(
+                        f"[ML CONFIRM] Regime={regime} (P_bull={probs.get('p_bull', 0)*100:.1f}%, P_bear={probs.get('p_bear', 0)*100:.1f}%)"
+                    )
 
         # 4. Entry, Stop Loss & Targets (Proximity-sorted with minimum buffer and max cap)
         entry_price = spot_price
