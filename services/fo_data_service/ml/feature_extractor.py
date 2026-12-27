@@ -234,6 +234,9 @@ def build_historical_dataset(underlying: str = "BANKNIFTY", lookahead_bars: int 
 
     df["raw_captured_at"] = df["captured_at"]
     df["captured_at"] = pd.to_datetime(df["captured_at"])
+    # Postgres timestamptz returns UTC-aware datetimes; convert to IST before market-hours filtering.
+    if df["captured_at"].dt.tz is not None:
+        df["captured_at"] = df["captured_at"].dt.tz_convert("Asia/Kolkata")
     df = df.drop_duplicates(subset=["captured_at"]).sort_values("captured_at").reset_index(drop=True)
 
     # Filter strictly to NSE market hours (09:15 - 15:30 IST) and deduplicate into 15-min bars

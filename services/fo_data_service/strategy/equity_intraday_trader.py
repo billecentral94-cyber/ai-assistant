@@ -62,6 +62,7 @@ class EquityIntradayTrader:
         self.open_positions: List[Dict[str, Any]] = []
         self.closed_trades: List[Dict[str, Any]] = []
         self.daily_pnl = 0.0
+        self.last_state_date: Optional[str] = None
 
         self.load_state()
 
@@ -335,6 +336,8 @@ class EquityIntradayTrader:
             self.daily_pnl = state.get("daily_pnl", 0.0)
             self.open_positions = state.get("open_positions", [])
             self.closed_trades = state.get("closed_trades", [])
+            last_updated = state.get("last_updated")
+            self.last_state_date = str(last_updated)[:10] if last_updated else None
             return True
         except Exception as e:
             logger.warning(f"Failed to load equity state: {e}")

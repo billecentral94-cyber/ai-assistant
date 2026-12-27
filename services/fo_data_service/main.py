@@ -635,6 +635,200 @@ def cmd_auto_trade(args):
         _hardware_wake_sleep(sleep_seconds)
 
 
+def _eod_already_archived(date_str: str) -> bool:
+    """Checks daily_records.json so stateless cloud-cycle runs EOD only once per day."""
+    records_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "daily_records.json")
+    if not os.path.exists(records_path):
+        return False
+    try:
+        import json as _json
+        with open(records_path, "r", encoding="utf-8") as f:
+            records = _json.load(f)
+        return any(str(r.get("date")) == date_str for r in records)
+    except Exception:
+        return False
+
+
+def cmd_cloud_cycle(args):
+    """
+    Stateless single-shot runner designed for GitHub Actions cron (no laptop, no credit card, no 24/7 VM).
+    - Exits immediately on weekends, NSE holidays, or outside 09:15-16:30 IST.
+    - Preserves intraday state across 15-min runs; resets daily PnL/trades only on a new trading date.
+    - Runs F&O + Equity cycles during market hours (09:15-15:30 IST).
+    - Runs EOD reconciliation, SelfImprover, and ML retraining once per day (15:31-16:30 IST).
+    """
+    now_ist = datetime.now(IST)
+    today = now_ist.date()
+    today_str = str(today)
+    now_time = now_ist.strftime("%H:%M")
+    is_open, reason = is_market_open(now_ist)
+    force = bool(getattr(args, "force", False))
+
+    if not force:
+        if not is_trading_day(today):
+            logger.info(f"[Cloud Cycle] Non-trading day ({today_str}, {reason}). Exiting cleanly.")
+            return
+        if not is_open and not ("15:31" <= now_time <= "16:30"):
+            logger.info(f"[Cloud Cycle] Outside session window ({now_time} IST, {reason}). Exiting cleanly.")
+            return
+
+    init_db()
+    orchestrator = FetchOrchestrator()
+    analytics_engine = orchestrator.analytics_engine
+    signal_gen = SignalGenerator()
+    angel_session = orchestrator.angel_opt_primary.session_mgr
+    paper_trader = PaperTrader(signal_generator=signal_gen, angel_session=angel_session)
+    equity_trader = EquityIntradayTrader()
+    telegram = TelegramNotifier()
+
+    paper_trader.load_state()
+    # Safe daily reset ONLY when entering a new trading date
+    if paper_trader.last_state_date != today_str:
+        logger.info(f"[Cloud Cycle] New trading date {today_str} (prev F&O: {paper_trader.last_state_date}). Resetting F&O daily counters.")
+        paper_trader.reset_daily()
+        paper_trader.last_state_date = today_str
+    if equity_trader.last_state_date != today_str:
+        logger.info(f"[Cloud Cycle] New trading date {today_str} (prev Equity: {equity_trader.last_state_date}). Resetting Equity daily counters.")
+        equity_trader.reset_daily()
+        equity_trader.last_state_date = today_str
+
+    underlyings = settings.UNDERLYINGS
+
+    if is_open or force:
+        logger.info(f"[Cloud Cycle] Running market cycle at {now_time} IST (force={force})...")
+        prev_fo_open = len(paper_trader.open_positions)
+        prev_fo_closed = len(paper_trader.closed_trades)
+
+        last_signal_dir = "NEUTRAL"
+        nifty_sig_text = "NEUTRAL"
+        banknifty_sig_text = "NEUTRAL"
+        ml_regimes_summary = {}
+
+        for sym in underlyings:
+            try:
+                sig = _run_trade_cycle(orchestrator, analytics_engine, signal_gen, paper_trader, sym, now_ist)
+                if sym == "NIFTY" and sig:
+                    last_signal_dir = sig.direction
+                    nifty_sig_text = f"{sig.direction} ({sig.confluence_score}/5)"
+                elif sym == "BANKNIFTY" and sig:
+                    banknifty_sig_text = f"{sig.direction} ({sig.confluence_score}/5)"
+            except Exception as fo_err:
+                logger.error(f"[Cloud Cycle] F&O cycle error for {sym}: {fo_err}")
+                telegram.send_error_alert(f"F&O Engine ({sym})", str(fo_err))
+
+        if hasattr(signal_gen, "ml_engine"):
+            for sym in underlyings:
+                try:
+                    if signal_gen.ml_engine.is_ready(sym):
+                        analytics_pack = analytics_engine.get_latest_analytics(sym)
+                        ctx = analytics_engine.get_market_context(sym)
+                        ml_res = signal_gen.ml_engine.predict_regime(
+                            underlying=sym,
+                            captured_at=now_ist,
+                            analytics_dict=analytics_pack,
+                            market_context=ctx,
+                        )
+                        ml_regimes_summary[sym] = {
+                            "regime": ml_res.get("regime"),
+                            "confidence": ml_res.get("confidence"),
+                            "probabilities": ml_res.get("probabilities"),
+                            "recommendation": ml_res.get("recommendation"),
+                        }
+                except Exception as ml_err:
+                    logger.warning(f"[Cloud Cycle] ML summary skipped for {sym}: {ml_err}")
+
+        paper_trader.save_state(latest_ml_regimes=ml_regimes_summary)
+
+        if len(paper_trader.open_positions) > prev_fo_open:
+            telegram.send_order_executed(paper_trader.open_positions[-1])
+        if len(paper_trader.closed_trades) > prev_fo_closed:
+            telegram.send_trade_closed(paper_trader.closed_trades[-1])
+
+        eq_scan_summary = "Scanning 14 stocks (No new breakout)"
+        try:
+            eq_quotes = _fetch_equity_quotes(orchestrator.angel_opt_primary.session_mgr)
+            if eq_quotes:
+                eq_cycle = equity_trader.process_cycle(eq_quotes, index_trend=last_signal_dir, timestamp=now_ist)
+                equity_trader.save_state()
+                for ev in eq_cycle.get("events", []):
+                    if ev["event"] == "EQUITY_POSITION_OPENED":
+                        telegram.send_order_executed(ev["position"])
+                        eq_scan_summary = f"Opened {ev['position']['symbol']}"
+                    elif ev["event"] == "EQUITY_POSITION_CLOSED":
+                        telegram.send_trade_closed(ev["trade"])
+            else:
+                equity_trader.save_state()
+        except Exception as eq_err:
+            logger.error(f"[Cloud Cycle] Equity cycle error: {eq_err}")
+            equity_trader.save_state()
+            telegram.send_error_alert("Equity Scanner", str(eq_err))
+
+        telegram.send_cycle_heartbeat(
+            cycle_num=0,
+            time_str=now_time,
+            nifty_sig=nifty_sig_text,
+            banknifty_sig=banknifty_sig_text,
+            equity_scan_summary=eq_scan_summary,
+            open_positions_count=len(paper_trader.open_positions) + len(equity_trader.open_positions),
+            daily_pnl=round(paper_trader.daily_pnl + equity_trader.daily_pnl, 2),
+        )
+        logger.info(
+            f"[Cloud Cycle] Complete | F&O Cap={paper_trader.current_capital:.2f} (PnL {paper_trader.daily_pnl:+.2f}) | "
+            f"Eq Cap={equity_trader.current_capital:.2f} (PnL {equity_trader.daily_pnl:+.2f})"
+        )
+        return
+
+    # Post-market EOD reconciliation & ML retraining (runs once per trading date)
+    if _eod_already_archived(today_str):
+        logger.info(f"[Cloud Cycle] EOD already archived for {today_str}. Skipping.")
+        return
+
+    logger.info(f"[Cloud Cycle] Running EOD reconciliation & ML retraining for {today_str}...")
+    _print_readiness_report(paper_trader)
+    summary_payload = {
+        "date": today_str,
+        "total_pnl": round(paper_trader.daily_pnl + equity_trader.daily_pnl, 2),
+        "fo_pnl": round(paper_trader.daily_pnl, 2),
+        "equity_pnl": round(equity_trader.daily_pnl, 2),
+        "trades_count": len(paper_trader.closed_trades) + len(equity_trader.closed_trades),
+        "capital": round(paper_trader.current_capital + equity_trader.current_capital, 2),
+        "trades": paper_trader.closed_trades + equity_trader.closed_trades,
+        "gates": paper_trader.get_readiness_metrics(),
+    }
+    telegram.send_daily_summary(summary_payload)
+    archive_daily_record(today_str, summary_payload)
+    try:
+        from generate_mobile_dashboard import generate as generate_dashboard
+        generate_dashboard()
+    except Exception:
+        pass
+
+    try:
+        improver = SelfImprover()
+        analysis = improver.analyze_session(paper_trader.closed_trades)
+        improvement_report = improver.format_report(analysis)
+        logger.info("\n" + improvement_report + "\n")
+        telegram.send_message(improvement_report)
+    except Exception as imp_err:
+        logger.error(f"[Cloud Cycle] Self-improvement error: {imp_err}")
+
+    try:
+        train_all_models()
+    except Exception as ml_err:
+        logger.error(f"[Cloud Cycle] EOD ML retraining error: {ml_err}")
+
+    try:
+        reporter = DailyAuditReporter()
+        report = reporter.generate_report(today)
+        logger.info(report["report_text"][:600])
+    except Exception as e:
+        logger.error(f"[Cloud Cycle] EOD gap audit error: {e}")
+
+    paper_trader.save_state()
+    equity_trader.save_state()
+    logger.info(f"[Cloud Cycle] EOD complete for {today_str}.")
+
+
 def _print_readiness_report(paper_trader):
     """Prints the 3 Live Readiness Gates to the console log."""
     metrics = paper_trader.get_readiness_metrics()
@@ -690,6 +884,18 @@ def main():
         help="Run one immediate cycle ignoring market hours, then exit (for testing)"
     )
 
+    # cloud-cycle command (Stateless GitHub Actions cron runner)
+    cloud_parser = subparsers.add_parser(
+        "cloud-cycle",
+        help="Run a single stateless market/EOD cycle (for GitHub Actions cron)"
+    )
+    cloud_parser.add_argument(
+        "--force",
+        action="store_true",
+        default=False,
+        help="Run one market cycle even outside market hours (for manual workflow test)"
+    )
+
     # self-improve command (Post-market diagnostic & adaptation)
     subparsers.add_parser(
         "self-improve",
@@ -710,6 +916,8 @@ def main():
         cmd_run_once(args)
     elif args.command == "auto-trade":
         cmd_auto_trade(args)
+    elif args.command == "cloud-cycle":
+        cmd_cloud_cycle(args)
     elif args.command == "self-improve":
         cmd_self_improve(args)
     else:
