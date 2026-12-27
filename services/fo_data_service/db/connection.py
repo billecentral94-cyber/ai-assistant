@@ -14,10 +14,22 @@ _engine = None
 _SessionFactory = None
 
 
+def normalize_database_url(url: str) -> str:
+    """Normalizes PostgreSQL URLs to explicitly use installed psycopg2 driver."""
+    clean = (url or "").strip()
+    if clean.startswith("postgres://"):
+        return "postgresql+psycopg2://" + clean[len("postgres://"):]
+    if clean.startswith("postgresql://"):
+        return "postgresql+psycopg2://" + clean[len("postgresql://"):]
+    if clean.startswith("postgresql+psycopg://"):
+        return "postgresql+psycopg2://" + clean[len("postgresql+psycopg://"):]
+    return clean
+
+
 def get_engine(database_url: str = ""):
     """Returns or creates the SQLAlchemy engine."""
     global _engine, _SessionFactory
-    url = database_url or settings.DATABASE_URL
+    url = normalize_database_url(database_url or settings.DATABASE_URL)
     if _engine is None or str(_engine.url) != url:
         # If sqlite, enable check_same_thread=False
         connect_args = {"check_same_thread": False} if url.startswith("sqlite") else {}
