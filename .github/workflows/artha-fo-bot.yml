@@ -99,3 +99,21 @@ jobs:
           git commit -m "telemetry: cloud cycle sync ${TS} [skip ci]"
           git pull --rebase origin main
           git push origin main
+
+      - name: Alert Android via ntfy on failure
+        if: failure()
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -z "${NTFY_TOPIC}" ]; then
+            echo "NTFY_TOPIC not configured; skipping failure alert."
+            exit 0
+          fi
+          curl -fsS \
+            -H "Title: Artha Bot Cloud Run FAILED" \
+            -H "Priority: urgent" \
+            -H "Tags: warning,rotating_light" \
+            -H "Click: ${RUN_URL}" \
+            -d "GitHub Actions run #${{ github.run_number }} failed. Tap to inspect logs." \
+            "https://ntfy.sh/${NTFY_TOPIC}" || true
