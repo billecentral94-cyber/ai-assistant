@@ -109,18 +109,28 @@ class RiskManager:
 
         max_risk_rupees = account_capital * (target_risk_pct / 100.0)
 
-        # Micro-account adaptation: For retail individual accounts (<= ₹15,000), allow exactly 1 lot
-        if account_capital <= 15000:
-            single_lot_risk = min(max_loss_per_lot, account_capital * 0.08)  # max ~8% risk per trade on micro capital
-            if account_capital >= single_lot_risk:
+        # Retail account adaptation: For defined-risk spreads on accounts <= ₹30,000,
+        # allow strictly 1 lot (actual intraday loss is capped by hard_rupee_stop_loss = ₹750).
+        # If account drops below ₹3,500 (insufficient for 1 spread + buffer), return 0 lots.
+        if account_capital <= 30000:
+            if account_capital < 3500:
                 return {
-                    "lots": 1,
-                    "quantity": lot_size,
-                    "allocated_risk_rupees": round(single_lot_risk, 2),
-                    "max_risk_ceiling_rupees": round(single_lot_risk, 2),
-                    "risk_pct": round((single_lot_risk / account_capital) * 100.0, 2),
+                    "lots": 0,
+                    "quantity": 0,
+                    "allocated_risk_rupees": 0.0,
+                    "max_risk_ceiling_rupees": 0.0,
+                    "risk_pct": 0.0,
                     "fractional_kelly_pct": round(target_risk_pct, 2)
                 }
+            single_lot_risk = min(max_loss_per_lot, account_capital * 0.08)
+            return {
+                "lots": 1,
+                "quantity": lot_size,
+                "allocated_risk_rupees": round(single_lot_risk, 2),
+                "max_risk_ceiling_rupees": round(single_lot_risk, 2),
+                "risk_pct": round((single_lot_risk / account_capital) * 100.0, 2),
+                "fractional_kelly_pct": round(target_risk_pct, 2)
+            }
 
         # Number of lots allowed for larger capital
         lots = math.floor(max_risk_rupees / max_loss_per_lot)

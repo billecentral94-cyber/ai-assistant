@@ -1,11 +1,11 @@
 {
   "engine_status": "ACTIVE",
-  "initial_capital": 2500.0,
-  "current_capital": 1978.58,
+  "initial_capital": 5000.0,
+  "current_capital": 5000.0,
   "daily_pnl": 0.0,
   "leverage_multiplier": 5.0,
-  "purchasing_power": 9892.9,
+  "purchasing_power": 25000.0,
   "open_positions": [],
   "closed_trades": [],
-  "last_updated": "2026-12-27T18:26:01.661513+05:30"
+  "last_updated": "2026-12-27T18:55:00+05:30"
 }

@@ -559,6 +559,7 @@ class PaperTrader:
         if self.STATE_FILE.exists():
             try:
                 state = json.loads(self.STATE_FILE.read_text())
+                self.initial_capital = state.get("initial_capital", self.initial_capital)
                 self.current_capital = state.get("current_capital", self.initial_capital)
                 self.daily_pnl = state.get("daily_pnl", 0.0)
                 self.open_positions = state.get("open_positions", [])

@@ -361,8 +361,8 @@ def cmd_auto_trade(args):
     signal_gen = SignalGenerator()
     # Pass Angel One session for live option LTP lookups (Fix 2: real spread pricing)
     angel_session = orchestrator.angel_opt_primary.session_mgr
-    paper_trader = PaperTrader(signal_generator=signal_gen, angel_session=angel_session)
-    equity_trader = EquityIntradayTrader()
+    paper_trader = PaperTrader(signal_generator=signal_gen, initial_capital=20000.0, angel_session=angel_session)
+    equity_trader = EquityIntradayTrader(initial_capital=5000.0)
     telegram = TelegramNotifier()
 
     cycle_count = 0
@@ -677,8 +677,8 @@ def cmd_cloud_cycle(args):
     analytics_engine = orchestrator.analytics_engine
     signal_gen = SignalGenerator()
     angel_session = orchestrator.angel_opt_primary.session_mgr
-    paper_trader = PaperTrader(signal_generator=signal_gen, angel_session=angel_session)
-    equity_trader = EquityIntradayTrader()
+    paper_trader = PaperTrader(signal_generator=signal_gen, initial_capital=20000.0, angel_session=angel_session)
+    equity_trader = EquityIntradayTrader(initial_capital=5000.0)
     telegram = TelegramNotifier()
 
     paper_trader.load_state()
