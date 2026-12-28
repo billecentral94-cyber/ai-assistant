@@ -2,9 +2,9 @@ name: Artha F&O Autonomous Bot
 
 on:
   schedule:
-    # Mon-Fri, every 15 min from 03:00 to 10:45 UTC (08:30 to 16:15 IST).
-    # Covers 09:15-15:30 IST trading bars + 15:31-16:15 IST EOD & ML retraining.
-    - cron: "*/15 3-10 * * 1-5"
+    # Mon-Fri, every 15 min at off-peak offsets (:02/:17/:32/:47) from 03:02 to 10:47 UTC (08:32 to 16:17 IST).
+    # Covers 09:17-15:17 IST trading bars + 15:32-16:17 IST EOD & ML retraining, avoiding :00/:15/:30/:45 queue congestion.
+    - cron: "2,17,32,47 3-10 * * 1-5"
   workflow_dispatch:
     inputs:
       force:
