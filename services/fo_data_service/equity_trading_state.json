@@ -5,34 +5,7 @@
   "daily_pnl": 0.0,
   "leverage_multiplier": 5.0,
   "purchasing_power": 25000.0,
-  "open_positions": [
-    {
-      "symbol": "INFY",
-      "direction": "SHORT",
-      "entry_price": 1085.9,
-      "stop_loss": 1093.5,
-      "target": 1066.9,
-      "risk_points": 7.6,
-      "quantity": 6,
-      "entry_time": "2026-12-28T11:29:45.923279+05:30",
-      "product": "INTRADAY",
-      "strategy": "MOMENTUM_BREAKOUT",
-      "momentum_score": 71.5
-    },
-    {
-      "symbol": "ITC",
-      "direction": "SHORT",
-      "entry_price": 295.55,
-      "stop_loss": 297.62,
-      "target": 290.38,
-      "risk_points": 2.07,
-      "quantity": 24,
-      "entry_time": "2026-12-28T11:30:33.614508+05:30",
-      "product": "INTRADAY",
-      "strategy": "MOMENTUM_BREAKOUT",
-      "momentum_score": 74.4
-    }
-  ],
+  "open_positions": [],
   "closed_trades": [],
-  "last_updated": "2026-12-28T13:15:04.177034+05:30"
+  "last_updated": "2026-12-28T19:25:00+05:30"
 }

@@ -1,249 +1,17 @@
 {
   "engine_status": "ACTIVE",
   "initial_capital": 20000.0,
-  "current_capital": 18761.01,
-  "daily_pnl": -1238.99,
+  "current_capital": 20000.0,
+  "daily_pnl": 0.0,
   "open_positions": [],
-  "closed_trades": [
-    {
-      "symbol": "BANKNIFTY",
-      "direction": "BULLISH",
-      "underlying_entry_spot": 63162.6,
-      "underlying_exit_spot": 62846.35,
-      "lots": 1,
-      "lotsize": 30,
-      "quantity": 30,
-      "entry_time": "2026-12-28T11:29:45.923279+05:30",
-      "exit_time": "2026-12-28T12:15:00.019533+05:30",
-      "exit_reason": "HARD_RUPEE_STOP_LOSS",
-      "gross_pnl": -300.0,
-      "charges": 112.57,
-      "charges_breakdown": {
-        "brokerage": 80.0,
-        "stt": 9.48,
-        "exchange_charges": 7.07,
-        "sebi_charges": 0.02,
-        "stamp_duty": 0.32,
-        "gst": 15.68,
-        "total_charges": 112.57
-      },
-      "net_pnl": -412.57,
-      "strategy": "Bull Call Spread",
-      "entry_legs": [
-        {
-          "strike": 63200.0,
-          "option_type": "CE",
-          "action": "BUY",
-          "token": "59939",
-          "symbol": "BANKNIFTY29DEC2663200CE",
-          "expiry": "2026-12-29",
-          "ltp": 270.0,
-          "fill_price": 270.0,
-          "bid": 269.35,
-          "ask": 270.0
-        },
-        {
-          "strike": 63400.0,
-          "option_type": "CE",
-          "action": "SELL",
-          "token": "59943",
-          "symbol": "BANKNIFTY29DEC2663400CE",
-          "expiry": "2026-12-29",
-          "ltp": 179.05,
-          "fill_price": 179.2,
-          "bid": 179.2,
-          "ask": 179.75
-        }
-      ],
-      "exit_legs": [
-        {
-          "strike": 63200.0,
-          "option_type": "CE",
-          "action": "BUY",
-          "token": "59939",
-          "symbol": "BANKNIFTY29DEC2663200CE",
-          "expiry": "2026-12-29",
-          "ltp": 136.4,
-          "fill_price": 136.7,
-          "bid": 136.7,
-          "ask": 137.05
-        },
-        {
-          "strike": 63400.0,
-          "option_type": "CE",
-          "action": "SELL",
-          "token": "59943",
-          "symbol": "BANKNIFTY29DEC2663400CE",
-          "expiry": "2026-12-29",
-          "ltp": 87.15,
-          "fill_price": 86.65,
-          "bid": 86.4,
-          "ask": 86.65
-        }
-      ]
-    },
-    {
-      "symbol": "BANKNIFTY",
-      "direction": "BULLISH",
-      "underlying_entry_spot": 63172.45,
-      "underlying_exit_spot": 62846.35,
-      "lots": 1,
-      "lotsize": 30,
-      "quantity": 30,
-      "entry_time": "2026-12-28T11:30:33.614508+05:30",
-      "exit_time": "2026-12-28T12:15:00.019533+05:30",
-      "exit_reason": "HARD_RUPEE_STOP_LOSS",
-      "gross_pnl": -300.0,
-      "charges": 112.46,
-      "charges_breakdown": {
-        "brokerage": 80.0,
-        "stt": 9.42,
-        "exchange_charges": 7.03,
-        "sebi_charges": 0.02,
-        "stamp_duty": 0.32,
-        "gst": 15.67,
-        "total_charges": 112.46
-      },
-      "net_pnl": -412.46,
-      "strategy": "Bull Call Spread",
-      "entry_legs": [
-        {
-          "strike": 63200.0,
-          "option_type": "CE",
-          "action": "BUY",
-          "token": "59939",
-          "symbol": "BANKNIFTY29DEC2663200CE",
-          "expiry": "2026-12-29",
-          "ltp": 268.0,
-          "fill_price": 267.9,
-          "bid": 266.9,
-          "ask": 267.9
-        },
-        {
-          "strike": 63400.0,
-          "option_type": "CE",
-          "action": "SELL",
-          "token": "59943",
-          "symbol": "BANKNIFTY29DEC2663400CE",
-          "expiry": "2026-12-29",
-          "ltp": 178.3,
-          "fill_price": 177.3,
-          "bid": 177.3,
-          "ask": 178.1
-        }
-      ],
-      "exit_legs": [
-        {
-          "strike": 63200.0,
-          "option_type": "CE",
-          "action": "BUY",
-          "token": "59939",
-          "symbol": "BANKNIFTY29DEC2663200CE",
-          "expiry": "2026-12-29",
-          "ltp": 136.4,
-          "fill_price": 136.7,
-          "bid": 136.7,
-          "ask": 137.05
-        },
-        {
-          "strike": 63400.0,
-          "option_type": "CE",
-          "action": "SELL",
-          "token": "59943",
-          "symbol": "BANKNIFTY29DEC2663400CE",
-          "expiry": "2026-12-29",
-          "ltp": 87.2,
-          "fill_price": 87.4,
-          "bid": 87.05,
-          "ask": 87.4
-        }
-      ]
-    },
-    {
-      "symbol": "BANKNIFTY",
-      "direction": "BULLISH",
-      "underlying_entry_spot": 63092.7,
-      "underlying_exit_spot": 62846.35,
-      "lots": 1,
-      "lotsize": 30,
-      "quantity": 30,
-      "entry_time": "2026-12-28T11:45:00.028172+05:30",
-      "exit_time": "2026-12-28T12:15:00.019533+05:30",
-      "exit_reason": "HARD_RUPEE_STOP_LOSS",
-      "gross_pnl": -300.0,
-      "charges": 113.96,
-      "charges_breakdown": {
-        "brokerage": 80.0,
-        "stt": 10.3,
-        "exchange_charges": 7.54,
-        "sebi_charges": 0.02,
-        "stamp_duty": 0.34,
-        "gst": 15.76,
-        "total_charges": 113.96
-      },
-      "net_pnl": -413.96,
-      "strategy": "Bull Call Spread",
-      "entry_legs": [
-        {
-          "strike": 63100.0,
-          "option_type": "CE",
-          "action": "BUY",
-          "token": "59937",
-          "symbol": "BANKNIFTY29DEC2663100CE",
-          "expiry": "2026-12-29",
-          "ltp": 264.1,
-          "fill_price": 264.25,
-          "bid": 263.15,
-          "ask": 264.25
-        },
-        {
-          "strike": 63300.0,
-          "option_type": "CE",
-          "action": "SELL",
-          "token": "59941",
-          "symbol": "BANKNIFTY29DEC2663300CE",
-          "expiry": "2026-12-29",
-          "ltp": 175.5,
-          "fill_price": 174.25,
-          "bid": 174.25,
-          "ask": 174.95
-        }
-      ],
-      "exit_legs": [
-        {
-          "strike": 63100.0,
-          "option_type": "CE",
-          "action": "BUY",
-          "token": "59937",
-          "symbol": "BANKNIFTY29DEC2663100CE",
-          "expiry": "2026-12-29",
-          "ltp": 169.7,
-          "fill_price": 169.2,
-          "bid": 169.2,
-          "ask": 169.65
-        },
-        {
-          "strike": 63300.0,
-          "option_type": "CE",
-          "action": "SELL",
-          "token": "59941",
-          "symbol": "BANKNIFTY29DEC2663300CE",
-          "expiry": "2026-12-29",
-          "ltp": 109.7,
-          "fill_price": 109.8,
-          "bid": 109.45,
-          "ask": 109.8
-        }
-      ]
-    }
-  ],
+  "closed_trades": [],
   "readiness_gates": {
-    "total_trades": 3,
+    "total_trades": 0,
     "wins": 0,
-    "losses": 3,
+    "losses": 0,
     "win_rate_pct": 0.0,
     "profit_factor": 0.0,
-    "max_drawdown_pct": 6.19,
+    "max_drawdown_pct": 0.0,
     "gate_1_win_rate": {
       "value": 0.0,
       "threshold": 55.0,
@@ -255,7 +23,7 @@
       "passed": false
     },
     "gate_3_max_drawdown": {
-      "value": 6.19,
+      "value": 0.0,
       "threshold": 4.0,
       "passed": false
     },
@@ -264,14 +32,14 @@
   "ml_regime_status": {
     "NIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.3972,
+      "confidence": 0.3658,
       "probabilities": {
-        "p_chop": 0.3972,
-        "p_bull": 0.2752,
-        "p_bear": 0.3276
+        "p_chop": 0.3514,
+        "p_bull": 0.3658,
+        "p_bear": 0.2828
       },
       "recommendation": "CASH"
     }
   },
-  "last_updated": "2026-12-28T13:15:03.980653+05:30"
+  "last_updated": "2026-12-28T19:25:00+05:30"
 }
