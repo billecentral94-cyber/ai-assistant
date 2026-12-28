@@ -174,14 +174,14 @@
   "ml_regime_status": {
     "NIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.4293,
+      "confidence": 0.4385,
       "probabilities": {
-        "p_chop": 0.4293,
-        "p_bull": 0.358,
-        "p_bear": 0.2128
+        "p_chop": 0.4385,
+        "p_bull": 0.35,
+        "p_bear": 0.2114
       },
       "recommendation": "CASH"
     }
   },
-  "last_updated": "2026-12-28T11:45:09.139335+05:30"
+  "last_updated": "2026-12-28T12:00:06.602234+05:30"
 }
