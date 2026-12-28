@@ -18,8 +18,21 @@
       "product": "INTRADAY",
       "strategy": "MOMENTUM_BREAKOUT",
       "momentum_score": 71.5
+    },
+    {
+      "symbol": "ITC",
+      "direction": "SHORT",
+      "entry_price": 295.55,
+      "stop_loss": 297.62,
+      "target": 290.38,
+      "risk_points": 2.07,
+      "quantity": 24,
+      "entry_time": "2026-12-28T11:30:33.614508+05:30",
+      "product": "INTRADAY",
+      "strategy": "MOMENTUM_BREAKOUT",
+      "momentum_score": 74.4
     }
   ],
   "closed_trades": [],
-  "last_updated": "2026-12-28T11:30:25.962515+05:30"
+  "last_updated": "2026-12-28T11:30:42.669474+05:30"
 }
