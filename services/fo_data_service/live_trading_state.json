@@ -173,48 +173,52 @@
   },
   "ml_regime_status": {
     "NIFTY": {
-      "regime": "UNCERTAIN",
-      "confidence": 0.4526,
+      "regime": "CHOP",
+      "confidence": 0.5098,
       "probabilities": {
-        "p_chop": 0.4526,
-        "p_bull": 0.2531,
-        "p_bear": 0.2942
+        "p_chop": 0.5098,
+        "p_bull": 0.2712,
+        "p_bear": 0.219
       },
       "recommendation": "CASH"
     }
   },
-  "last_updated": "2026-12-29T14:55:51.834970+05:30",
+  "last_updated": "2026-12-29T15:10:54.708111+05:30",
   "cloud_diagnostics": {
     "symbols": {
       "NIFTY": {
-        "spot": 25183.95,
-        "db_latest_ts": "2026-12-29T09:24:41.109439+00:00",
-        "pcr": 0.7555,
-        "buildup": "Short Covering",
-        "max_pain": 25200.0,
-        "rolling_range": 433.6,
-        "vwap_bias": "BELOW",
-        "chop_detected": false,
-        "signal": "NEUTRAL",
-        "confluence": 4,
-        "actionable": false,
-        "last_gap": "futures:validation_error:Primary and Fallback failed: Futures Fallback error: NSE Derivative Quote returned HTTP 404 for NIFTY",
-        "gates": []
-      },
-      "BANKNIFTY": {
-        "spot": 62655.2,
-        "db_latest_ts": "2026-12-29T09:24:41.109439+00:00",
-        "pcr": 0.915,
+        "spot": 25179.55,
+        "db_latest_ts": "2026-12-29T09:39:41.972553+00:00",
+        "pcr": 0.7776,
         "buildup": "Long Unwinding",
-        "max_pain": 62700.0,
-        "rolling_range": 1295.6,
-        "vwap_bias": "BELOW",
+        "max_pain": 25200.0,
+        "rolling_range": 443.5,
+        "vwap_bias": "ABOVE",
         "chop_detected": false,
         "signal": "BEARISH",
+        "confluence": 5,
+        "actionable": false,
+        "last_gap": "futures:validation_error:Primary and Fallback failed: Futures Fallback error: NSE Derivative Quote returned HTTP 404 for NIFTY",
+        "gates": [
+          "[VWAP GATE] Spot ABOVE session midpoint -- Bearish trade blocked"
+        ]
+      },
+      "BANKNIFTY": {
+        "spot": 62621.8,
+        "db_latest_ts": "2026-12-29T09:39:41.972553+00:00",
+        "pcr": 0.9622,
+        "buildup": "Long Unwinding",
+        "max_pain": 62600.0,
+        "rolling_range": 1365.8,
+        "vwap_bias": "BELOW",
+        "chop_detected": false,
+        "signal": "BULLISH",
         "confluence": 4,
-        "actionable": true,
+        "actionable": false,
         "last_gap": "futures:validation_error:Primary and Fallback failed: Futures Fallback error: NSE Derivative Quote returned HTTP 404 for BANKNIFTY",
-        "gates": []
+        "gates": [
+          "[VWAP GATE] Spot BELOW session midpoint -- Bullish trade blocked"
+        ]
       }
     },
     "eq_quotes_count": 14,
