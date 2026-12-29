@@ -536,7 +536,11 @@ class PaperTrader:
 
     STATE_FILE = Path(__file__).resolve().parent.parent / "live_trading_state.json"
 
-    def save_state(self, latest_ml_regimes: Optional[Dict[str, Any]] = None) -> None:
+    def save_state(
+        self,
+        latest_ml_regimes: Optional[Dict[str, Any]] = None,
+        cloud_diagnostics: Optional[Dict[str, Any]] = None
+    ) -> None:
         """Persist current trading state to JSON for API consumption and dashboard."""
         state = {
             "engine_status": "ACTIVE",
@@ -549,6 +553,8 @@ class PaperTrader:
             "ml_regime_status": latest_ml_regimes or {},
             "last_updated": datetime.now(IST).isoformat()
         }
+        if cloud_diagnostics is not None:
+            state["cloud_diagnostics"] = cloud_diagnostics
         try:
             self.STATE_FILE.write_text(json.dumps(state, indent=2, default=str))
         except Exception as e:

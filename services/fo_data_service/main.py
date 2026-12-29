@@ -703,10 +703,29 @@ def cmd_cloud_cycle(args):
         nifty_sig_text = "NEUTRAL"
         banknifty_sig_text = "NEUTRAL"
         ml_regimes_summary = {}
+        diag: Dict[str, Any] = {"symbols": {}, "eq_quotes_count": 0, "errors": []}
 
         for sym in underlyings:
             try:
                 sig = _run_trade_cycle(orchestrator, analytics_engine, signal_gen, paper_trader, sym, now_ist)
+                snap = analytics_engine.get_latest_analytics(sym)
+                ctx = analytics_engine.get_market_context(sym)
+                diag["symbols"][sym] = {
+                    "spot": snap.get("spot_price", 0.0),
+                    "pcr": snap.get("pcr_data", {}).get("overall_pcr"),
+                    "buildup": snap.get("buildup_data", {}).get("buildup_type"),
+                    "max_pain": snap.get("max_pain_data", {}).get("max_pain_strike"),
+                    "rolling_range": ctx.get("rolling_range"),
+                    "vwap_bias": ctx.get("session_vwap_bias"),
+                    "chop_detected": ctx.get("chop_detected"),
+                    "signal": sig.direction if sig else None,
+                    "confluence": sig.confluence_score if sig else None,
+                    "actionable": sig.is_actionable if sig else None,
+                    "gates": [
+                        c for c in (sig.confluences_triggered if sig else [])
+                        if any(t in c for t in ("[ML", "[CHOP", "[VWAP"))
+                    ],
+                }
                 if sym == "NIFTY" and sig:
                     last_signal_dir = sig.direction
                     nifty_sig_text = f"{sig.direction} ({sig.confluence_score}/5)"
@@ -714,6 +733,7 @@ def cmd_cloud_cycle(args):
                     banknifty_sig_text = f"{sig.direction} ({sig.confluence_score}/5)"
             except Exception as fo_err:
                 logger.error(f"[Cloud Cycle] F&O cycle error for {sym}: {fo_err}")
+                diag["errors"].append(f"{sym}: {str(fo_err)[:160]}")
                 telegram.send_error_alert(f"F&O Engine ({sym})", str(fo_err))
 
         if hasattr(signal_gen, "ml_engine"):
@@ -737,8 +757,6 @@ def cmd_cloud_cycle(args):
                 except Exception as ml_err:
                     logger.warning(f"[Cloud Cycle] ML summary skipped for {sym}: {ml_err}")
 
-        paper_trader.save_state(latest_ml_regimes=ml_regimes_summary)
-
         if len(paper_trader.open_positions) > prev_fo_open:
             telegram.send_order_executed(paper_trader.open_positions[-1])
         if len(paper_trader.closed_trades) > prev_fo_closed:
@@ -747,6 +765,7 @@ def cmd_cloud_cycle(args):
         eq_scan_summary = "Scanning 14 stocks (No new breakout)"
         try:
             eq_quotes = _fetch_equity_quotes(orchestrator.angel_opt_primary.session_mgr)
+            diag["eq_quotes_count"] = len(eq_quotes)
             if eq_quotes:
                 eq_cycle = equity_trader.process_cycle(eq_quotes, index_trend=last_signal_dir, timestamp=now_ist)
                 equity_trader.save_state()
@@ -757,11 +776,15 @@ def cmd_cloud_cycle(args):
                     elif ev["event"] == "EQUITY_POSITION_CLOSED":
                         telegram.send_trade_closed(ev["trade"])
             else:
+                eq_scan_summary = "No equity quotes fetched"
                 equity_trader.save_state()
         except Exception as eq_err:
             logger.error(f"[Cloud Cycle] Equity cycle error: {eq_err}")
+            diag["errors"].append(f"EQ: {str(eq_err)[:160]}")
             equity_trader.save_state()
             telegram.send_error_alert("Equity Scanner", str(eq_err))
+
+        paper_trader.save_state(latest_ml_regimes=ml_regimes_summary, cloud_diagnostics=diag)
 
         telegram.send_cycle_heartbeat(
             cycle_num=0,
