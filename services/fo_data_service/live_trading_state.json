@@ -32,14 +32,48 @@
   "ml_regime_status": {
     "NIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.3857,
+      "confidence": 0.3853,
       "probabilities": {
-        "p_chop": 0.2318,
-        "p_bull": 0.3857,
-        "p_bear": 0.3825
+        "p_chop": 0.2392,
+        "p_bull": 0.3853,
+        "p_bear": 0.3755
       },
       "recommendation": "CASH"
     }
   },
-  "last_updated": "2026-12-29T11:56:00.858676+05:30"
+  "last_updated": "2026-12-29T12:11:04.599641+05:30",
+  "cloud_diagnostics": {
+    "symbols": {
+      "NIFTY": {
+        "spot": 25432.9,
+        "pcr": 0.9414,
+        "buildup": "Short Covering",
+        "max_pain": 25400.0,
+        "rolling_range": 0.0,
+        "vwap_bias": "NEUTRAL",
+        "chop_detected": false,
+        "signal": "BULLISH",
+        "confluence": 4,
+        "actionable": true,
+        "gates": [
+          "[ML CONFIRM] Regime=UNCERTAIN (P_bull=38.5%, P_bear=37.5%)"
+        ]
+      },
+      "BANKNIFTY": {
+        "spot": 62769.85,
+        "pcr": 1.0037,
+        "buildup": "Short Buildup",
+        "max_pain": 63000.0,
+        "rolling_range": 0.0,
+        "vwap_bias": "NEUTRAL",
+        "chop_detected": false,
+        "signal": "BEARISH",
+        "confluence": 4,
+        "actionable": true,
+        "gates": []
+      }
+    },
+    "eq_quotes_count": 0,
+    "errors": []
+  }
 }
