@@ -703,15 +703,38 @@ def cmd_cloud_cycle(args):
         nifty_sig_text = "NEUTRAL"
         banknifty_sig_text = "NEUTRAL"
         ml_regimes_summary = {}
-        diag: Dict[str, Any] = {"symbols": {}, "eq_quotes_count": 0, "errors": []}
+        diag: Dict[str, Any] = {"symbols": {}, "eq_quotes_count": 0, "angel_login": None, "errors": []}
+
+        # Pre-flight Angel One login check so failures surface explicitly instead of failing silently
+        try:
+            angel_session.get_jwt()
+            diag["angel_login"] = "OK"
+        except Exception as auth_err:
+            diag["angel_login"] = f"FAILED: {type(auth_err).__name__}: {str(auth_err)[:140]}"
+            diag["errors"].append(f"AngelAuth: {str(auth_err)[:140]}")
+            logger.error(f"[Cloud Cycle] Angel One login failed: {auth_err}")
 
         for sym in underlyings:
             try:
                 sig = _run_trade_cycle(orchestrator, analytics_engine, signal_gen, paper_trader, sym, now_ist)
                 snap = analytics_engine.get_latest_analytics(sym)
                 ctx = analytics_engine.get_market_context(sym)
+                last_gap = None
+                try:
+                    from sqlalchemy import desc as _desc
+                    from db.connection import get_db_session as _gds
+                    from db.models import GapLog as _GapLog, AnalyticsMaxPain as _AMP
+                    with _gds(orchestrator.repo.engine) as _s:
+                        _mp = _s.query(_AMP.captured_at).filter_by(underlying=sym).order_by(_desc(_AMP.captured_at)).first()
+                        _g = _s.query(_GapLog).filter_by(underlying=sym).order_by(_desc(_GapLog.id)).first()
+                        diag_mp_ts = _mp[0].isoformat() if _mp else None
+                        last_gap = f"{_g.data_type}:{_g.reason}:{(_g.details or '')[:120]}" if _g else None
+                except Exception as _de:
+                    diag_mp_ts = None
+                    last_gap = f"diag_err:{str(_de)[:80]}"
                 diag["symbols"][sym] = {
                     "spot": snap.get("spot_price", 0.0),
+                    "db_latest_ts": diag_mp_ts,
                     "pcr": snap.get("pcr_data", {}).get("overall_pcr"),
                     "buildup": snap.get("buildup_data", {}).get("buildup_type"),
                     "max_pain": snap.get("max_pain_data", {}).get("max_pain_strike"),
@@ -721,6 +744,7 @@ def cmd_cloud_cycle(args):
                     "signal": sig.direction if sig else None,
                     "confluence": sig.confluence_score if sig else None,
                     "actionable": sig.is_actionable if sig else None,
+                    "last_gap": last_gap,
                     "gates": [
                         c for c in (sig.confluences_triggered if sig else [])
                         if any(t in c for t in ("[ML", "[CHOP", "[VWAP"))
