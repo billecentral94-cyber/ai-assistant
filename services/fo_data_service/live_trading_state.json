@@ -32,16 +32,16 @@
   "ml_regime_status": {
     "NIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.3832,
+      "confidence": 0.3821,
       "probabilities": {
-        "p_chop": 0.2623,
-        "p_bull": 0.3832,
-        "p_bear": 0.3546
+        "p_chop": 0.2708,
+        "p_bull": 0.3821,
+        "p_bear": 0.3471
       },
       "recommendation": "CASH"
     }
   },
-  "last_updated": "2026-12-29T12:56:12.745396+05:30",
+  "last_updated": "2026-12-29T13:11:22.074223+05:30",
   "cloud_diagnostics": {
     "symbols": {
       "NIFTY": {
@@ -58,7 +58,7 @@
         "actionable": true,
         "last_gap": "futures:validation_error:Primary and Fallback failed: Futures Fallback error: NSE Derivative Quote returned HTTP 403 for NIFTY",
         "gates": [
-          "[ML CONFIRM] Regime=UNCERTAIN (P_bull=38.3%, P_bear=35.5%)"
+          "[ML CONFIRM] Regime=UNCERTAIN (P_bull=38.2%, P_bear=34.7%)"
         ]
       },
       "BANKNIFTY": {
