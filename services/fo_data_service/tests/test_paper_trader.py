@@ -245,3 +245,29 @@ class TestPaperTradingAuditGate:
         assert res_loss["open_positions"] == 0
         assert res_loss["events"][0]["trade"]["exit_reason"] == "HARD_RUPEE_STOP_LOSS"
         assert res_loss["events"][0]["trade"]["net_pnl"] < 0
+
+    def test_blocks_duplicate_open_position_same_underlying(self, setup_paper_trader):
+        trader = setup_paper_trader
+        t1 = datetime(2026, 9, 4, 10, 0, tzinfo=IST)
+        sig = Signal(
+            symbol="BANKNIFTY",
+            direction="BEARISH",
+            confluence_score=5,
+            confluences_triggered=["PCR", "Max Pain"],
+            entry_price=62700.0,
+            stop_loss=62800.0,
+            target_1=62500.0,
+            target_2=62300.0,
+            risk_reward_ratio=2.0,
+            recommended_strategy={"strategy_name": "Bear Put Spread", "strategy_type": "Debit Spread"},
+            position_size={"lots": 1, "quantity": 30, "risk_pct": 1.0},
+            is_actionable=True,
+            timestamp=t1,
+        )
+        res1 = trader.process_cycle(underlying="BANKNIFTY", current_spot=62700.0, signal=sig, timestamp=t1)
+        assert res1["open_positions"] == 1
+
+        t2 = datetime(2026, 9, 4, 10, 15, tzinfo=IST)
+        res2 = trader.process_cycle(underlying="BANKNIFTY", current_spot=62680.0, signal=sig, timestamp=t2)
+        assert res2["open_positions"] == 1
+        assert len(res2["events"]) == 0

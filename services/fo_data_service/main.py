@@ -705,7 +705,7 @@ def cmd_cloud_cycle(args):
         ml_regimes_summary = {}
         diag: Dict[str, Any] = {"symbols": {}, "eq_quotes_count": 0, "angel_login": None, "errors": []}
 
-        # Pre-flight Angel One login check so failures surface explicitly instead of failing silently
+        # Pre-flight Angel One login check so failures turn the cloud run RED & trigger urgent ntfy alert
         try:
             angel_session.get_jwt()
             diag["angel_login"] = "OK"
@@ -713,6 +713,8 @@ def cmd_cloud_cycle(args):
             diag["angel_login"] = f"FAILED: {type(auth_err).__name__}: {str(auth_err)[:140]}"
             diag["errors"].append(f"AngelAuth: {str(auth_err)[:140]}")
             logger.error(f"[Cloud Cycle] Angel One login failed: {auth_err}")
+            paper_trader.save_state(latest_ml_regimes=ml_regimes_summary, cloud_diagnostics=diag)
+            raise RuntimeError(f"Angel One login failed: {auth_err}") from auth_err
 
         for sym in underlyings:
             try:
@@ -781,10 +783,10 @@ def cmd_cloud_cycle(args):
                 except Exception as ml_err:
                     logger.warning(f"[Cloud Cycle] ML summary skipped for {sym}: {ml_err}")
 
-        if len(paper_trader.open_positions) > prev_fo_open:
-            telegram.send_order_executed(paper_trader.open_positions[-1])
-        if len(paper_trader.closed_trades) > prev_fo_closed:
-            telegram.send_trade_closed(paper_trader.closed_trades[-1])
+        for new_fo in paper_trader.open_positions[prev_fo_open:]:
+            telegram.send_order_executed(new_fo)
+        for closed_fo in paper_trader.closed_trades[prev_fo_closed:]:
+            telegram.send_trade_closed(closed_fo)
 
         eq_scan_summary = "Scanning 14 stocks (No new breakout)"
         try:

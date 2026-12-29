@@ -464,6 +464,11 @@ class PaperTrader:
                 current_drawdown_pct=current_dd_pct
             )
 
+            # Adaptive Guard 0: Never open a duplicate position on the same underlying
+            if allowed and any(p.get("symbol") == underlying for p in self.open_positions):
+                allowed = False
+                logger.info(f"[{underlying}] Skipped entry: Position already open for {underlying}.")
+
             # Adaptive Guard 1: Enforce Daily Max F&O Trades Cap
             if allowed and len(self.closed_trades) >= max_daily_trades:
                 allowed = False
