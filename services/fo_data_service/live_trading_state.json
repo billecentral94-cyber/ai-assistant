@@ -3,7 +3,102 @@
   "initial_capital": 20000.0,
   "current_capital": 20000.0,
   "daily_pnl": 0.0,
-  "open_positions": [],
+  "open_positions": [
+    {
+      "symbol": "NIFTY",
+      "direction": "BEARISH",
+      "product": "F&O OPTIONS SPREAD",
+      "strategy_name": "Bear Put Spread",
+      "strategy_type": "Debit Spread",
+      "entry_price": 25177.35,
+      "stop_loss": 25250.0,
+      "initial_stop_loss": 25250.0,
+      "target_1": 25100.0,
+      "lots": 1,
+      "lotsize": 65,
+      "quantity": 65,
+      "entry_time": "2026-12-29T14:39:46.757371+05:30",
+      "entry_premium_info": {
+        "buy_premium": 28.4,
+        "sell_premium": 0.8,
+        "net_debit": 27.6,
+        "lotsize": 65,
+        "leg_details": [
+          {
+            "strike": 25200.0,
+            "option_type": "PE",
+            "action": "BUY",
+            "token": "63822",
+            "symbol": "NIFTY29DEC2625200PE",
+            "expiry": "2026-12-29",
+            "ltp": 28.35,
+            "fill_price": 28.4,
+            "bid": 28.25,
+            "ask": 28.4
+          },
+          {
+            "strike": 25100.0,
+            "option_type": "PE",
+            "action": "SELL",
+            "token": "63788",
+            "symbol": "NIFTY29DEC2625100PE",
+            "expiry": "2026-12-29",
+            "ltp": 0.75,
+            "fill_price": 0.8,
+            "bid": 0.8,
+            "ask": 0.85
+          }
+        ]
+      }
+    },
+    {
+      "symbol": "BANKNIFTY",
+      "direction": "BEARISH",
+      "product": "F&O OPTIONS SPREAD",
+      "strategy_name": "Bear Put Spread",
+      "strategy_type": "Debit Spread",
+      "entry_price": 62692.4,
+      "stop_loss": 62800.0,
+      "initial_stop_loss": 62800.0,
+      "target_1": 62500.0,
+      "lots": 1,
+      "lotsize": 30,
+      "quantity": 30,
+      "entry_time": "2026-12-29T14:39:46.757371+05:30",
+      "entry_premium_info": {
+        "buy_premium": 47.05,
+        "sell_premium": 3.8,
+        "net_debit": 43.25,
+        "lotsize": 30,
+        "leg_details": [
+          {
+            "strike": 62700.0,
+            "option_type": "PE",
+            "action": "BUY",
+            "token": "59932",
+            "symbol": "BANKNIFTY29DEC2662700PE",
+            "expiry": "2026-12-29",
+            "ltp": 46.35,
+            "fill_price": 47.05,
+            "bid": 46.8,
+            "ask": 47.05
+          },
+          {
+            "strike": 62500.0,
+            "option_type": "PE",
+            "action": "SELL",
+            "token": "59928",
+            "symbol": "BANKNIFTY29DEC2662500PE",
+            "expiry": "2026-12-29",
+            "ltp": 3.85,
+            "fill_price": 3.8,
+            "bid": 3.8,
+            "ask": 3.85
+          }
+        ]
+      }
+    }
+  ],
   "closed_trades": [],
   "readiness_gates": {
     "total_trades": 0,
@@ -32,55 +127,53 @@
   "ml_regime_status": {
     "NIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.375,
+      "confidence": 0.4965,
       "probabilities": {
-        "p_chop": 0.3121,
-        "p_bull": 0.375,
-        "p_bear": 0.3129
+        "p_chop": 0.4965,
+        "p_bull": 0.3351,
+        "p_bear": 0.1684
       },
       "recommendation": "CASH"
     }
   },
-  "last_updated": "2026-12-29T14:26:18.857180+05:30",
+  "last_updated": "2026-12-29T14:40:48.022384+05:30",
   "cloud_diagnostics": {
     "symbols": {
       "NIFTY": {
-        "spot": 25432.9,
-        "db_latest_ts": "2026-12-22T09:45:00.030673+00:00",
-        "pcr": 0.9414,
-        "buildup": "Short Covering",
-        "max_pain": 25400.0,
-        "rolling_range": 0.0,
-        "vwap_bias": "NEUTRAL",
+        "spot": 25177.35,
+        "db_latest_ts": "2026-12-29T09:09:46.757371+00:00",
+        "pcr": 0.7115,
+        "buildup": "Long Unwinding",
+        "max_pain": 25200.0,
+        "rolling_range": 433.6,
+        "vwap_bias": "BELOW",
         "chop_detected": false,
-        "signal": "BULLISH",
-        "confluence": 4,
+        "signal": "BEARISH",
+        "confluence": 5,
         "actionable": true,
         "last_gap": "futures:validation_error:Primary and Fallback failed: Futures Fallback error: NSE Derivative Quote returned HTTP 404 for NIFTY",
         "gates": [
-          "[ML CONFIRM] Regime=UNCERTAIN (P_bull=37.5%, P_bear=31.3%)"
+          "[ML CONFIRM] Regime=UNCERTAIN (P_bull=33.5%, P_bear=16.8%)"
         ]
       },
       "BANKNIFTY": {
-        "spot": 62769.85,
-        "db_latest_ts": "2026-12-22T09:45:00.030673+00:00",
-        "pcr": 1.0037,
-        "buildup": "Short Buildup",
-        "max_pain": 63000.0,
-        "rolling_range": 0.0,
-        "vwap_bias": "NEUTRAL",
+        "spot": 62692.4,
+        "db_latest_ts": "2026-12-29T09:09:46.757371+00:00",
+        "pcr": 0.9133,
+        "buildup": "Long Unwinding",
+        "max_pain": 62700.0,
+        "rolling_range": 1250.0,
+        "vwap_bias": "BELOW",
         "chop_detected": false,
         "signal": "BEARISH",
-        "confluence": 4,
+        "confluence": 5,
         "actionable": true,
         "last_gap": "futures:validation_error:Primary and Fallback failed: Futures Fallback error: NSE Derivative Quote returned HTTP 404 for BANKNIFTY",
         "gates": []
       }
     },
-    "eq_quotes_count": 0,
-    "angel_login": "FAILED: Error: Non-base32 digit found",
-    "errors": [
-      "AngelAuth: Non-base32 digit found"
-    ]
+    "eq_quotes_count": 14,
+    "angel_login": "OK",
+    "errors": []
   }
 }
