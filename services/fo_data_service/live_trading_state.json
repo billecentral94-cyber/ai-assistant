@@ -32,16 +32,16 @@
   "ml_regime_status": {
     "NIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.3853,
+      "confidence": 0.3847,
       "probabilities": {
-        "p_chop": 0.2392,
-        "p_bull": 0.3853,
-        "p_bear": 0.3755
+        "p_chop": 0.2467,
+        "p_bull": 0.3847,
+        "p_bear": 0.3686
       },
       "recommendation": "CASH"
     }
   },
-  "last_updated": "2026-12-29T12:11:04.599641+05:30",
+  "last_updated": "2026-12-29T12:25:56.607466+05:30",
   "cloud_diagnostics": {
     "symbols": {
       "NIFTY": {
@@ -56,7 +56,7 @@
         "confluence": 4,
         "actionable": true,
         "gates": [
-          "[ML CONFIRM] Regime=UNCERTAIN (P_bull=38.5%, P_bear=37.5%)"
+          "[ML CONFIRM] Regime=UNCERTAIN (P_bull=38.5%, P_bear=36.9%)"
         ]
       },
       "BANKNIFTY": {
