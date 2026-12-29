@@ -32,16 +32,16 @@
   "ml_regime_status": {
     "NIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.384,
+      "confidence": 0.3832,
       "probabilities": {
-        "p_chop": 0.2544,
-        "p_bull": 0.384,
-        "p_bear": 0.3616
+        "p_chop": 0.2623,
+        "p_bull": 0.3832,
+        "p_bear": 0.3546
       },
       "recommendation": "CASH"
     }
   },
-  "last_updated": "2026-12-29T12:41:15.044269+05:30",
+  "last_updated": "2026-12-29T12:56:12.745396+05:30",
   "cloud_diagnostics": {
     "symbols": {
       "NIFTY": {
@@ -56,9 +56,9 @@
         "signal": "BULLISH",
         "confluence": 4,
         "actionable": true,
-        "last_gap": "futures:validation_error:Primary and Fallback failed: Futures Fallback error: NSE Derivative Quote returned HTTP 404 for NIFTY",
+        "last_gap": "futures:validation_error:Primary and Fallback failed: Futures Fallback error: NSE Derivative Quote returned HTTP 403 for NIFTY",
         "gates": [
-          "[ML CONFIRM] Regime=UNCERTAIN (P_bull=38.4%, P_bear=36.2%)"
+          "[ML CONFIRM] Regime=UNCERTAIN (P_bull=38.3%, P_bear=35.5%)"
         ]
       },
       "BANKNIFTY": {
@@ -73,7 +73,7 @@
         "signal": "BEARISH",
         "confluence": 4,
         "actionable": true,
-        "last_gap": "futures:validation_error:Primary and Fallback failed: Futures Fallback error: NSE Derivative Quote returned HTTP 404 for BANKNIFTY",
+        "last_gap": "futures:validation_error:Primary and Fallback failed: Futures Fallback error: NSE Derivative Quote returned HTTP 403 for BANKNIFTY",
         "gates": []
       }
     },
