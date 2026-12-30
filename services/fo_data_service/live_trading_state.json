@@ -187,34 +187,34 @@
   "ml_regime_status": {
     "NIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.466,
+      "confidence": 0.5691,
       "probabilities": {
-        "p_chop": 0.2266,
-        "p_bull": 0.3073,
-        "p_bear": 0.466
+        "p_chop": 0.2092,
+        "p_bull": 0.2217,
+        "p_bear": 0.5691
       },
       "recommendation": "CASH"
     },
     "BANKNIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.4232,
+      "confidence": 0.3642,
       "probabilities": {
-        "p_chop": 0.2911,
-        "p_bull": 0.4232,
-        "p_bear": 0.2857
+        "p_chop": 0.3208,
+        "p_bull": 0.3642,
+        "p_bear": 0.3149
       },
       "recommendation": "CASH"
     }
   },
-  "last_updated": "2026-12-30T10:40:54.416586+05:30",
+  "last_updated": "2026-12-30T10:55:49.048287+05:30",
   "cloud_diagnostics": {
     "symbols": {
       "NIFTY": {
-        "spot": 25386.75,
-        "db_latest_ts": "2026-12-30T05:09:44.930482+00:00",
-        "pcr": 1.0715,
+        "spot": 25359.15,
+        "db_latest_ts": "2026-12-30T05:24:45.301168+00:00",
+        "pcr": 1.0045,
         "buildup": "Long Unwinding",
-        "max_pain": 25450.0,
+        "max_pain": 25400.0,
         "rolling_range": 363.8,
         "vwap_bias": "ABOVE",
         "chop_detected": false,
@@ -227,11 +227,11 @@
         ]
       },
       "BANKNIFTY": {
-        "spot": 63155.6,
-        "db_latest_ts": "2026-12-30T05:09:44.930482+00:00",
-        "pcr": 0.9748,
-        "buildup": "Long Unwinding",
-        "max_pain": 63300.0,
+        "spot": 63072.7,
+        "db_latest_ts": "2026-12-30T05:24:45.301168+00:00",
+        "pcr": 0.9655,
+        "buildup": "Short Buildup",
+        "max_pain": 63200.0,
         "rolling_range": 899.8,
         "vwap_bias": "ABOVE",
         "chop_detected": false,
