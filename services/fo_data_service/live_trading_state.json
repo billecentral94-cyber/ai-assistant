@@ -187,51 +187,51 @@
   "ml_regime_status": {
     "NIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.5691,
+      "confidence": 0.3913,
       "probabilities": {
-        "p_chop": 0.2092,
-        "p_bull": 0.2217,
-        "p_bear": 0.5691
+        "p_chop": 0.2574,
+        "p_bull": 0.3514,
+        "p_bear": 0.3913
       },
       "recommendation": "CASH"
     },
     "BANKNIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.3642,
+      "confidence": 0.4354,
       "probabilities": {
-        "p_chop": 0.3208,
-        "p_bull": 0.3642,
-        "p_bear": 0.3149
+        "p_chop": 0.2431,
+        "p_bull": 0.3216,
+        "p_bear": 0.4354
       },
       "recommendation": "CASH"
     }
   },
-  "last_updated": "2026-12-30T10:55:49.048287+05:30",
+  "last_updated": "2026-12-30T11:10:56.011332+05:30",
   "cloud_diagnostics": {
     "symbols": {
       "NIFTY": {
-        "spot": 25359.15,
-        "db_latest_ts": "2026-12-30T05:24:45.301168+00:00",
-        "pcr": 1.0045,
-        "buildup": "Long Unwinding",
+        "spot": 25300.05,
+        "db_latest_ts": "2026-12-30T05:39:45.438707+00:00",
+        "pcr": 0.9203,
+        "buildup": "Short Buildup",
         "max_pain": 25400.0,
         "rolling_range": 363.8,
-        "vwap_bias": "ABOVE",
+        "vwap_bias": "BELOW",
         "chop_detected": false,
         "signal": "BEARISH",
         "confluence": 5,
-        "actionable": false,
+        "actionable": true,
         "last_gap": "futures:unexplained_gap:Missing snapshot identified during EOD reconciliation",
         "gates": [
-          "[VWAP GATE] Spot ABOVE session midpoint -- Bearish trade blocked"
+          "[ML CONFIRM] Regime=UNCERTAIN (P_bull=35.1%, P_bear=39.1%)"
         ]
       },
       "BANKNIFTY": {
-        "spot": 63072.7,
-        "db_latest_ts": "2026-12-30T05:24:45.301168+00:00",
-        "pcr": 0.9655,
+        "spot": 62923.6,
+        "db_latest_ts": "2026-12-30T05:39:45.438707+00:00",
+        "pcr": 1.1782,
         "buildup": "Short Buildup",
-        "max_pain": 63200.0,
+        "max_pain": 63000.0,
         "rolling_range": 899.8,
         "vwap_bias": "ABOVE",
         "chop_detected": false,
