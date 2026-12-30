@@ -2,248 +2,111 @@
   "engine_status": "ACTIVE",
   "initial_capital": 20000.0,
   "current_capital": 19204.28,
-  "daily_pnl": -795.72,
-  "open_positions": [],
-  "closed_trades": [
+  "daily_pnl": 0.0,
+  "open_positions": [
     {
       "symbol": "NIFTY",
-      "direction": "BEARISH",
-      "underlying_entry_spot": 25177.35,
-      "underlying_exit_spot": 25198.95,
+      "direction": "BULLISH",
+      "product": "F&O OPTIONS SPREAD",
+      "strategy_name": "Bull Call Spread",
+      "strategy_type": "Debit Spread",
+      "entry_price": 25440.4,
+      "stop_loss": 25400.0,
+      "initial_stop_loss": 25400.0,
+      "target_1": 25500.0,
       "lots": 1,
       "lotsize": 65,
       "quantity": 65,
-      "entry_time": "2026-12-29T14:39:46.757371+05:30",
-      "exit_time": "2026-12-29T15:24:41.818845+05:30",
-      "exit_reason": "EOD_SQUARE_OFF",
-      "gross_pnl": -300.0,
-      "charges": 97.24,
-      "charges_breakdown": {
-        "brokerage": 80.0,
-        "stt": 1.42,
-        "exchange_charges": 1.15,
-        "sebi_charges": 0.0,
-        "stamp_duty": 0.06,
-        "gst": 14.61,
-        "total_charges": 97.24
-      },
-      "net_pnl": -397.24,
-      "strategy": "Bear Put Spread",
-      "entry_legs": [
-        {
-          "strike": 25200.0,
-          "option_type": "PE",
-          "action": "BUY",
-          "token": "63822",
-          "symbol": "NIFTY29DEC2625200PE",
-          "expiry": "2026-12-29",
-          "ltp": 28.35,
-          "fill_price": 28.4,
-          "bid": 28.25,
-          "ask": 28.4
-        },
-        {
-          "strike": 25100.0,
-          "option_type": "PE",
-          "action": "SELL",
-          "token": "63788",
-          "symbol": "NIFTY29DEC2625100PE",
-          "expiry": "2026-12-29",
-          "ltp": 0.75,
-          "fill_price": 0.8,
-          "bid": 0.8,
-          "ask": 0.85
-        }
-      ],
-      "exit_legs": [
-        {
-          "strike": 25200.0,
-          "option_type": "PE",
-          "action": "BUY",
-          "token": "63822",
-          "symbol": "NIFTY29DEC2625200PE",
-          "expiry": "2026-12-29",
-          "ltp": 21.2,
-          "fill_price": 21.05,
-          "bid": 21.05,
-          "ask": 21.15
-        },
-        {
-          "strike": 25100.0,
-          "option_type": "PE",
-          "action": "SELL",
-          "token": "63788",
-          "symbol": "NIFTY29DEC2625100PE",
-          "expiry": "2026-12-29",
-          "ltp": 0.05,
-          "fill_price": 0.1,
-          "bid": 0.05,
-          "ask": 0.1
-        }
-      ]
+      "entry_time": "2026-12-30T09:24:43.014104+05:30",
+      "entry_premium_info": {
+        "buy_premium": 188.35,
+        "sell_premium": 133.1,
+        "net_debit": 55.25,
+        "lotsize": 65,
+        "leg_details": [
+          {
+            "strike": 25450.0,
+            "option_type": "CE",
+            "action": "BUY",
+            "token": "44086",
+            "symbol": "NIFTY05JAN2725450CE",
+            "expiry": "2027-01-05",
+            "ltp": 188.3,
+            "fill_price": 188.35,
+            "bid": 187.8,
+            "ask": 188.35
+          },
+          {
+            "strike": 25550.0,
+            "option_type": "CE",
+            "action": "SELL",
+            "token": "44105",
+            "symbol": "NIFTY05JAN2725550CE",
+            "expiry": "2027-01-05",
+            "ltp": 133.1,
+            "fill_price": 133.1,
+            "bid": 133.1,
+            "ask": 133.4
+          }
+        ]
+      }
     },
     {
       "symbol": "BANKNIFTY",
-      "direction": "BEARISH",
-      "underlying_entry_spot": 62692.4,
-      "underlying_exit_spot": 62754.7,
+      "direction": "BULLISH",
+      "product": "F&O OPTIONS SPREAD",
+      "strategy_name": "Bull Call Spread",
+      "strategy_type": "Debit Spread",
+      "entry_price": 63292.15,
+      "stop_loss": 63200.0,
+      "initial_stop_loss": 63200.0,
+      "target_1": 63500.0,
       "lots": 1,
       "lotsize": 30,
       "quantity": 30,
-      "entry_time": "2026-12-29T14:39:46.757371+05:30",
-      "exit_time": "2026-12-29T15:24:41.818845+05:30",
-      "exit_reason": "EOD_SQUARE_OFF",
-      "gross_pnl": 96.0,
-      "charges": 97.17,
-      "charges_breakdown": {
-        "brokerage": 80.0,
-        "stt": 1.51,
-        "exchange_charges": 1.03,
-        "sebi_charges": 0.0,
-        "stamp_duty": 0.04,
-        "gst": 14.59,
-        "total_charges": 97.17
-      },
-      "net_pnl": -1.17,
-      "strategy": "Bear Put Spread",
-      "entry_legs": [
-        {
-          "strike": 62700.0,
-          "option_type": "PE",
-          "action": "BUY",
-          "token": "59932",
-          "symbol": "BANKNIFTY29DEC2662700PE",
-          "expiry": "2026-12-29",
-          "ltp": 46.35,
-          "fill_price": 47.05,
-          "bid": 46.8,
-          "ask": 47.05
-        },
-        {
-          "strike": 62500.0,
-          "option_type": "PE",
-          "action": "SELL",
-          "token": "59928",
-          "symbol": "BANKNIFTY29DEC2662500PE",
-          "expiry": "2026-12-29",
-          "ltp": 3.85,
-          "fill_price": 3.8,
-          "bid": 3.8,
-          "ask": 3.85
-        }
-      ],
-      "exit_legs": [
-        {
-          "strike": 62700.0,
-          "option_type": "PE",
-          "action": "BUY",
-          "token": "59932",
-          "symbol": "BANKNIFTY29DEC2662700PE",
-          "expiry": "2026-12-29",
-          "ltp": 46.75,
-          "fill_price": 46.6,
-          "bid": 46.6,
-          "ask": 46.85
-        },
-        {
-          "strike": 62500.0,
-          "option_type": "PE",
-          "action": "SELL",
-          "token": "59928",
-          "symbol": "BANKNIFTY29DEC2662500PE",
-          "expiry": "2026-12-29",
-          "ltp": 0.15,
-          "fill_price": 0.15,
-          "bid": 0.1,
-          "ask": 0.15
-        }
-      ]
-    },
-    {
-      "symbol": "BANKNIFTY",
-      "direction": "BEARISH",
-      "underlying_entry_spot": 62655.2,
-      "underlying_exit_spot": 62754.7,
-      "lots": 1,
-      "lotsize": 30,
-      "quantity": 30,
-      "entry_time": "2026-12-29T14:54:41.109439+05:30",
-      "exit_time": "2026-12-29T15:24:41.818845+05:30",
-      "exit_reason": "EOD_SQUARE_OFF",
-      "gross_pnl": -300.0,
-      "charges": 97.31,
-      "charges_breakdown": {
-        "brokerage": 80.0,
-        "stt": 1.49,
-        "exchange_charges": 1.16,
-        "sebi_charges": 0.0,
-        "stamp_duty": 0.05,
-        "gst": 14.61,
-        "total_charges": 97.31
-      },
-      "net_pnl": -397.31,
-      "strategy": "Bear Put Spread",
-      "entry_legs": [
-        {
-          "strike": 62700.0,
-          "option_type": "PE",
-          "action": "BUY",
-          "token": "59932",
-          "symbol": "BANKNIFTY29DEC2662700PE",
-          "expiry": "2026-12-29",
-          "ltp": 60.6,
-          "fill_price": 60.5,
-          "bid": 60.25,
-          "ask": 60.5
-        },
-        {
-          "strike": 62500.0,
-          "option_type": "PE",
-          "action": "SELL",
-          "token": "59928",
-          "symbol": "BANKNIFTY29DEC2662500PE",
-          "expiry": "2026-12-29",
-          "ltp": 2.9,
-          "fill_price": 2.85,
-          "bid": 2.85,
-          "ask": 2.9
-        }
-      ],
-      "exit_legs": [
-        {
-          "strike": 62700.0,
-          "option_type": "PE",
-          "action": "BUY",
-          "token": "59932",
-          "symbol": "BANKNIFTY29DEC2662700PE",
-          "expiry": "2026-12-29",
-          "ltp": 46.85,
-          "fill_price": 46.9,
-          "bid": 46.9,
-          "ask": 47.2
-        },
-        {
-          "strike": 62500.0,
-          "option_type": "PE",
-          "action": "SELL",
-          "token": "59928",
-          "symbol": "BANKNIFTY29DEC2662500PE",
-          "expiry": "2026-12-29",
-          "ltp": 0.15,
-          "fill_price": 0.15,
-          "bid": 0.1,
-          "ask": 0.15
-        }
-      ]
+      "entry_time": "2026-12-30T09:24:43.014104+05:30",
+      "entry_premium_info": {
+        "buy_premium": 1206.75,
+        "sell_premium": 1089.0,
+        "net_debit": 117.75,
+        "lotsize": 30,
+        "leg_details": [
+          {
+            "strike": 63300.0,
+            "option_type": "CE",
+            "action": "BUY",
+            "token": "56617",
+            "symbol": "BANKNIFTY25JAN2763300CE",
+            "expiry": "2027-01-25",
+            "ltp": 1204.05,
+            "fill_price": 1206.75,
+            "bid": 1201.85,
+            "ask": 1206.75
+          },
+          {
+            "strike": 63500.0,
+            "option_type": "CE",
+            "action": "SELL",
+            "token": "56621",
+            "symbol": "BANKNIFTY25JAN2763500CE",
+            "expiry": "2027-01-25",
+            "ltp": 1089.95,
+            "fill_price": 1089.0,
+            "bid": 1089.0,
+            "ask": 1091.05
+          }
+        ]
+      }
     }
   ],
+  "closed_trades": [],
   "readiness_gates": {
-    "total_trades": 3,
+    "total_trades": 0,
     "wins": 0,
-    "losses": 3,
+    "losses": 0,
     "win_rate_pct": 0.0,
     "profit_factor": 0.0,
-    "max_drawdown_pct": 3.98,
+    "max_drawdown_pct": 0.0,
     "gate_1_win_rate": {
       "value": 0.0,
       "threshold": 55.0,
@@ -255,12 +118,74 @@
       "passed": false
     },
     "gate_3_max_drawdown": {
-      "value": 3.98,
+      "value": 0.0,
       "threshold": 4.0,
-      "passed": true
+      "passed": false
     },
     "all_gates_passed": false
   },
-  "ml_regime_status": {},
-  "last_updated": "2026-12-29T16:16:40.739133+05:30"
+  "ml_regime_status": {
+    "NIFTY": {
+      "regime": "UNCERTAIN",
+      "confidence": 0.588,
+      "probabilities": {
+        "p_chop": 0.2021,
+        "p_bull": 0.588,
+        "p_bear": 0.2099
+      },
+      "recommendation": "CASH"
+    },
+    "BANKNIFTY": {
+      "regime": "UNCERTAIN",
+      "confidence": 0.4049,
+      "probabilities": {
+        "p_chop": 0.2681,
+        "p_bull": 0.4049,
+        "p_bear": 0.327
+      },
+      "recommendation": "CASH"
+    }
+  },
+  "last_updated": "2026-12-30T09:26:00.713778+05:30",
+  "cloud_diagnostics": {
+    "symbols": {
+      "NIFTY": {
+        "spot": 25440.4,
+        "db_latest_ts": "2026-12-30T03:54:43.014104+00:00",
+        "pcr": 0.9482,
+        "buildup": "Short Covering",
+        "max_pain": 25400.0,
+        "rolling_range": 312.8,
+        "vwap_bias": "ABOVE",
+        "chop_detected": false,
+        "signal": "BULLISH",
+        "confluence": 5,
+        "actionable": true,
+        "last_gap": "futures:unexplained_gap:Missing snapshot identified during EOD reconciliation",
+        "gates": [
+          "[ML CONFIRM] Regime=UNCERTAIN (P_bull=58.8%, P_bear=21.0%)"
+        ]
+      },
+      "BANKNIFTY": {
+        "spot": 63292.15,
+        "db_latest_ts": "2026-12-30T03:54:43.014104+00:00",
+        "pcr": 0.9131,
+        "buildup": "Long Buildup",
+        "max_pain": 63200.0,
+        "rolling_range": 859.2,
+        "vwap_bias": "ABOVE",
+        "chop_detected": false,
+        "signal": "BULLISH",
+        "confluence": 5,
+        "actionable": true,
+        "last_gap": "futures:unexplained_gap:Missing snapshot identified during EOD reconciliation",
+        "gates": [
+          "[ML ADVISORY] Regime=UNCERTAIN (P_chop=26.8%, P_bull=40.5%, P_bear=32.7%)"
+        ]
+      }
+    },
+    "eq_quotes_count": 14,
+    "angel_login": "OK",
+    "errors": []
+  }
 }
