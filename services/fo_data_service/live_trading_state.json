@@ -187,35 +187,35 @@
   "ml_regime_status": {
     "NIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.3913,
+      "confidence": 0.4274,
       "probabilities": {
-        "p_chop": 0.2574,
-        "p_bull": 0.3514,
-        "p_bear": 0.3913
+        "p_chop": 0.4274,
+        "p_bull": 0.3502,
+        "p_bear": 0.2223
       },
       "recommendation": "CASH"
     },
     "BANKNIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.4354,
+      "confidence": 0.4495,
       "probabilities": {
-        "p_chop": 0.2431,
-        "p_bull": 0.3216,
-        "p_bear": 0.4354
+        "p_chop": 0.3206,
+        "p_bull": 0.4495,
+        "p_bear": 0.23
       },
       "recommendation": "CASH"
     }
   },
-  "last_updated": "2026-12-30T11:10:56.011332+05:30",
+  "last_updated": "2026-12-30T11:25:58.773697+05:30",
   "cloud_diagnostics": {
     "symbols": {
       "NIFTY": {
-        "spot": 25300.05,
-        "db_latest_ts": "2026-12-30T05:39:45.438707+00:00",
-        "pcr": 0.9203,
-        "buildup": "Short Buildup",
-        "max_pain": 25400.0,
-        "rolling_range": 363.8,
+        "spot": 25267.55,
+        "db_latest_ts": "2026-12-30T05:54:58.563075+00:00",
+        "pcr": 0.8702,
+        "buildup": "Long Unwinding",
+        "max_pain": 25350.0,
+        "rolling_range": 413.0,
         "vwap_bias": "BELOW",
         "chop_detected": false,
         "signal": "BEARISH",
@@ -223,20 +223,20 @@
         "actionable": true,
         "last_gap": "futures:unexplained_gap:Missing snapshot identified during EOD reconciliation",
         "gates": [
-          "[ML CONFIRM] Regime=UNCERTAIN (P_bull=35.1%, P_bear=39.1%)"
+          "[ML CONFIRM] Regime=UNCERTAIN (P_bull=35.0%, P_bear=22.2%)"
         ]
       },
       "BANKNIFTY": {
-        "spot": 62923.6,
-        "db_latest_ts": "2026-12-30T05:39:45.438707+00:00",
-        "pcr": 1.1782,
+        "spot": 62878.9,
+        "db_latest_ts": "2026-12-30T05:54:58.563075+00:00",
+        "pcr": 1.1311,
         "buildup": "Short Buildup",
         "max_pain": 63000.0,
         "rolling_range": 899.8,
         "vwap_bias": "ABOVE",
         "chop_detected": false,
         "signal": "BEARISH",
-        "confluence": 4,
+        "confluence": 5,
         "actionable": false,
         "last_gap": "futures:unexplained_gap:Missing snapshot identified during EOD reconciliation",
         "gates": [
