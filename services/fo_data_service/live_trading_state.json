@@ -1,57 +1,9 @@
 {
   "engine_status": "ACTIVE",
   "initial_capital": 20000.0,
-  "current_capital": 18808.04,
-  "daily_pnl": -396.24,
-  "open_positions": [
-    {
-      "symbol": "NIFTY",
-      "direction": "BULLISH",
-      "product": "F&O OPTIONS SPREAD",
-      "strategy_name": "Bull Call Spread",
-      "strategy_type": "Debit Spread",
-      "entry_price": 25440.4,
-      "stop_loss": 25400.0,
-      "initial_stop_loss": 25400.0,
-      "target_1": 25500.0,
-      "lots": 1,
-      "lotsize": 65,
-      "quantity": 65,
-      "entry_time": "2026-12-30T09:24:43.014104+05:30",
-      "entry_premium_info": {
-        "buy_premium": 188.35,
-        "sell_premium": 133.1,
-        "net_debit": 55.25,
-        "lotsize": 65,
-        "leg_details": [
-          {
-            "strike": 25450.0,
-            "option_type": "CE",
-            "action": "BUY",
-            "token": "44086",
-            "symbol": "NIFTY05JAN2725450CE",
-            "expiry": "2027-01-05",
-            "ltp": 188.3,
-            "fill_price": 188.35,
-            "bid": 187.8,
-            "ask": 188.35
-          },
-          {
-            "strike": 25550.0,
-            "option_type": "CE",
-            "action": "SELL",
-            "token": "44105",
-            "symbol": "NIFTY05JAN2725550CE",
-            "expiry": "2027-01-05",
-            "ltp": 133.1,
-            "fill_price": 133.1,
-            "bid": 133.1,
-            "ask": 133.4
-          }
-        ]
-      }
-    }
-  ],
+  "current_capital": 18379.41,
+  "daily_pnl": -824.87,
+  "open_positions": [],
   "closed_trades": [
     {
       "symbol": "BANKNIFTY",
@@ -129,15 +81,92 @@
           "ask": 1036.3
         }
       ]
+    },
+    {
+      "symbol": "NIFTY",
+      "direction": "BULLISH",
+      "underlying_entry_spot": 25440.4,
+      "underlying_exit_spot": 25400.0,
+      "lots": 1,
+      "lotsize": 65,
+      "quantity": 65,
+      "entry_time": "2026-12-30T09:24:43.014104+05:30",
+      "exit_time": "2026-12-30T10:39:44.930482+05:30",
+      "exit_reason": "STOP_LOSS",
+      "gross_pnl": -300.0,
+      "charges": 128.63,
+      "charges_breakdown": {
+        "brokerage": 80.0,
+        "stt": 18.28,
+        "exchange_charges": 13.0,
+        "sebi_charges": 0.04,
+        "stamp_duty": 0.56,
+        "gst": 16.75,
+        "total_charges": 128.63
+      },
+      "net_pnl": -428.63,
+      "strategy": "Bull Call Spread",
+      "entry_legs": [
+        {
+          "strike": 25450.0,
+          "option_type": "CE",
+          "action": "BUY",
+          "token": "44086",
+          "symbol": "NIFTY05JAN2725450CE",
+          "expiry": "2027-01-05",
+          "ltp": 188.3,
+          "fill_price": 188.35,
+          "bid": 187.8,
+          "ask": 188.35
+        },
+        {
+          "strike": 25550.0,
+          "option_type": "CE",
+          "action": "SELL",
+          "token": "44105",
+          "symbol": "NIFTY05JAN2725550CE",
+          "expiry": "2027-01-05",
+          "ltp": 133.1,
+          "fill_price": 133.1,
+          "bid": 133.1,
+          "ask": 133.4
+        }
+      ],
+      "exit_legs": [
+        {
+          "strike": 25450.0,
+          "option_type": "CE",
+          "action": "BUY",
+          "token": "44086",
+          "symbol": "NIFTY05JAN2725450CE",
+          "expiry": "2027-01-05",
+          "ltp": 148.4,
+          "fill_price": 148.1,
+          "bid": 148.1,
+          "ask": 148.45
+        },
+        {
+          "strike": 25550.0,
+          "option_type": "CE",
+          "action": "SELL",
+          "token": "44105",
+          "symbol": "NIFTY05JAN2725550CE",
+          "expiry": "2027-01-05",
+          "ltp": 101.15,
+          "fill_price": 101.35,
+          "bid": 101.1,
+          "ask": 101.35
+        }
+      ]
     }
   ],
   "readiness_gates": {
-    "total_trades": 1,
+    "total_trades": 2,
     "wins": 0,
-    "losses": 1,
+    "losses": 2,
     "win_rate_pct": 0.0,
     "profit_factor": 0.0,
-    "max_drawdown_pct": 1.98,
+    "max_drawdown_pct": 4.12,
     "gate_1_win_rate": {
       "value": 0.0,
       "threshold": 55.0,
@@ -149,44 +178,61 @@
       "passed": false
     },
     "gate_3_max_drawdown": {
-      "value": 1.98,
+      "value": 4.12,
       "threshold": 4.0,
-      "passed": true
+      "passed": false
     },
     "all_gates_passed": false
   },
   "ml_regime_status": {
     "NIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.4961,
+      "confidence": 0.466,
       "probabilities": {
-        "p_chop": 0.2124,
-        "p_bull": 0.2915,
-        "p_bear": 0.4961
+        "p_chop": 0.2266,
+        "p_bull": 0.3073,
+        "p_bear": 0.466
       },
       "recommendation": "CASH"
     },
     "BANKNIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.3716,
+      "confidence": 0.4232,
       "probabilities": {
-        "p_chop": 0.2634,
-        "p_bull": 0.3716,
-        "p_bear": 0.365
+        "p_chop": 0.2911,
+        "p_bull": 0.4232,
+        "p_bear": 0.2857
       },
       "recommendation": "CASH"
     }
   },
-  "last_updated": "2026-12-30T10:25:40.708491+05:30",
+  "last_updated": "2026-12-30T10:40:54.416586+05:30",
   "cloud_diagnostics": {
     "symbols": {
       "NIFTY": {
-        "spot": 25424.35,
-        "db_latest_ts": "2026-12-30T04:54:41.805497+00:00",
-        "pcr": 1.2057,
-        "buildup": "Short Buildup",
+        "spot": 25386.75,
+        "db_latest_ts": "2026-12-30T05:09:44.930482+00:00",
+        "pcr": 1.0715,
+        "buildup": "Long Unwinding",
         "max_pain": 25450.0,
         "rolling_range": 363.8,
+        "vwap_bias": "ABOVE",
+        "chop_detected": false,
+        "signal": "BEARISH",
+        "confluence": 5,
+        "actionable": false,
+        "last_gap": "futures:unexplained_gap:Missing snapshot identified during EOD reconciliation",
+        "gates": [
+          "[VWAP GATE] Spot ABOVE session midpoint -- Bearish trade blocked"
+        ]
+      },
+      "BANKNIFTY": {
+        "spot": 63155.6,
+        "db_latest_ts": "2026-12-30T05:09:44.930482+00:00",
+        "pcr": 0.9748,
+        "buildup": "Long Unwinding",
+        "max_pain": 63300.0,
+        "rolling_range": 899.8,
         "vwap_bias": "ABOVE",
         "chop_detected": false,
         "signal": "BEARISH",
@@ -196,21 +242,6 @@
         "gates": [
           "[VWAP GATE] Spot ABOVE session midpoint -- Bearish trade blocked"
         ]
-      },
-      "BANKNIFTY": {
-        "spot": 63265.2,
-        "db_latest_ts": "2026-12-30T04:54:41.805497+00:00",
-        "pcr": 0.9578,
-        "buildup": "Short Covering",
-        "max_pain": 63300.0,
-        "rolling_range": 899.8,
-        "vwap_bias": "ABOVE",
-        "chop_detected": false,
-        "signal": "NEUTRAL",
-        "confluence": 3,
-        "actionable": false,
-        "last_gap": "futures:unexplained_gap:Missing snapshot identified during EOD reconciliation",
-        "gates": []
       }
     },
     "eq_quotes_count": 14,
