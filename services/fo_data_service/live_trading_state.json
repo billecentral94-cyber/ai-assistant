@@ -158,11 +158,11 @@
   "ml_regime_status": {
     "NIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.5124,
+      "confidence": 0.4961,
       "probabilities": {
-        "p_chop": 0.2034,
-        "p_bull": 0.2842,
-        "p_bear": 0.5124
+        "p_chop": 0.2124,
+        "p_bull": 0.2915,
+        "p_bear": 0.4961
       },
       "recommendation": "CASH"
     },
@@ -177,20 +177,20 @@
       "recommendation": "CASH"
     }
   },
-  "last_updated": "2026-12-30T10:10:49.562968+05:30",
+  "last_updated": "2026-12-30T10:25:40.708491+05:30",
   "cloud_diagnostics": {
     "symbols": {
       "NIFTY": {
-        "spot": 25445.8,
-        "db_latest_ts": "2026-12-30T04:39:41.841187+00:00",
-        "pcr": 1.1491,
+        "spot": 25424.35,
+        "db_latest_ts": "2026-12-30T04:54:41.805497+00:00",
+        "pcr": 1.2057,
         "buildup": "Short Buildup",
         "max_pain": 25450.0,
         "rolling_range": 363.8,
         "vwap_bias": "ABOVE",
         "chop_detected": false,
         "signal": "BEARISH",
-        "confluence": 5,
+        "confluence": 4,
         "actionable": false,
         "last_gap": "futures:unexplained_gap:Missing snapshot identified during EOD reconciliation",
         "gates": [
@@ -198,21 +198,19 @@
         ]
       },
       "BANKNIFTY": {
-        "spot": 63256.1,
-        "db_latest_ts": "2026-12-30T04:39:41.841187+00:00",
-        "pcr": 0.9469,
+        "spot": 63265.2,
+        "db_latest_ts": "2026-12-30T04:54:41.805497+00:00",
+        "pcr": 0.9578,
         "buildup": "Short Covering",
-        "max_pain": 63200.0,
+        "max_pain": 63300.0,
         "rolling_range": 899.8,
         "vwap_bias": "ABOVE",
         "chop_detected": false,
-        "signal": "BULLISH",
-        "confluence": 4,
-        "actionable": true,
+        "signal": "NEUTRAL",
+        "confluence": 3,
+        "actionable": false,
         "last_gap": "futures:unexplained_gap:Missing snapshot identified during EOD reconciliation",
-        "gates": [
-          "[ML ADVISORY] Regime=UNCERTAIN (P_chop=26.3%, P_bull=37.2%, P_bear=36.5%)"
-        ]
+        "gates": []
       }
     },
     "eq_quotes_count": 14,
