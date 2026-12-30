@@ -187,11 +187,11 @@
   "ml_regime_status": {
     "NIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.3938,
+      "confidence": 0.4174,
       "probabilities": {
-        "p_chop": 0.3445,
-        "p_bull": 0.2616,
-        "p_bear": 0.3938
+        "p_chop": 0.3569,
+        "p_bull": 0.2257,
+        "p_bear": 0.4174
       },
       "recommendation": "CASH"
     },
@@ -206,13 +206,13 @@
       "recommendation": "CASH"
     }
   },
-  "last_updated": "2026-12-30T14:10:46.693235+05:30",
+  "last_updated": "2026-12-30T14:25:45.405310+05:30",
   "cloud_diagnostics": {
     "symbols": {
       "NIFTY": {
-        "spot": 25097.4,
-        "db_latest_ts": "2026-12-30T08:39:39.652468+00:00",
-        "pcr": 0.7368,
+        "spot": 25106.4,
+        "db_latest_ts": "2026-12-30T08:54:40.222371+00:00",
+        "pcr": 0.7391,
         "buildup": "Long Buildup",
         "max_pain": 25200.0,
         "rolling_range": 616.0,
@@ -223,23 +223,25 @@
         "actionable": true,
         "last_gap": "futures:unexplained_gap:Missing snapshot identified during EOD reconciliation",
         "gates": [
-          "[ML CONFIRM] Regime=UNCERTAIN (P_bull=26.2%, P_bear=39.4%)"
+          "[ML CONFIRM] Regime=UNCERTAIN (P_bull=22.6%, P_bear=41.7%)"
         ]
       },
       "BANKNIFTY": {
-        "spot": 62557.05,
-        "db_latest_ts": "2026-12-30T08:39:39.652468+00:00",
-        "pcr": 1.0415,
+        "spot": 62556.9,
+        "db_latest_ts": "2026-12-30T08:54:40.222371+00:00",
+        "pcr": 1.0546,
         "buildup": "Long Buildup",
         "max_pain": 63000.0,
         "rolling_range": 1336.0,
         "vwap_bias": "BELOW",
         "chop_detected": false,
-        "signal": "NEUTRAL",
+        "signal": "BULLISH",
         "confluence": 4,
         "actionable": false,
         "last_gap": "futures:unexplained_gap:Missing snapshot identified during EOD reconciliation",
-        "gates": []
+        "gates": [
+          "[VWAP GATE] Spot BELOW session midpoint -- Bullish trade blocked"
+        ]
       }
     },
     "eq_quotes_count": 14,
