@@ -264,49 +264,47 @@
   "ml_regime_status": {
     "NIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.4268,
+      "confidence": 0.4404,
       "probabilities": {
-        "p_chop": 0.4268,
-        "p_bull": 0.3764,
-        "p_bear": 0.1968
+        "p_chop": 0.4404,
+        "p_bull": 0.3566,
+        "p_bear": 0.203
       },
       "recommendation": "CASH"
     },
     "BANKNIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.38,
+      "confidence": 0.3801,
       "probabilities": {
-        "p_chop": 0.38,
-        "p_bull": 0.3156,
-        "p_bear": 0.3044
+        "p_chop": 0.3801,
+        "p_bull": 0.3136,
+        "p_bear": 0.3064
       },
       "recommendation": "CASH"
     }
   },
-  "last_updated": "2026-12-31T14:40:48.423869+05:30",
+  "last_updated": "2026-12-31T14:55:50.698668+05:30",
   "cloud_diagnostics": {
     "symbols": {
       "NIFTY": {
-        "spot": 25202.7,
-        "db_latest_ts": "2026-12-31T09:09:47.999561+00:00",
-        "pcr": 0.9003,
-        "buildup": "Long Buildup",
+        "spot": 25204.65,
+        "db_latest_ts": "2026-12-31T09:24:40.482158+00:00",
+        "pcr": 0.891,
+        "buildup": "Short Buildup",
         "max_pain": 25200.0,
         "rolling_range": 386.9,
         "vwap_bias": "ABOVE",
         "chop_detected": false,
-        "signal": "BULLISH",
-        "confluence": 4,
-        "actionable": true,
+        "signal": "NEUTRAL",
+        "confluence": 3,
+        "actionable": false,
         "last_gap": "futures:unexplained_gap:Missing snapshot identified during EOD reconciliation",
-        "gates": [
-          "[ML CONFIRM] Regime=UNCERTAIN (P_bull=37.6%, P_bear=19.7%)"
-        ]
+        "gates": []
       },
       "BANKNIFTY": {
-        "spot": 62703.65,
-        "db_latest_ts": "2026-12-31T09:09:47.999561+00:00",
-        "pcr": 1.0555,
+        "spot": 62723.75,
+        "db_latest_ts": "2026-12-31T09:24:40.482158+00:00",
+        "pcr": 1.0564,
         "buildup": "Short Buildup",
         "max_pain": 63000.0,
         "rolling_range": 960.0,
