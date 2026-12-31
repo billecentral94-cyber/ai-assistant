@@ -2,171 +2,64 @@
   "engine_status": "ACTIVE",
   "initial_capital": 20000.0,
   "current_capital": 18379.41,
-  "daily_pnl": -824.87,
-  "open_positions": [],
-  "closed_trades": [
+  "daily_pnl": 0.0,
+  "open_positions": [
     {
       "symbol": "BANKNIFTY",
       "direction": "BULLISH",
-      "underlying_entry_spot": 63292.15,
-      "underlying_exit_spot": 63200.0,
+      "product": "F&O OPTIONS SPREAD",
+      "strategy_name": "Bull Call Spread",
+      "strategy_type": "Debit Spread",
+      "entry_price": 62626.05,
+      "stop_loss": 62500.0,
+      "initial_stop_loss": 62500.0,
+      "target_1": 63000.0,
       "lots": 1,
       "lotsize": 30,
       "quantity": 30,
-      "entry_time": "2026-12-30T09:24:43.014104+05:30",
-      "exit_time": "2026-12-30T09:54:39.547445+05:30",
-      "exit_reason": "STOP_LOSS",
-      "gross_pnl": -177.0,
-      "charges": 219.24,
-      "charges_breakdown": {
-        "brokerage": 80.0,
-        "stt": 67.11,
-        "exchange_charges": 47.08,
-        "sebi_charges": 0.13,
-        "stamp_duty": 2.02,
-        "gst": 22.9,
-        "total_charges": 219.24
-      },
-      "net_pnl": -396.24,
-      "strategy": "Bull Call Spread",
-      "entry_legs": [
-        {
-          "strike": 63300.0,
-          "option_type": "CE",
-          "action": "BUY",
-          "token": "56617",
-          "symbol": "BANKNIFTY25JAN2763300CE",
-          "expiry": "2027-01-25",
-          "ltp": 1204.05,
-          "fill_price": 1206.75,
-          "bid": 1201.85,
-          "ask": 1206.75
-        },
-        {
-          "strike": 63500.0,
-          "option_type": "CE",
-          "action": "SELL",
-          "token": "56621",
-          "symbol": "BANKNIFTY25JAN2763500CE",
-          "expiry": "2027-01-25",
-          "ltp": 1089.95,
-          "fill_price": 1089.0,
-          "bid": 1089.0,
-          "ask": 1091.05
-        }
-      ],
-      "exit_legs": [
-        {
-          "strike": 63300.0,
-          "option_type": "CE",
-          "action": "BUY",
-          "token": "56617",
-          "symbol": "BANKNIFTY25JAN2763300CE",
-          "expiry": "2027-01-25",
-          "ltp": 1152.45,
-          "fill_price": 1148.15,
-          "bid": 1148.15,
-          "ask": 1149.9
-        },
-        {
-          "strike": 63500.0,
-          "option_type": "CE",
-          "action": "SELL",
-          "token": "56621",
-          "symbol": "BANKNIFTY25JAN2763500CE",
-          "expiry": "2027-01-25",
-          "ltp": 1037.1,
-          "fill_price": 1036.3,
-          "bid": 1034.1,
-          "ask": 1036.3
-        }
-      ]
-    },
-    {
-      "symbol": "NIFTY",
-      "direction": "BULLISH",
-      "underlying_entry_spot": 25440.4,
-      "underlying_exit_spot": 25400.0,
-      "lots": 1,
-      "lotsize": 65,
-      "quantity": 65,
-      "entry_time": "2026-12-30T09:24:43.014104+05:30",
-      "exit_time": "2026-12-30T10:39:44.930482+05:30",
-      "exit_reason": "STOP_LOSS",
-      "gross_pnl": -300.0,
-      "charges": 128.63,
-      "charges_breakdown": {
-        "brokerage": 80.0,
-        "stt": 18.28,
-        "exchange_charges": 13.0,
-        "sebi_charges": 0.04,
-        "stamp_duty": 0.56,
-        "gst": 16.75,
-        "total_charges": 128.63
-      },
-      "net_pnl": -428.63,
-      "strategy": "Bull Call Spread",
-      "entry_legs": [
-        {
-          "strike": 25450.0,
-          "option_type": "CE",
-          "action": "BUY",
-          "token": "44086",
-          "symbol": "NIFTY05JAN2725450CE",
-          "expiry": "2027-01-05",
-          "ltp": 188.3,
-          "fill_price": 188.35,
-          "bid": 187.8,
-          "ask": 188.35
-        },
-        {
-          "strike": 25550.0,
-          "option_type": "CE",
-          "action": "SELL",
-          "token": "44105",
-          "symbol": "NIFTY05JAN2725550CE",
-          "expiry": "2027-01-05",
-          "ltp": 133.1,
-          "fill_price": 133.1,
-          "bid": 133.1,
-          "ask": 133.4
-        }
-      ],
-      "exit_legs": [
-        {
-          "strike": 25450.0,
-          "option_type": "CE",
-          "action": "BUY",
-          "token": "44086",
-          "symbol": "NIFTY05JAN2725450CE",
-          "expiry": "2027-01-05",
-          "ltp": 148.4,
-          "fill_price": 148.1,
-          "bid": 148.1,
-          "ask": 148.45
-        },
-        {
-          "strike": 25550.0,
-          "option_type": "CE",
-          "action": "SELL",
-          "token": "44105",
-          "symbol": "NIFTY05JAN2725550CE",
-          "expiry": "2027-01-05",
-          "ltp": 101.15,
-          "fill_price": 101.35,
-          "bid": 101.1,
-          "ask": 101.35
-        }
-      ]
+      "entry_time": "2026-12-31T09:24:45.408366+05:30",
+      "entry_premium_info": {
+        "buy_premium": 1229.7,
+        "sell_premium": 1112.4,
+        "net_debit": 117.3,
+        "lotsize": 30,
+        "leg_details": [
+          {
+            "strike": 62600.0,
+            "option_type": "CE",
+            "action": "BUY",
+            "token": "56527",
+            "symbol": "BANKNIFTY25JAN2762600CE",
+            "expiry": "2027-01-25",
+            "ltp": 1226.55,
+            "fill_price": 1229.7,
+            "bid": 1224.3,
+            "ask": 1229.7
+          },
+          {
+            "strike": 62800.0,
+            "option_type": "CE",
+            "action": "SELL",
+            "token": "56551",
+            "symbol": "BANKNIFTY25JAN2762800CE",
+            "expiry": "2027-01-25",
+            "ltp": 1108.8,
+            "fill_price": 1112.4,
+            "bid": 1112.4,
+            "ask": 1117.65
+          }
+        ]
+      }
     }
   ],
+  "closed_trades": [],
   "readiness_gates": {
-    "total_trades": 2,
+    "total_trades": 0,
     "wins": 0,
-    "losses": 2,
+    "losses": 0,
     "win_rate_pct": 0.0,
     "profit_factor": 0.0,
-    "max_drawdown_pct": 4.12,
+    "max_drawdown_pct": 0.0,
     "gate_1_win_rate": {
       "value": 0.0,
       "threshold": 55.0,
@@ -178,12 +71,74 @@
       "passed": false
     },
     "gate_3_max_drawdown": {
-      "value": 4.12,
+      "value": 0.0,
       "threshold": 4.0,
       "passed": false
     },
     "all_gates_passed": false
   },
-  "ml_regime_status": {},
-  "last_updated": "2026-12-30T15:40:24.000424+05:30"
+  "ml_regime_status": {
+    "NIFTY": {
+      "regime": "UNCERTAIN",
+      "confidence": 0.3918,
+      "probabilities": {
+        "p_chop": 0.2227,
+        "p_bull": 0.3918,
+        "p_bear": 0.3855
+      },
+      "recommendation": "CASH"
+    },
+    "BANKNIFTY": {
+      "regime": "UNCERTAIN",
+      "confidence": 0.353,
+      "probabilities": {
+        "p_chop": 0.3458,
+        "p_bull": 0.353,
+        "p_bear": 0.3012
+      },
+      "recommendation": "CASH"
+    }
+  },
+  "last_updated": "2026-12-31T09:25:52.476416+05:30",
+  "cloud_diagnostics": {
+    "symbols": {
+      "NIFTY": {
+        "spot": 25080.95,
+        "db_latest_ts": "2026-12-31T03:54:45.408366+00:00",
+        "pcr": 0.8486,
+        "buildup": "Short Buildup",
+        "max_pain": 25200.0,
+        "rolling_range": 267.0,
+        "vwap_bias": "ABOVE",
+        "chop_detected": false,
+        "signal": "BEARISH",
+        "confluence": 5,
+        "actionable": false,
+        "last_gap": "futures:unexplained_gap:Missing snapshot identified during EOD reconciliation",
+        "gates": [
+          "[VWAP GATE] Spot ABOVE session midpoint -- Bearish trade blocked"
+        ]
+      },
+      "BANKNIFTY": {
+        "spot": 62626.05,
+        "db_latest_ts": "2026-12-31T03:54:45.408366+00:00",
+        "pcr": 1.0601,
+        "buildup": "Short Covering",
+        "max_pain": 63000.0,
+        "rolling_range": 850.0,
+        "vwap_bias": "ABOVE",
+        "chop_detected": false,
+        "signal": "BULLISH",
+        "confluence": 4,
+        "actionable": true,
+        "last_gap": "futures:unexplained_gap:Missing snapshot identified during EOD reconciliation",
+        "gates": [
+          "[ML CONFIRM] Regime=UNCERTAIN (P_bull=35.3%, P_bear=30.1%)"
+        ]
+      }
+    },
+    "eq_quotes_count": 14,
+    "angel_login": "OK",
+    "errors": []
+  }
 }
