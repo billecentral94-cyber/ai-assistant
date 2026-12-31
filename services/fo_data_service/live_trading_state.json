@@ -158,32 +158,32 @@
   "ml_regime_status": {
     "NIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.4333,
+      "confidence": 0.3861,
       "probabilities": {
-        "p_chop": 0.2861,
-        "p_bull": 0.2806,
-        "p_bear": 0.4333
+        "p_chop": 0.3487,
+        "p_bull": 0.2651,
+        "p_bear": 0.3861
       },
       "recommendation": "CASH"
     },
     "BANKNIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.4117,
+      "confidence": 0.396,
       "probabilities": {
-        "p_chop": 0.2757,
-        "p_bull": 0.4117,
-        "p_bear": 0.3126
+        "p_chop": 0.2784,
+        "p_bull": 0.396,
+        "p_bear": 0.3256
       },
       "recommendation": "CASH"
     }
   },
-  "last_updated": "2026-12-31T11:25:55.021903+05:30",
+  "last_updated": "2026-12-31T11:41:05.183624+05:30",
   "cloud_diagnostics": {
     "symbols": {
       "NIFTY": {
-        "spot": 25091.55,
-        "db_latest_ts": "2026-12-31T05:54:45.693447+00:00",
-        "pcr": 0.9181,
+        "spot": 25072.35,
+        "db_latest_ts": "2026-12-31T06:10:00.841154+00:00",
+        "pcr": 0.9679,
         "buildup": "Short Buildup",
         "max_pain": 25200.0,
         "rolling_range": 267.0,
@@ -198,21 +198,19 @@
         ]
       },
       "BANKNIFTY": {
-        "spot": 62343.95,
-        "db_latest_ts": "2026-12-31T05:54:45.693447+00:00",
-        "pcr": 1.254,
-        "buildup": "Short Buildup",
+        "spot": 62331.95,
+        "db_latest_ts": "2026-12-31T06:10:00.841154+00:00",
+        "pcr": 1.1953,
+        "buildup": "Long Buildup",
         "max_pain": 63000.0,
         "rolling_range": 850.0,
         "vwap_bias": "ABOVE",
         "chop_detected": false,
-        "signal": "BEARISH",
+        "signal": "NEUTRAL",
         "confluence": 4,
         "actionable": false,
         "last_gap": "futures:unexplained_gap:Missing snapshot identified during EOD reconciliation",
-        "gates": [
-          "[VWAP GATE] Spot ABOVE session midpoint -- Bearish trade blocked"
-        ]
+        "gates": []
       }
     },
     "eq_quotes_count": 14,
