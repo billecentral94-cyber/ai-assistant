@@ -264,50 +264,48 @@
   "ml_regime_status": {
     "NIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.424,
+      "confidence": 0.4484,
       "probabilities": {
-        "p_chop": 0.424,
-        "p_bull": 0.3458,
-        "p_bear": 0.2302
+        "p_chop": 0.4484,
+        "p_bull": 0.3066,
+        "p_bear": 0.245
       },
       "recommendation": "CASH"
     },
     "BANKNIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.3588,
+      "confidence": 0.3585,
       "probabilities": {
-        "p_chop": 0.3588,
-        "p_bull": 0.3246,
-        "p_bear": 0.3165
+        "p_chop": 0.3585,
+        "p_bull": 0.3194,
+        "p_bear": 0.3221
       },
       "recommendation": "CASH"
     }
   },
-  "last_updated": "2026-12-31T13:40:59.431047+05:30",
+  "last_updated": "2026-12-31T13:55:57.705949+05:30",
   "cloud_diagnostics": {
     "symbols": {
       "NIFTY": {
-        "spot": 25141.5,
-        "db_latest_ts": "2026-12-31T08:09:43.351559+00:00",
-        "pcr": 1.0578,
-        "buildup": "Short Buildup",
+        "spot": 25157.9,
+        "db_latest_ts": "2026-12-31T08:24:42.511427+00:00",
+        "pcr": 1.0182,
+        "buildup": "Short Covering",
         "max_pain": 25200.0,
         "rolling_range": 386.9,
         "vwap_bias": "ABOVE",
         "chop_detected": false,
-        "signal": "BEARISH",
+        "signal": "NEUTRAL",
         "confluence": 4,
         "actionable": false,
         "last_gap": "futures:unexplained_gap:Missing snapshot identified during EOD reconciliation",
-        "gates": [
-          "[VWAP GATE] Spot ABOVE session midpoint -- Bearish trade blocked"
-        ]
+        "gates": []
       },
       "BANKNIFTY": {
-        "spot": 62666.7,
-        "db_latest_ts": "2026-12-31T08:09:43.351559+00:00",
-        "pcr": 1.0741,
-        "buildup": "Long Unwinding",
+        "spot": 62600.65,
+        "db_latest_ts": "2026-12-31T08:24:42.511427+00:00",
+        "pcr": 1.0909,
+        "buildup": "Short Buildup",
         "max_pain": 63000.0,
         "rolling_range": 960.0,
         "vwap_bias": "ABOVE",
