@@ -1,8 +1,8 @@
 {
   "engine_status": "ACTIVE",
   "initial_capital": 20000.0,
-  "current_capital": 17859.1,
-  "daily_pnl": -520.31,
+  "current_capital": 19330.36,
+  "daily_pnl": 950.95,
   "open_positions": [
     {
       "symbol": "NIFTY",
@@ -10,43 +10,43 @@
       "product": "F&O OPTIONS SPREAD",
       "strategy_name": "Bull Call Spread",
       "strategy_type": "Debit Spread",
-      "entry_price": 25083.35,
-      "stop_loss": 25008.35,
-      "initial_stop_loss": 25008.35,
-      "target_1": 25200.0,
+      "entry_price": 25227.9,
+      "stop_loss": 25152.9,
+      "initial_stop_loss": 25152.9,
+      "target_1": 25300.0,
       "lots": 1,
       "lotsize": 65,
       "quantity": 65,
-      "entry_time": "2026-12-31T09:39:42.454213+05:30",
+      "entry_time": "2026-12-31T13:09:42.398937+05:30",
       "entry_premium_info": {
-        "buy_premium": 158.8,
-        "sell_premium": 111.95,
-        "net_debit": 46.85,
+        "buy_premium": 175.9,
+        "sell_premium": 122.1,
+        "net_debit": 53.8,
         "lotsize": 65,
         "leg_details": [
           {
-            "strike": 25100.0,
+            "strike": 25250.0,
             "option_type": "CE",
             "action": "BUY",
-            "token": "43995",
-            "symbol": "NIFTY05JAN2725100CE",
+            "token": "44006",
+            "symbol": "NIFTY05JAN2725250CE",
             "expiry": "2027-01-05",
-            "ltp": 159.45,
-            "fill_price": 158.8,
-            "bid": 158.4,
-            "ask": 158.8
+            "ltp": 174.35,
+            "fill_price": 175.9,
+            "bid": 175.45,
+            "ask": 175.9
           },
           {
-            "strike": 25200.0,
+            "strike": 25350.0,
             "option_type": "CE",
             "action": "SELL",
-            "token": "44002",
-            "symbol": "NIFTY05JAN2725200CE",
+            "token": "44043",
+            "symbol": "NIFTY05JAN2725350CE",
             "expiry": "2027-01-05",
-            "ltp": 112.25,
-            "fill_price": 111.95,
-            "bid": 111.95,
-            "ask": 112.2
+            "ltp": 121.0,
+            "fill_price": 122.1,
+            "bid": 122.1,
+            "ask": 122.35
           }
         ]
       }
@@ -129,24 +129,101 @@
           "ask": 1038.8
         }
       ]
+    },
+    {
+      "symbol": "NIFTY",
+      "direction": "BULLISH",
+      "underlying_entry_spot": 25083.35,
+      "underlying_exit_spot": 25200.0,
+      "lots": 1,
+      "lotsize": 65,
+      "quantity": 65,
+      "entry_time": "2026-12-31T09:39:42.454213+05:30",
+      "exit_time": "2026-12-31T13:09:42.398937+05:30",
+      "exit_reason": "TARGET_1",
+      "gross_pnl": 1612.0,
+      "charges": 140.74,
+      "charges_breakdown": {
+        "brokerage": 80.0,
+        "stt": 25.31,
+        "exchange_charges": 17.17,
+        "sebi_charges": 0.05,
+        "stamp_duty": 0.71,
+        "gst": 17.5,
+        "total_charges": 140.74
+      },
+      "net_pnl": 1471.26,
+      "strategy": "Bull Call Spread",
+      "entry_legs": [
+        {
+          "strike": 25100.0,
+          "option_type": "CE",
+          "action": "BUY",
+          "token": "43995",
+          "symbol": "NIFTY05JAN2725100CE",
+          "expiry": "2027-01-05",
+          "ltp": 159.45,
+          "fill_price": 158.8,
+          "bid": 158.4,
+          "ask": 158.8
+        },
+        {
+          "strike": 25200.0,
+          "option_type": "CE",
+          "action": "SELL",
+          "token": "44002",
+          "symbol": "NIFTY05JAN2725200CE",
+          "expiry": "2027-01-05",
+          "ltp": 112.25,
+          "fill_price": 111.95,
+          "bid": 111.95,
+          "ask": 112.2
+        }
+      ],
+      "exit_legs": [
+        {
+          "strike": 25100.0,
+          "option_type": "CE",
+          "action": "BUY",
+          "token": "43995",
+          "symbol": "NIFTY05JAN2725100CE",
+          "expiry": "2027-01-05",
+          "ltp": 273.0,
+          "fill_price": 277.45,
+          "bid": 277.45,
+          "ask": 278.0
+        },
+        {
+          "strike": 25200.0,
+          "option_type": "CE",
+          "action": "SELL",
+          "token": "44002",
+          "symbol": "NIFTY05JAN2725200CE",
+          "expiry": "2027-01-05",
+          "ltp": 204.2,
+          "fill_price": 205.8,
+          "bid": 205.3,
+          "ask": 205.8
+        }
+      ]
     }
   ],
   "readiness_gates": {
-    "total_trades": 1,
-    "wins": 0,
+    "total_trades": 2,
+    "wins": 1,
     "losses": 1,
-    "win_rate_pct": 0.0,
-    "profit_factor": 0.0,
+    "win_rate_pct": 50.0,
+    "profit_factor": 2.83,
     "max_drawdown_pct": 2.6,
     "gate_1_win_rate": {
-      "value": 0.0,
+      "value": 50.0,
       "threshold": 55.0,
       "passed": false
     },
     "gate_2_profit_factor": {
-      "value": 0.0,
+      "value": 2.83,
       "threshold": 1.5,
-      "passed": false
+      "passed": true
     },
     "gate_3_max_drawdown": {
       "value": 2.6,
@@ -158,53 +235,53 @@
   "ml_regime_status": {
     "NIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.3912,
+      "confidence": 0.3558,
       "probabilities": {
-        "p_chop": 0.3251,
-        "p_bull": 0.2838,
-        "p_bear": 0.3912
+        "p_chop": 0.3404,
+        "p_bull": 0.3558,
+        "p_bear": 0.3037
       },
       "recommendation": "CASH"
     },
     "BANKNIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.3792,
+      "confidence": 0.3605,
       "probabilities": {
-        "p_chop": 0.3198,
-        "p_bull": 0.3792,
-        "p_bear": 0.301
+        "p_chop": 0.3605,
+        "p_bull": 0.3215,
+        "p_bear": 0.3181
       },
       "recommendation": "CASH"
     }
   },
-  "last_updated": "2026-12-31T12:55:58.577227+05:30",
+  "last_updated": "2026-12-31T13:11:06.598479+05:30",
   "cloud_diagnostics": {
     "symbols": {
       "NIFTY": {
-        "spot": 25124.45,
-        "db_latest_ts": "2026-12-31T07:24:42.056414+00:00",
-        "pcr": 0.88,
-        "buildup": "Long Buildup",
+        "spot": 25227.9,
+        "db_latest_ts": "2026-12-31T07:39:42.398937+00:00",
+        "pcr": 0.8148,
+        "buildup": "Short Covering",
         "max_pain": 25200.0,
-        "rolling_range": 267.0,
-        "vwap_bias": "BELOW",
+        "rolling_range": 382.8,
+        "vwap_bias": "ABOVE",
         "chop_detected": false,
-        "signal": "BEARISH",
+        "signal": "BULLISH",
         "confluence": 4,
         "actionable": true,
         "last_gap": "futures:unexplained_gap:Missing snapshot identified during EOD reconciliation",
         "gates": [
-          "[ML CONFIRM] Regime=UNCERTAIN (P_bull=28.4%, P_bear=39.1%)"
+          "[ML CONFIRM] Regime=UNCERTAIN (P_bull=35.6%, P_bear=30.4%)"
         ]
       },
       "BANKNIFTY": {
-        "spot": 62542.1,
-        "db_latest_ts": "2026-12-31T07:24:42.056414+00:00",
-        "pcr": 1.0866,
-        "buildup": "Short Covering",
+        "spot": 62767.7,
+        "db_latest_ts": "2026-12-31T07:39:42.398937+00:00",
+        "pcr": 1.0226,
+        "buildup": "Long Buildup",
         "max_pain": 63000.0,
-        "rolling_range": 850.0,
-        "vwap_bias": "BELOW",
+        "rolling_range": 960.0,
+        "vwap_bias": "ABOVE",
         "chop_detected": false,
         "signal": "NEUTRAL",
         "confluence": 4,
