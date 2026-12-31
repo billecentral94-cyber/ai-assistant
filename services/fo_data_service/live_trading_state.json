@@ -158,59 +158,61 @@
   "ml_regime_status": {
     "NIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.3851,
+      "confidence": 0.3861,
       "probabilities": {
-        "p_chop": 0.3296,
-        "p_bull": 0.2853,
-        "p_bear": 0.3851
+        "p_chop": 0.3487,
+        "p_bull": 0.2651,
+        "p_bear": 0.3861
       },
       "recommendation": "CASH"
     },
     "BANKNIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.353,
+      "confidence": 0.3838,
       "probabilities": {
-        "p_chop": 0.3394,
-        "p_bull": 0.3076,
-        "p_bear": 0.353
+        "p_chop": 0.3838,
+        "p_bull": 0.2892,
+        "p_bear": 0.327
       },
       "recommendation": "CASH"
     }
   },
-  "last_updated": "2026-12-31T11:56:04.458272+05:30",
+  "last_updated": "2026-12-31T12:10:50.076287+05:30",
   "cloud_diagnostics": {
     "symbols": {
       "NIFTY": {
-        "spot": 25087.6,
-        "db_latest_ts": "2026-12-31T06:24:59.809202+00:00",
-        "pcr": 0.8591,
-        "buildup": "Long Buildup",
+        "spot": 25073.5,
+        "db_latest_ts": "2026-12-31T06:39:41.382105+00:00",
+        "pcr": 0.9632,
+        "buildup": "Short Buildup",
         "max_pain": 25200.0,
         "rolling_range": 267.0,
-        "vwap_bias": "ABOVE",
+        "vwap_bias": "BELOW",
         "chop_detected": false,
         "signal": "BEARISH",
+        "confluence": 4,
+        "actionable": true,
+        "last_gap": "futures:unexplained_gap:Missing snapshot identified during EOD reconciliation",
+        "gates": [
+          "[ML CONFIRM] Regime=UNCERTAIN (P_bull=26.5%, P_bear=38.6%)"
+        ]
+      },
+      "BANKNIFTY": {
+        "spot": 62395.6,
+        "db_latest_ts": "2026-12-31T06:39:41.382105+00:00",
+        "pcr": 1.143,
+        "buildup": "Long Buildup",
+        "max_pain": 63000.0,
+        "rolling_range": 850.0,
+        "vwap_bias": "BELOW",
+        "chop_detected": false,
+        "signal": "BULLISH",
         "confluence": 4,
         "actionable": false,
         "last_gap": "futures:unexplained_gap:Missing snapshot identified during EOD reconciliation",
         "gates": [
-          "[VWAP GATE] Spot ABOVE session midpoint -- Bearish trade blocked"
+          "[VWAP GATE] Spot BELOW session midpoint -- Bullish trade blocked"
         ]
-      },
-      "BANKNIFTY": {
-        "spot": 62373.2,
-        "db_latest_ts": "2026-12-31T06:24:59.809202+00:00",
-        "pcr": 1.1514,
-        "buildup": "Long Buildup",
-        "max_pain": 63000.0,
-        "rolling_range": 850.0,
-        "vwap_bias": "ABOVE",
-        "chop_detected": false,
-        "signal": "NEUTRAL",
-        "confluence": 4,
-        "actionable": false,
-        "last_gap": "futures:unexplained_gap:Missing snapshot identified during EOD reconciliation",
-        "gates": []
       }
     },
     "eq_quotes_count": 14,
