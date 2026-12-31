@@ -158,32 +158,32 @@
   "ml_regime_status": {
     "NIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.3803,
+      "confidence": 0.4333,
       "probabilities": {
-        "p_chop": 0.3129,
-        "p_bull": 0.3069,
-        "p_bear": 0.3803
+        "p_chop": 0.2861,
+        "p_bull": 0.2806,
+        "p_bear": 0.4333
       },
       "recommendation": "CASH"
     },
     "BANKNIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.3727,
+      "confidence": 0.4117,
       "probabilities": {
-        "p_chop": 0.2864,
-        "p_bull": 0.3727,
-        "p_bear": 0.3409
+        "p_chop": 0.2757,
+        "p_bull": 0.4117,
+        "p_bear": 0.3126
       },
       "recommendation": "CASH"
     }
   },
-  "last_updated": "2026-12-31T11:11:19.993925+05:30",
+  "last_updated": "2026-12-31T11:25:55.021903+05:30",
   "cloud_diagnostics": {
     "symbols": {
       "NIFTY": {
-        "spot": 25118.1,
-        "db_latest_ts": "2026-12-31T05:40:03.932943+00:00",
-        "pcr": 0.924,
+        "spot": 25091.55,
+        "db_latest_ts": "2026-12-31T05:54:45.693447+00:00",
+        "pcr": 0.9181,
         "buildup": "Short Buildup",
         "max_pain": 25200.0,
         "rolling_range": 267.0,
@@ -198,20 +198,20 @@
         ]
       },
       "BANKNIFTY": {
-        "spot": 62477.3,
-        "db_latest_ts": "2026-12-31T05:40:03.932943+00:00",
-        "pcr": 1.0986,
-        "buildup": "Long Buildup",
+        "spot": 62343.95,
+        "db_latest_ts": "2026-12-31T05:54:45.693447+00:00",
+        "pcr": 1.254,
+        "buildup": "Short Buildup",
         "max_pain": 63000.0,
         "rolling_range": 850.0,
         "vwap_bias": "ABOVE",
         "chop_detected": false,
-        "signal": "BULLISH",
+        "signal": "BEARISH",
         "confluence": 4,
-        "actionable": true,
+        "actionable": false,
         "last_gap": "futures:unexplained_gap:Missing snapshot identified during EOD reconciliation",
         "gates": [
-          "[ML CONFIRM] Regime=UNCERTAIN (P_bull=37.3%, P_bear=34.1%)"
+          "[VWAP GATE] Spot ABOVE session midpoint -- Bearish trade blocked"
         ]
       }
     },
