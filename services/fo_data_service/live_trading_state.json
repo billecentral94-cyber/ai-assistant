@@ -158,33 +158,33 @@
   "ml_regime_status": {
     "NIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.3861,
+      "confidence": 0.3851,
       "probabilities": {
-        "p_chop": 0.3487,
-        "p_bull": 0.2651,
-        "p_bear": 0.3861
+        "p_chop": 0.3296,
+        "p_bull": 0.2853,
+        "p_bear": 0.3851
       },
       "recommendation": "CASH"
     },
     "BANKNIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.396,
+      "confidence": 0.353,
       "probabilities": {
-        "p_chop": 0.2784,
-        "p_bull": 0.396,
-        "p_bear": 0.3256
+        "p_chop": 0.3394,
+        "p_bull": 0.3076,
+        "p_bear": 0.353
       },
       "recommendation": "CASH"
     }
   },
-  "last_updated": "2026-12-31T11:41:05.183624+05:30",
+  "last_updated": "2026-12-31T11:56:04.458272+05:30",
   "cloud_diagnostics": {
     "symbols": {
       "NIFTY": {
-        "spot": 25072.35,
-        "db_latest_ts": "2026-12-31T06:10:00.841154+00:00",
-        "pcr": 0.9679,
-        "buildup": "Short Buildup",
+        "spot": 25087.6,
+        "db_latest_ts": "2026-12-31T06:24:59.809202+00:00",
+        "pcr": 0.8591,
+        "buildup": "Long Buildup",
         "max_pain": 25200.0,
         "rolling_range": 267.0,
         "vwap_bias": "ABOVE",
@@ -198,9 +198,9 @@
         ]
       },
       "BANKNIFTY": {
-        "spot": 62331.95,
-        "db_latest_ts": "2026-12-31T06:10:00.841154+00:00",
-        "pcr": 1.1953,
+        "spot": 62373.2,
+        "db_latest_ts": "2026-12-31T06:24:59.809202+00:00",
+        "pcr": 1.1514,
         "buildup": "Long Buildup",
         "max_pain": 63000.0,
         "rolling_range": 850.0,
