@@ -1,56 +1,9 @@
 {
   "engine_status": "ACTIVE",
   "initial_capital": 20000.0,
-  "current_capital": 18379.41,
-  "daily_pnl": 0.0,
+  "current_capital": 17859.1,
+  "daily_pnl": -520.31,
   "open_positions": [
-    {
-      "symbol": "BANKNIFTY",
-      "direction": "BULLISH",
-      "product": "F&O OPTIONS SPREAD",
-      "strategy_name": "Bull Call Spread",
-      "strategy_type": "Debit Spread",
-      "entry_price": 62626.05,
-      "stop_loss": 62500.0,
-      "initial_stop_loss": 62500.0,
-      "target_1": 63000.0,
-      "lots": 1,
-      "lotsize": 30,
-      "quantity": 30,
-      "entry_time": "2026-12-31T09:24:45.408366+05:30",
-      "entry_premium_info": {
-        "buy_premium": 1229.7,
-        "sell_premium": 1112.4,
-        "net_debit": 117.3,
-        "lotsize": 30,
-        "leg_details": [
-          {
-            "strike": 62600.0,
-            "option_type": "CE",
-            "action": "BUY",
-            "token": "56527",
-            "symbol": "BANKNIFTY25JAN2762600CE",
-            "expiry": "2027-01-25",
-            "ltp": 1226.55,
-            "fill_price": 1229.7,
-            "bid": 1224.3,
-            "ask": 1229.7
-          },
-          {
-            "strike": 62800.0,
-            "option_type": "CE",
-            "action": "SELL",
-            "token": "56551",
-            "symbol": "BANKNIFTY25JAN2762800CE",
-            "expiry": "2027-01-25",
-            "ltp": 1108.8,
-            "fill_price": 1112.4,
-            "bid": 1112.4,
-            "ask": 1117.65
-          }
-        ]
-      }
-    },
     {
       "symbol": "NIFTY",
       "direction": "BULLISH",
@@ -99,14 +52,92 @@
       }
     }
   ],
-  "closed_trades": [],
+  "closed_trades": [
+    {
+      "symbol": "BANKNIFTY",
+      "direction": "BULLISH",
+      "underlying_entry_spot": 62626.05,
+      "underlying_exit_spot": 62500.0,
+      "lots": 1,
+      "lotsize": 30,
+      "quantity": 30,
+      "entry_time": "2026-12-31T09:24:45.408366+05:30",
+      "exit_time": "2026-12-31T09:54:46.619528+05:30",
+      "exit_reason": "STOP_LOSS",
+      "gross_pnl": -300.0,
+      "charges": 220.31,
+      "charges_breakdown": {
+        "brokerage": 80.0,
+        "stt": 67.62,
+        "exchange_charges": 47.53,
+        "sebi_charges": 0.14,
+        "stamp_duty": 2.04,
+        "gst": 22.98,
+        "total_charges": 220.31
+      },
+      "net_pnl": -520.31,
+      "strategy": "Bull Call Spread",
+      "entry_legs": [
+        {
+          "strike": 62600.0,
+          "option_type": "CE",
+          "action": "BUY",
+          "token": "56527",
+          "symbol": "BANKNIFTY25JAN2762600CE",
+          "expiry": "2027-01-25",
+          "ltp": 1226.55,
+          "fill_price": 1229.7,
+          "bid": 1224.3,
+          "ask": 1229.7
+        },
+        {
+          "strike": 62800.0,
+          "option_type": "CE",
+          "action": "SELL",
+          "token": "56551",
+          "symbol": "BANKNIFTY25JAN2762800CE",
+          "expiry": "2027-01-25",
+          "ltp": 1108.8,
+          "fill_price": 1112.4,
+          "bid": 1112.4,
+          "ask": 1117.65
+        }
+      ],
+      "exit_legs": [
+        {
+          "strike": 62600.0,
+          "option_type": "CE",
+          "action": "BUY",
+          "token": "56527",
+          "symbol": "BANKNIFTY25JAN2762600CE",
+          "expiry": "2027-01-25",
+          "ltp": 1146.8,
+          "fill_price": 1141.5,
+          "bid": 1141.5,
+          "ask": 1146.15
+        },
+        {
+          "strike": 62800.0,
+          "option_type": "CE",
+          "action": "SELL",
+          "token": "56551",
+          "symbol": "BANKNIFTY25JAN2762800CE",
+          "expiry": "2027-01-25",
+          "ltp": 1038.95,
+          "fill_price": 1038.8,
+          "bid": 1035.0,
+          "ask": 1038.8
+        }
+      ]
+    }
+  ],
   "readiness_gates": {
-    "total_trades": 0,
+    "total_trades": 1,
     "wins": 0,
-    "losses": 0,
+    "losses": 1,
     "win_rate_pct": 0.0,
     "profit_factor": 0.0,
-    "max_drawdown_pct": 0.0,
+    "max_drawdown_pct": 2.6,
     "gate_1_win_rate": {
       "value": 0.0,
       "threshold": 55.0,
@@ -118,59 +149,59 @@
       "passed": false
     },
     "gate_3_max_drawdown": {
-      "value": 0.0,
+      "value": 2.6,
       "threshold": 4.0,
-      "passed": false
+      "passed": true
     },
     "all_gates_passed": false
   },
   "ml_regime_status": {
     "NIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.4469,
+      "confidence": 0.5048,
       "probabilities": {
-        "p_chop": 0.2185,
-        "p_bull": 0.3346,
-        "p_bear": 0.4469
+        "p_chop": 0.2317,
+        "p_bull": 0.2636,
+        "p_bear": 0.5048
       },
       "recommendation": "CASH"
     },
     "BANKNIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.4069,
+      "confidence": 0.4036,
       "probabilities": {
-        "p_chop": 0.3149,
-        "p_bull": 0.4069,
-        "p_bear": 0.2781
+        "p_chop": 0.3207,
+        "p_bull": 0.4036,
+        "p_bear": 0.2757
       },
       "recommendation": "CASH"
     }
   },
-  "last_updated": "2026-12-31T09:41:00.100314+05:30",
+  "last_updated": "2026-12-31T09:56:02.573364+05:30",
   "cloud_diagnostics": {
     "symbols": {
       "NIFTY": {
-        "spot": 25083.35,
-        "db_latest_ts": "2026-12-31T04:09:42.454213+00:00",
-        "pcr": 0.8752,
-        "buildup": "Long Buildup",
+        "spot": 25116.3,
+        "db_latest_ts": "2026-12-31T04:24:46.619528+00:00",
+        "pcr": 0.8959,
+        "buildup": "Short Buildup",
         "max_pain": 25200.0,
         "rolling_range": 267.0,
         "vwap_bias": "ABOVE",
         "chop_detected": false,
-        "signal": "BULLISH",
+        "signal": "BEARISH",
         "confluence": 4,
-        "actionable": true,
+        "actionable": false,
         "last_gap": "futures:unexplained_gap:Missing snapshot identified during EOD reconciliation",
         "gates": [
-          "[ML CONFIRM] Regime=UNCERTAIN (P_bull=33.5%, P_bear=44.7%)"
+          "[VWAP GATE] Spot ABOVE session midpoint -- Bearish trade blocked"
         ]
       },
       "BANKNIFTY": {
-        "spot": 62524.8,
-        "db_latest_ts": "2026-12-31T04:09:42.454213+00:00",
-        "pcr": 1.1316,
-        "buildup": "Short Buildup",
+        "spot": 62476.4,
+        "db_latest_ts": "2026-12-31T04:24:46.619528+00:00",
+        "pcr": 1.1353,
+        "buildup": "Long Unwinding",
         "max_pain": 63000.0,
         "rolling_range": 850.0,
         "vwap_bias": "ABOVE",
