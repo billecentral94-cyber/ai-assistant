@@ -50,6 +50,53 @@
           }
         ]
       }
+    },
+    {
+      "symbol": "NIFTY",
+      "direction": "BULLISH",
+      "product": "F&O OPTIONS SPREAD",
+      "strategy_name": "Bull Call Spread",
+      "strategy_type": "Debit Spread",
+      "entry_price": 25083.35,
+      "stop_loss": 25008.35,
+      "initial_stop_loss": 25008.35,
+      "target_1": 25200.0,
+      "lots": 1,
+      "lotsize": 65,
+      "quantity": 65,
+      "entry_time": "2026-12-31T09:39:42.454213+05:30",
+      "entry_premium_info": {
+        "buy_premium": 158.8,
+        "sell_premium": 111.95,
+        "net_debit": 46.85,
+        "lotsize": 65,
+        "leg_details": [
+          {
+            "strike": 25100.0,
+            "option_type": "CE",
+            "action": "BUY",
+            "token": "43995",
+            "symbol": "NIFTY05JAN2725100CE",
+            "expiry": "2027-01-05",
+            "ltp": 159.45,
+            "fill_price": 158.8,
+            "bid": 158.4,
+            "ask": 158.8
+          },
+          {
+            "strike": 25200.0,
+            "option_type": "CE",
+            "action": "SELL",
+            "token": "44002",
+            "symbol": "NIFTY05JAN2725200CE",
+            "expiry": "2027-01-05",
+            "ltp": 112.25,
+            "fill_price": 111.95,
+            "bid": 111.95,
+            "ask": 112.2
+          }
+        ]
+      }
     }
   ],
   "closed_trades": [],
@@ -80,52 +127,35 @@
   "ml_regime_status": {
     "NIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.3918,
+      "confidence": 0.4469,
       "probabilities": {
-        "p_chop": 0.2227,
-        "p_bull": 0.3918,
-        "p_bear": 0.3855
+        "p_chop": 0.2185,
+        "p_bull": 0.3346,
+        "p_bear": 0.4469
       },
       "recommendation": "CASH"
     },
     "BANKNIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.353,
+      "confidence": 0.4069,
       "probabilities": {
-        "p_chop": 0.3458,
-        "p_bull": 0.353,
-        "p_bear": 0.3012
+        "p_chop": 0.3149,
+        "p_bull": 0.4069,
+        "p_bear": 0.2781
       },
       "recommendation": "CASH"
     }
   },
-  "last_updated": "2026-12-31T09:25:52.476416+05:30",
+  "last_updated": "2026-12-31T09:41:00.100314+05:30",
   "cloud_diagnostics": {
     "symbols": {
       "NIFTY": {
-        "spot": 25080.95,
-        "db_latest_ts": "2026-12-31T03:54:45.408366+00:00",
-        "pcr": 0.8486,
-        "buildup": "Short Buildup",
+        "spot": 25083.35,
+        "db_latest_ts": "2026-12-31T04:09:42.454213+00:00",
+        "pcr": 0.8752,
+        "buildup": "Long Buildup",
         "max_pain": 25200.0,
         "rolling_range": 267.0,
-        "vwap_bias": "ABOVE",
-        "chop_detected": false,
-        "signal": "BEARISH",
-        "confluence": 5,
-        "actionable": false,
-        "last_gap": "futures:unexplained_gap:Missing snapshot identified during EOD reconciliation",
-        "gates": [
-          "[VWAP GATE] Spot ABOVE session midpoint -- Bearish trade blocked"
-        ]
-      },
-      "BANKNIFTY": {
-        "spot": 62626.05,
-        "db_latest_ts": "2026-12-31T03:54:45.408366+00:00",
-        "pcr": 1.0601,
-        "buildup": "Short Covering",
-        "max_pain": 63000.0,
-        "rolling_range": 850.0,
         "vwap_bias": "ABOVE",
         "chop_detected": false,
         "signal": "BULLISH",
@@ -133,7 +163,24 @@
         "actionable": true,
         "last_gap": "futures:unexplained_gap:Missing snapshot identified during EOD reconciliation",
         "gates": [
-          "[ML CONFIRM] Regime=UNCERTAIN (P_bull=35.3%, P_bear=30.1%)"
+          "[ML CONFIRM] Regime=UNCERTAIN (P_bull=33.5%, P_bear=44.7%)"
+        ]
+      },
+      "BANKNIFTY": {
+        "spot": 62524.8,
+        "db_latest_ts": "2026-12-31T04:09:42.454213+00:00",
+        "pcr": 1.1316,
+        "buildup": "Short Buildup",
+        "max_pain": 63000.0,
+        "rolling_range": 850.0,
+        "vwap_bias": "ABOVE",
+        "chop_detected": false,
+        "signal": "BEARISH",
+        "confluence": 4,
+        "actionable": false,
+        "last_gap": "futures:unexplained_gap:Missing snapshot identified during EOD reconciliation",
+        "gates": [
+          "[VWAP GATE] Spot ABOVE session midpoint -- Bearish trade blocked"
         ]
       }
     },
