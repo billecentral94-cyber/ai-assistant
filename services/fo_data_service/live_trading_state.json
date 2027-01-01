@@ -205,35 +205,35 @@
   "ml_regime_status": {
     "NIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.4233,
+      "confidence": 0.5081,
       "probabilities": {
-        "p_chop": 0.3237,
-        "p_bull": 0.4233,
-        "p_bear": 0.253
+        "p_chop": 0.3196,
+        "p_bull": 0.5081,
+        "p_bear": 0.1723
       },
       "recommendation": "CASH"
     },
     "BANKNIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.3548,
+      "confidence": 0.448,
       "probabilities": {
-        "p_chop": 0.3086,
-        "p_bull": 0.3367,
-        "p_bear": 0.3548
+        "p_chop": 0.2928,
+        "p_bull": 0.2592,
+        "p_bear": 0.448
       },
       "recommendation": "CASH"
     }
   },
-  "last_updated": "2027-01-01T12:10:53.038991+05:30",
+  "last_updated": "2027-01-01T12:25:42.739418+05:30",
   "cloud_diagnostics": {
     "symbols": {
       "NIFTY": {
-        "spot": 25302.2,
-        "db_latest_ts": "2027-01-01T06:39:36.852563+00:00",
-        "pcr": 0.9721,
+        "spot": 25312.95,
+        "db_latest_ts": "2027-01-01T06:54:38.077199+00:00",
+        "pcr": 0.9799,
         "buildup": "Long Buildup",
         "max_pain": 25300.0,
-        "rolling_range": 308.9,
+        "rolling_range": 319.0,
         "vwap_bias": "ABOVE",
         "chop_detected": false,
         "signal": "BULLISH",
@@ -241,24 +241,24 @@
         "actionable": true,
         "last_gap": "futures:unexplained_gap:Missing snapshot identified during EOD reconciliation",
         "gates": [
-          "[ML CONFIRM] Regime=UNCERTAIN (P_bull=42.3%, P_bear=25.3%)"
+          "[ML CONFIRM] Regime=UNCERTAIN (P_bull=50.8%, P_bear=17.2%)"
         ]
       },
       "BANKNIFTY": {
-        "spot": 62927.85,
-        "db_latest_ts": "2027-01-01T06:39:36.852563+00:00",
-        "pcr": 1.0896,
+        "spot": 62964.45,
+        "db_latest_ts": "2027-01-01T06:54:38.077199+00:00",
+        "pcr": 0.9649,
         "buildup": "Short Covering",
         "max_pain": 63000.0,
         "rolling_range": 909.8,
         "vwap_bias": "ABOVE",
         "chop_detected": false,
-        "signal": "BULLISH",
+        "signal": "BEARISH",
         "confluence": 4,
-        "actionable": true,
+        "actionable": false,
         "last_gap": "futures:unexplained_gap:Missing snapshot identified during EOD reconciliation",
         "gates": [
-          "[ML CONFIRM] Regime=UNCERTAIN (P_bull=33.7%, P_bear=35.5%)"
+          "[VWAP GATE] Spot ABOVE session midpoint -- Bearish trade blocked"
         ]
       }
     },
