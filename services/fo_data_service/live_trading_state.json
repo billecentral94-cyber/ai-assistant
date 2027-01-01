@@ -263,50 +263,50 @@
   },
   "ml_regime_status": {
     "NIFTY": {
-      "regime": "CHOP",
-      "confidence": 0.5654,
+      "regime": "UNCERTAIN",
+      "confidence": 0.3995,
       "probabilities": {
-        "p_chop": 0.5654,
-        "p_bull": 0.2718,
-        "p_bear": 0.1628
+        "p_chop": 0.3765,
+        "p_bull": 0.224,
+        "p_bear": 0.3995
       },
       "recommendation": "CASH"
     },
     "BANKNIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.3987,
+      "confidence": 0.3997,
       "probabilities": {
-        "p_chop": 0.3987,
-        "p_bull": 0.3279,
-        "p_bear": 0.2735
+        "p_chop": 0.3997,
+        "p_bull": 0.3262,
+        "p_bear": 0.2742
       },
       "recommendation": "CASH"
     }
   },
-  "last_updated": "2027-01-01T15:10:48.266444+05:30",
+  "last_updated": "2027-01-01T15:25:59.114309+05:30",
   "cloud_diagnostics": {
     "symbols": {
       "NIFTY": {
-        "spot": 25292.7,
-        "db_latest_ts": "2027-01-01T09:39:40.480168+00:00",
-        "pcr": 0.895,
-        "buildup": "Long Buildup",
+        "spot": 25295.95,
+        "db_latest_ts": "2027-01-01T09:54:51.240933+00:00",
+        "pcr": 0.8781,
+        "buildup": "Long Unwinding",
         "max_pain": 25300.0,
         "rolling_range": 327.3,
         "vwap_bias": "ABOVE",
         "chop_detected": false,
-        "signal": "BULLISH",
+        "signal": "BEARISH",
         "confluence": 4,
         "actionable": false,
         "last_gap": "futures:unexplained_gap:Missing snapshot identified during EOD reconciliation",
         "gates": [
-          "[ML VETO] High Chop Probability (P_chop=56.5%) -- Directional trade suppressed"
+          "[VWAP GATE] Spot ABOVE session midpoint -- Bearish trade blocked"
         ]
       },
       "BANKNIFTY": {
-        "spot": 62862.65,
-        "db_latest_ts": "2027-01-01T09:39:40.480168+00:00",
-        "pcr": 1.0568,
+        "spot": 62896.6,
+        "db_latest_ts": "2027-01-01T09:54:51.240933+00:00",
+        "pcr": 1.0539,
         "buildup": "Long Unwinding",
         "max_pain": 63000.0,
         "rolling_range": 909.8,
