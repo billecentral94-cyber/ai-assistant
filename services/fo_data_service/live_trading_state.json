@@ -127,61 +127,57 @@
   "ml_regime_status": {
     "NIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.3913,
+      "confidence": 0.3953,
       "probabilities": {
-        "p_chop": 0.3488,
-        "p_bull": 0.3913,
-        "p_bear": 0.2599
+        "p_chop": 0.3953,
+        "p_bull": 0.3729,
+        "p_bear": 0.2318
       },
       "recommendation": "CASH"
     },
     "BANKNIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.375,
+      "confidence": 0.3422,
       "probabilities": {
-        "p_chop": 0.3081,
-        "p_bull": 0.375,
-        "p_bear": 0.3169
+        "p_chop": 0.3392,
+        "p_bull": 0.3422,
+        "p_bear": 0.3185
       },
       "recommendation": "CASH"
     }
   },
-  "last_updated": "2027-01-01T11:40:43.554853+05:30",
+  "last_updated": "2027-01-01T11:55:40.478688+05:30",
   "cloud_diagnostics": {
     "symbols": {
       "NIFTY": {
-        "spot": 25281.65,
-        "db_latest_ts": "2027-01-01T06:09:39.598807+00:00",
-        "pcr": 0.988,
-        "buildup": "Short Buildup",
+        "spot": 25291.55,
+        "db_latest_ts": "2027-01-01T06:24:40.896078+00:00",
+        "pcr": 0.9804,
+        "buildup": "Long Buildup",
         "max_pain": 25300.0,
         "rolling_range": 306.4,
         "vwap_bias": "ABOVE",
         "chop_detected": false,
-        "signal": "BEARISH",
-        "confluence": 4,
+        "signal": "NEUTRAL",
+        "confluence": 3,
         "actionable": false,
         "last_gap": "futures:unexplained_gap:Missing snapshot identified during EOD reconciliation",
-        "gates": [
-          "[VWAP GATE] Spot ABOVE session midpoint -- Bearish trade blocked"
-        ]
+        "gates": []
       },
       "BANKNIFTY": {
-        "spot": 62831.75,
-        "db_latest_ts": "2027-01-01T06:09:39.598807+00:00",
-        "pcr": 1.127,
-        "buildup": "Short Buildup",
+        "spot": 62866.3,
+        "db_latest_ts": "2027-01-01T06:24:40.896078+00:00",
+        "pcr": 1.097,
+        "buildup": "Long Buildup",
         "max_pain": 63000.0,
         "rolling_range": 909.8,
         "vwap_bias": "ABOVE",
         "chop_detected": false,
-        "signal": "BEARISH",
+        "signal": "NEUTRAL",
         "confluence": 4,
         "actionable": false,
         "last_gap": "futures:unexplained_gap:Missing snapshot identified during EOD reconciliation",
-        "gates": [
-          "[VWAP GATE] Spot ABOVE session midpoint -- Bearish trade blocked"
-        ]
+        "gates": []
       }
     },
     "eq_quotes_count": 14,
