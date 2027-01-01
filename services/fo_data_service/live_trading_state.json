@@ -3,7 +3,55 @@
   "initial_capital": 20000.0,
   "current_capital": 18907.17,
   "daily_pnl": 0.0,
-  "open_positions": [],
+  "open_positions": [
+    {
+      "symbol": "BANKNIFTY",
+      "direction": "BULLISH",
+      "product": "F&O OPTIONS SPREAD",
+      "strategy_name": "Bull Call Spread",
+      "strategy_type": "Debit Spread",
+      "entry_price": 62743.85,
+      "stop_loss": 62600.0,
+      "initial_stop_loss": 62600.0,
+      "target_1": 63000.0,
+      "lots": 1,
+      "lotsize": 30,
+      "quantity": 30,
+      "entry_time": "2027-01-01T09:39:38.161084+05:30",
+      "entry_premium_info": {
+        "buy_premium": 1166.95,
+        "sell_premium": 1052.0,
+        "net_debit": 114.95,
+        "lotsize": 30,
+        "leg_details": [
+          {
+            "strike": 62700.0,
+            "option_type": "CE",
+            "action": "BUY",
+            "token": "56531",
+            "symbol": "BANKNIFTY25JAN2762700CE",
+            "expiry": "2027-01-25",
+            "ltp": 1166.95,
+            "fill_price": 1166.95,
+            "bid": 1165.7,
+            "ask": 1166.95
+          },
+          {
+            "strike": 62900.0,
+            "option_type": "CE",
+            "action": "SELL",
+            "token": "56557",
+            "symbol": "BANKNIFTY25JAN2762900CE",
+            "expiry": "2027-01-25",
+            "ltp": 1054.0,
+            "fill_price": 1052.0,
+            "bid": 1052.0,
+            "ask": 1054.0
+          }
+        ]
+      }
+    }
+  ],
   "closed_trades": [],
   "readiness_gates": {
     "total_trades": 0,
@@ -32,60 +80,58 @@
   "ml_regime_status": {
     "NIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.5757,
+      "confidence": 0.5961,
       "probabilities": {
-        "p_chop": 0.1923,
-        "p_bull": 0.2321,
-        "p_bear": 0.5757
+        "p_chop": 0.1988,
+        "p_bull": 0.2051,
+        "p_bear": 0.5961
       },
       "recommendation": "CASH"
     },
     "BANKNIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.3629,
+      "confidence": 0.3448,
       "probabilities": {
-        "p_chop": 0.3285,
-        "p_bull": 0.3629,
-        "p_bear": 0.3086
+        "p_chop": 0.328,
+        "p_bull": 0.3448,
+        "p_bear": 0.3272
       },
       "recommendation": "CASH"
     }
   },
-  "last_updated": "2027-01-01T09:25:49.916379+05:30",
+  "last_updated": "2027-01-01T09:40:58.559797+05:30",
   "cloud_diagnostics": {
     "symbols": {
       "NIFTY": {
-        "spot": 25197.65,
-        "db_latest_ts": "2027-01-01T03:54:38.553765+00:00",
-        "pcr": 0.9781,
-        "buildup": "Short Buildup",
+        "spot": 25199.2,
+        "db_latest_ts": "2027-01-01T04:09:38.161084+00:00",
+        "pcr": 0.9944,
+        "buildup": "Long Buildup",
         "max_pain": 25200.0,
         "rolling_range": 204.0,
         "vwap_bias": "ABOVE",
         "chop_detected": false,
-        "signal": "BEARISH",
-        "confluence": 4,
+        "signal": "NEUTRAL",
+        "confluence": 3,
         "actionable": false,
         "last_gap": "futures:unexplained_gap:Missing snapshot identified during EOD reconciliation",
-        "gates": [
-          "[VWAP GATE] Spot ABOVE session midpoint -- Bearish trade blocked"
-        ]
+        "gates": []
       },
       "BANKNIFTY": {
-        "spot": 62584.7,
-        "db_latest_ts": "2027-01-01T03:54:38.553765+00:00",
-        "pcr": 1.1066,
-        "buildup": "Short Buildup",
+        "spot": 62743.85,
+        "db_latest_ts": "2027-01-01T04:09:38.161084+00:00",
+        "pcr": 1.1011,
+        "buildup": "Long Buildup",
         "max_pain": 63000.0,
-        "rolling_range": 608.8,
+        "rolling_range": 700.0,
         "vwap_bias": "ABOVE",
         "chop_detected": false,
-        "signal": "BEARISH",
+        "signal": "BULLISH",
         "confluence": 4,
-        "actionable": false,
+        "actionable": true,
         "last_gap": "futures:unexplained_gap:Missing snapshot identified during EOD reconciliation",
         "gates": [
-          "[VWAP GATE] Spot ABOVE session midpoint -- Bearish trade blocked"
+          "[ML CONFIRM] Regime=UNCERTAIN (P_bull=34.5%, P_bear=32.7%)"
         ]
       }
     },
