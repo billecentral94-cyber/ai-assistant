@@ -18,8 +18,21 @@
       "product": "INTRADAY",
       "strategy": "MOMENTUM_BREAKOUT",
       "momentum_score": 87.9
+    },
+    {
+      "symbol": "ICICIBANK",
+      "direction": "BUY",
+      "entry_price": 1637.9,
+      "stop_loss": 1626.43,
+      "target": 1666.58,
+      "risk_points": 11.47,
+      "quantity": 4,
+      "entry_time": "2027-01-01T09:54:38.465282+05:30",
+      "product": "INTRADAY",
+      "strategy": "MOMENTUM_BREAKOUT",
+      "momentum_score": 105.9
     }
   ],
   "closed_trades": [],
-  "last_updated": "2027-01-01T09:40:58.559392+05:30"
+  "last_updated": "2027-01-01T09:55:52.599780+05:30"
 }
