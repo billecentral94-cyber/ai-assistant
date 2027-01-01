@@ -264,11 +264,11 @@
   "ml_regime_status": {
     "NIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.4239,
+      "confidence": 0.4691,
       "probabilities": {
-        "p_chop": 0.4239,
-        "p_bull": 0.3898,
-        "p_bear": 0.1863
+        "p_chop": 0.4691,
+        "p_bull": 0.3595,
+        "p_bear": 0.1714
       },
       "recommendation": "CASH"
     },
@@ -283,42 +283,40 @@
       "recommendation": "CASH"
     }
   },
-  "last_updated": "2027-01-01T14:10:44.163989+05:30",
+  "last_updated": "2027-01-01T14:25:34.420921+05:30",
   "cloud_diagnostics": {
     "symbols": {
       "NIFTY": {
-        "spot": 25258.3,
-        "db_latest_ts": "2027-01-01T08:39:40.749648+00:00",
-        "pcr": 0.9802,
-        "buildup": "Long Buildup",
-        "max_pain": 25250.0,
+        "spot": 25265.55,
+        "db_latest_ts": "2027-01-01T08:54:38.708324+00:00",
+        "pcr": 0.9906,
+        "buildup": "Short Buildup",
+        "max_pain": 25300.0,
         "rolling_range": 327.3,
-        "vwap_bias": "BELOW",
+        "vwap_bias": "ABOVE",
         "chop_detected": false,
-        "signal": "BULLISH",
+        "signal": "BEARISH",
         "confluence": 4,
         "actionable": false,
         "last_gap": "futures:unexplained_gap:Missing snapshot identified during EOD reconciliation",
         "gates": [
-          "[VWAP GATE] Spot BELOW session midpoint -- Bullish trade blocked"
+          "[VWAP GATE] Spot ABOVE session midpoint -- Bearish trade blocked"
         ]
       },
       "BANKNIFTY": {
-        "spot": 62725.45,
-        "db_latest_ts": "2027-01-01T08:39:40.749648+00:00",
-        "pcr": 1.0811,
+        "spot": 62777.95,
+        "db_latest_ts": "2027-01-01T08:54:38.708324+00:00",
+        "pcr": 1.0539,
         "buildup": "Long Buildup",
         "max_pain": 63000.0,
         "rolling_range": 909.8,
-        "vwap_bias": "BELOW",
+        "vwap_bias": "ABOVE",
         "chop_detected": false,
-        "signal": "BULLISH",
+        "signal": "NEUTRAL",
         "confluence": 4,
         "actionable": false,
         "last_gap": "futures:unexplained_gap:Missing snapshot identified during EOD reconciliation",
-        "gates": [
-          "[VWAP GATE] Spot BELOW session midpoint -- Bullish trade blocked"
-        ]
+        "gates": []
       }
     },
     "eq_quotes_count": 14,
