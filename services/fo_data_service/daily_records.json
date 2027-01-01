@@ -1973,5 +1973,314 @@
       },
       "all_gates_passed": false
     }
+  },
+  {
+    "date": "2027-01-01",
+    "total_pnl": -573.92,
+    "fo_pnl": -549.5,
+    "equity_pnl": -24.42,
+    "trades_count": 5,
+    "capital": 23161.7,
+    "trades": [
+      {
+        "symbol": "NIFTY",
+        "direction": "BULLISH",
+        "underlying_entry_spot": 25243.25,
+        "underlying_exit_spot": 25300.0,
+        "lots": 1,
+        "lotsize": 65,
+        "quantity": 65,
+        "entry_time": "2027-01-01T09:54:38.465282+05:30",
+        "exit_time": "2027-01-01T12:09:36.852563+05:30",
+        "exit_reason": "TARGET_1",
+        "gross_pnl": 286.0,
+        "charges": 122.67,
+        "charges_breakdown": {
+          "brokerage": 80.0,
+          "stt": 15.28,
+          "exchange_charges": 10.6,
+          "sebi_charges": 0.03,
+          "stamp_duty": 0.45,
+          "gst": 16.31,
+          "total_charges": 122.67
+        },
+        "net_pnl": 163.33,
+        "strategy": "Bull Call Spread",
+        "entry_legs": [
+          {
+            "strike": 25250.0,
+            "option_type": "CE",
+            "action": "BUY",
+            "token": "44006",
+            "symbol": "NIFTY05JAN2725250CE",
+            "expiry": "2027-01-05",
+            "ltp": 130.0,
+            "fill_price": 131.95,
+            "bid": 131.65,
+            "ask": 131.95
+          },
+          {
+            "strike": 25350.0,
+            "option_type": "CE",
+            "action": "SELL",
+            "token": "44043",
+            "symbol": "NIFTY05JAN2725350CE",
+            "expiry": "2027-01-05",
+            "ltp": 84.2,
+            "fill_price": 84.0,
+            "bid": 84.0,
+            "ask": 84.2
+          }
+        ],
+        "exit_legs": [
+          {
+            "strike": 25250.0,
+            "option_type": "CE",
+            "action": "BUY",
+            "token": "44006",
+            "symbol": "NIFTY05JAN2725250CE",
+            "expiry": "2027-01-05",
+            "ltp": 151.3,
+            "fill_price": 151.0,
+            "bid": 151.0,
+            "ask": 151.35
+          },
+          {
+            "strike": 25350.0,
+            "option_type": "CE",
+            "action": "SELL",
+            "token": "44043",
+            "symbol": "NIFTY05JAN2725350CE",
+            "expiry": "2027-01-05",
+            "ltp": 98.35,
+            "fill_price": 98.65,
+            "bid": 98.4,
+            "ask": 98.65
+          }
+        ]
+      },
+      {
+        "symbol": "BANKNIFTY",
+        "direction": "BULLISH",
+        "underlying_entry_spot": 62743.85,
+        "underlying_exit_spot": 62815.77,
+        "lots": 1,
+        "lotsize": 30,
+        "quantity": 30,
+        "entry_time": "2027-01-01T09:39:38.161084+05:30",
+        "exit_time": "2027-01-01T13:39:39.451086+05:30",
+        "exit_reason": "STOP_LOSS",
+        "gross_pnl": -81.0,
+        "charges": 218.09,
+        "charges_breakdown": {
+          "brokerage": 80.0,
+          "stt": 66.51,
+          "exchange_charges": 46.63,
+          "sebi_charges": 0.13,
+          "stamp_duty": 2.0,
+          "gst": 22.82,
+          "total_charges": 218.09
+        },
+        "net_pnl": -299.09,
+        "strategy": "Bull Call Spread",
+        "entry_legs": [
+          {
+            "strike": 62700.0,
+            "option_type": "CE",
+            "action": "BUY",
+            "token": "56531",
+            "symbol": "BANKNIFTY25JAN2762700CE",
+            "expiry": "2027-01-25",
+            "ltp": 1166.95,
+            "fill_price": 1166.95,
+            "bid": 1165.7,
+            "ask": 1166.95
+          },
+          {
+            "strike": 62900.0,
+            "option_type": "CE",
+            "action": "SELL",
+            "token": "56557",
+            "symbol": "BANKNIFTY25JAN2762900CE",
+            "expiry": "2027-01-25",
+            "ltp": 1054.0,
+            "fill_price": 1052.0,
+            "bid": 1052.0,
+            "ask": 1054.0
+          }
+        ],
+        "exit_legs": [
+          {
+            "strike": 62700.0,
+            "option_type": "CE",
+            "action": "BUY",
+            "token": "56531",
+            "symbol": "BANKNIFTY25JAN2762700CE",
+            "expiry": "2027-01-25",
+            "ltp": 1166.5,
+            "fill_price": 1165.05,
+            "bid": 1165.05,
+            "ask": 1166.5
+          },
+          {
+            "strike": 62900.0,
+            "option_type": "CE",
+            "action": "SELL",
+            "token": "56557",
+            "symbol": "BANKNIFTY25JAN2762900CE",
+            "expiry": "2027-01-25",
+            "ltp": 1051.9,
+            "fill_price": 1052.8,
+            "bid": 1050.4,
+            "ask": 1052.8
+          }
+        ]
+      },
+      {
+        "symbol": "NIFTY",
+        "direction": "BULLISH",
+        "underlying_entry_spot": 25302.2,
+        "underlying_exit_spot": 25231.5,
+        "lots": 1,
+        "lotsize": 65,
+        "quantity": 65,
+        "entry_time": "2027-01-01T12:09:36.852563+05:30",
+        "exit_time": "2027-01-01T13:54:39.148485+05:30",
+        "exit_reason": "HARD_RUPEE_STOP_LOSS",
+        "gross_pnl": -300.0,
+        "charges": 113.74,
+        "charges_breakdown": {
+          "brokerage": 80.0,
+          "stt": 10.21,
+          "exchange_charges": 7.44,
+          "sebi_charges": 0.02,
+          "stamp_duty": 0.33,
+          "gst": 15.74,
+          "total_charges": 113.74
+        },
+        "net_pnl": -413.74,
+        "strategy": "Bull Call Spread",
+        "entry_legs": [
+          {
+            "strike": 25300.0,
+            "option_type": "CE",
+            "action": "BUY",
+            "token": "44014",
+            "symbol": "NIFTY05JAN2725300CE",
+            "expiry": "2027-01-05",
+            "ltp": 123.35,
+            "fill_price": 123.5,
+            "bid": 123.15,
+            "ask": 123.5
+          },
+          {
+            "strike": 25400.0,
+            "option_type": "CE",
+            "action": "SELL",
+            "token": "44055",
+            "symbol": "NIFTY05JAN2725400CE",
+            "expiry": "2027-01-05",
+            "ltp": 77.2,
+            "fill_price": 77.2,
+            "bid": 77.2,
+            "ask": 77.35
+          }
+        ],
+        "exit_legs": [
+          {
+            "strike": 25300.0,
+            "option_type": "CE",
+            "action": "BUY",
+            "token": "44014",
+            "symbol": "NIFTY05JAN2725300CE",
+            "expiry": "2027-01-05",
+            "ltp": 79.85,
+            "fill_price": 79.8,
+            "bid": 79.8,
+            "ask": 79.95
+          },
+          {
+            "strike": 25400.0,
+            "option_type": "CE",
+            "action": "SELL",
+            "token": "44055",
+            "symbol": "NIFTY05JAN2725400CE",
+            "expiry": "2027-01-05",
+            "ltp": 46.05,
+            "fill_price": 46.15,
+            "bid": 46.1,
+            "ask": 46.15
+          }
+        ]
+      },
+      {
+        "symbol": "WIPRO",
+        "direction": "SHORT",
+        "entry_price": 184.77,
+        "exit_price": 184.25,
+        "quantity": 38,
+        "entry_time": "2027-01-01T09:24:38.553765+05:30",
+        "exit_time": "2027-01-01T15:24:51.240933+05:30",
+        "exit_reason": "EOD_SQUARE_OFF",
+        "gross_pnl": 19.76,
+        "net_pnl": 12.41,
+        "charges": 7.35,
+        "charges_breakdown": {
+          "brokerage": 4.21,
+          "stt": 1.76,
+          "exchange_charges": 0.42,
+          "sebi_charges": 0.01,
+          "stamp_duty": 0.11,
+          "gst": 0.84,
+          "total_charges": 7.35
+        }
+      },
+      {
+        "symbol": "ICICIBANK",
+        "direction": "BUY",
+        "entry_price": 1637.9,
+        "exit_price": 1630.4,
+        "quantity": 4,
+        "entry_time": "2027-01-01T09:54:38.465282+05:30",
+        "exit_time": "2027-01-01T15:24:51.240933+05:30",
+        "exit_reason": "EOD_SQUARE_OFF",
+        "gross_pnl": -30.0,
+        "net_pnl": -36.83,
+        "charges": 6.83,
+        "charges_breakdown": {
+          "brokerage": 3.92,
+          "stt": 1.63,
+          "exchange_charges": 0.39,
+          "sebi_charges": 0.01,
+          "stamp_duty": 0.1,
+          "gst": 0.78,
+          "total_charges": 6.83
+        }
+      }
+    ],
+    "gates": {
+      "total_trades": 3,
+      "wins": 1,
+      "losses": 2,
+      "win_rate_pct": 33.33,
+      "profit_factor": 0.23,
+      "max_drawdown_pct": 3.54,
+      "gate_1_win_rate": {
+        "value": 33.33,
+        "threshold": 55.0,
+        "passed": false
+      },
+      "gate_2_profit_factor": {
+        "value": 0.23,
+        "threshold": 1.5,
+        "passed": false
+      },
+      "gate_3_max_drawdown": {
+        "value": 3.54,
+        "threshold": 4.0,
+        "passed": true
+      },
+      "all_gates_passed": false
+    }
   }
 ]
