@@ -264,50 +264,35 @@
   "ml_regime_status": {
     "NIFTY": {
       "regime": "CHOP",
-      "confidence": 0.5063,
+      "confidence": 0.5192,
       "probabilities": {
-        "p_chop": 0.5063,
-        "p_bull": 0.3463,
-        "p_bear": 0.1474
+        "p_chop": 0.5192,
+        "p_bull": 0.3235,
+        "p_bear": 0.1573
       },
       "recommendation": "CASH"
     },
     "BANKNIFTY": {
       "regime": "UNCERTAIN",
-      "confidence": 0.3987,
+      "confidence": 0.4006,
       "probabilities": {
-        "p_chop": 0.3987,
-        "p_bull": 0.3279,
-        "p_bear": 0.2735
+        "p_chop": 0.4006,
+        "p_bull": 0.327,
+        "p_bear": 0.2724
       },
       "recommendation": "CASH"
     }
   },
-  "last_updated": "2027-01-01T14:40:47.255810+05:30",
+  "last_updated": "2027-01-01T14:55:46.052718+05:30",
   "cloud_diagnostics": {
     "symbols": {
       "NIFTY": {
-        "spot": 25264.95,
-        "db_latest_ts": "2027-01-01T09:09:37.682081+00:00",
-        "pcr": 0.9707,
-        "buildup": "Short Covering",
+        "spot": 25291.75,
+        "db_latest_ts": "2027-01-01T09:24:37.558790+00:00",
+        "pcr": 0.8718,
+        "buildup": "Long Buildup",
         "max_pain": 25300.0,
         "rolling_range": 327.3,
-        "vwap_bias": "ABOVE",
-        "chop_detected": false,
-        "signal": "NEUTRAL",
-        "confluence": 3,
-        "actionable": false,
-        "last_gap": "futures:unexplained_gap:Missing snapshot identified during EOD reconciliation",
-        "gates": []
-      },
-      "BANKNIFTY": {
-        "spot": 62750.85,
-        "db_latest_ts": "2027-01-01T09:09:37.682081+00:00",
-        "pcr": 1.0584,
-        "buildup": "Long Unwinding",
-        "max_pain": 63000.0,
-        "rolling_range": 909.8,
         "vwap_bias": "ABOVE",
         "chop_detected": false,
         "signal": "BEARISH",
@@ -316,6 +301,23 @@
         "last_gap": "futures:unexplained_gap:Missing snapshot identified during EOD reconciliation",
         "gates": [
           "[VWAP GATE] Spot ABOVE session midpoint -- Bearish trade blocked"
+        ]
+      },
+      "BANKNIFTY": {
+        "spot": 62886.75,
+        "db_latest_ts": "2027-01-01T09:24:37.558790+00:00",
+        "pcr": 1.0414,
+        "buildup": "Short Covering",
+        "max_pain": 63000.0,
+        "rolling_range": 909.8,
+        "vwap_bias": "ABOVE",
+        "chop_detected": false,
+        "signal": "BULLISH",
+        "confluence": 4,
+        "actionable": true,
+        "last_gap": "futures:unexplained_gap:Missing snapshot identified during EOD reconciliation",
+        "gates": [
+          "[ML CONFIRM] Regime=UNCERTAIN (P_bull=32.7%, P_bear=27.2%)"
         ]
       }
     },
